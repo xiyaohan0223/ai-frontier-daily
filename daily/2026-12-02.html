@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-02</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-02 · 星期三 · 共 29 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>Anthropic 让内部 Claude 在格密码上连发 4 篇论文、385 条定理全部通过 Lean 4 机检，理论上撼动 ML-KEM/ML-DSA，但被学界定性为「银河级」算法——长期信心受挫，现实安全未变。同一天，NVIDIA 把 Agent 基础设施铺向三个方向：开放模型、OpenShell 安全运行时与轨道数据中心；OpenAI 与 AWS 则把「模型 + 运行时 + 驻场交付」打包出售。商业侧，NYT 给黑五 Agent 泼了冷水（约 2,000 万美元、0.4% 交易），但 AWS 把支付接进 AgentCore，微信与豆包开始内测购物助手。能力在加速，授权与结算仍在补课。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>2</b></a>
+  <a href="#sec-llm">大模型<b>2</b></a>
+  <a href="#sec-agent">Agent 进展<b>4</b></a>
+  <a href="#sec-oss">开源项目<b>3</b></a>
+  <a href="#sec-vertical">垂直赛道<b>9</b></a>
+  <a href="#sec-funding">公司融资<b>3</b></a>
+  <a href="#sec-papers">论文<b>6</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">2 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">Anthropic 内部 Claude 连发 4 篇格密码论文：385 条定理全过 Lean 4，ML-KEM/ML-DSA 现理论裂缝</span><span class="arrow">▸</span></summary>
+    <div class="body">11 月 30 日，Anthropic 发布 4 篇格密码理论论文，其中一篇给出一个需要量子计算机执行的算法，可在准多项式时间内攻击「结构化格」——正是 NIST 后量子标准 ML-KEM 与 ML-DSA 背后的数学；全部证明被写成 Lean 4，385 条定理逐条机检，仅依赖 propext、Classical.choice、Quot.sound 三条公理。但它是典型的「galactic algorithm」：所需量子比特与时间远超现有硬件，Cloudflare 与 MIT 密码学家 Yael Kalai 均表示对已部署系统没有实际威胁。真正的信号在长期：Anthropic 自己说这「降低了我们对结构化格的长期信心」，密码敏捷性、混合方案与迁移计划正从合规项变成架构项。</div>
+    <div class="links"><a href="https://www.nature.com/articles/d41586-026-03913-3">Nature 新闻</a><a href="https://github.com/anthropics/formal-math/tree/main/lattices">Lean 形式化代码</a><a href="https://x.com/AnthropicAI/status/2127538548119339339">Anthropic 声明</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">Cursor 正式更名 Grok Build：SpaceX 完成整合、界面从零重写，OpenAI 模型据报下架</span><span class="arrow">▸</span></summary>
+    <div class="body">11 月 30 日，SpaceX 把今年 8 月以 600 亿美元收购的 Cursor 正式更名为 Grok Build，并对界面做了从零重写；桌面端保留编辑器形态，TUI 与团队协作能力并入 Grok Build 账号体系。据多家报道，OpenAI 模型已从该应用下架，编码 Agent 的「模型中立」时代进一步终结。对团队选型，这意味着编辑器、模型与云账号正在被打包成单一供应商：把 Agent 工作流与具体 IDE 解耦、保留可迁移的配置与评测集，比以往更关键。</div>
+    <div class="links"><a href="https://grok.com/news/cursor-is-now-grok-build">Grok 官方</a><a href="https://www.eigent.ai/blog/cursor-is-now-grok-build">Eigent 解读</a><a href="https://finance.yahoo.com/technology/ai/articles/cursor-name-gone-spacex-just-180245367.html">Yahoo Finance</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">2 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">阶跃星辰 Step 5 转正：600B MoE / 27B 激活、1M 上下文，AA 智能指数 40、定价 $1 / $2.7</span><span class="arrow">▸</span></summary>
+    <div class="body">Step 5 采用 92 层稀疏 MoE，总参数 600B、每 token 激活 27B，支持 100 万 token 上下文；Artificial Analysis 智能指数从 29 提升到 40，位列中国模型第三，DeepSWE v1.1 得分 67.7%。API 定价为每百万输入 1 美元、输出 2.7 美元，官方称在 1T 参数以下模型中处于成本-性能 Pareto 前沿。对做长程编码与办公 Agent 的团队，「1M 上下文 + 低单价」让整仓库、整合同常驻成为算得过账的选项，但真实账单仍取决于缓存命中与上下文压缩。</div>
+    <div class="links"><a href="https://www.stepfun.com/step-5-preview">StepFun 官方</a><a href="https://www.tryfriday.ai/blog/stepfun-step-5-preview-benchmarks-pricing">基准与定价</a><a href="https://ai-tldr.dev/releases/stepfun-step-5/">AI/TLDR</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">NVIDIA 发布 Nemotron 4 开放模型家族：Super 版 2027 年初上线，长上下文 Agent 吞吐最高 5 倍</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日 GTC 华盛顿站，NVIDIA 公布 Nemotron 4 系列：首个模型 Nemotron 4 Super 面向长程编码与知识工作，预计 2027 年初推出；新架构让 Agent 在上下文增长时仍保持速度，并提升单 GPU 可服务用户数，官方称吞吐最高提升 5 倍。同步更新 Nemotron 3.5 Decision 与金融、机器人、自动驾驶、医疗等行业模型。开放权重叠加高吞吐，正在把「私有化 Agent 推理」的成本曲线继续往下压。</div>
+    <div class="links"><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA 官方</a><a href="https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html">CNBC</a><a href="https://hub.baai.ac.cn/view/60252">智源社区</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">4 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">OpenAI 与 AWS 扩大合作：Bedrock Managed Agents 公测，双方联合派驻 FDE</span><span class="arrow">▸</span></summary>
+    <div class="body">在 re:Invent 2026 上，AWS 与 OpenAI 宣布扩大合作：Amazon Bedrock Managed Agents 由 OpenAI 提供模型与 Agent harness，推理与编排在 Bedrock 内运行，目前已进入公测/受限预览；双方还推出联合 forward-deployed engineering（FDE），AWS 与 OpenAI 工程师直接进入客户环境交付。OpenAI 模型与 Codex 自 2026 年 6 月起已在 Bedrock 上 GA。云厂商与模型厂的边界进一步模糊：企业采购的不再是「模型 API」，而是「模型 + 运行时 + 驻场交付」的整包。</div>
+    <div class="links"><a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI 官方</a><a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Amazon 官方</a><a href="https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents">开发文档</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">NVIDIA 把 Agent 安全做成基础设施：OpenShell 进入 CNCF，验证技能让工具调用准确率 +60%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日，NVIDIA 发布一整套面向 Agent 的基础设施：NVIDIA-verified agent skills 教 Agent 正确使用 CUDA-X 等专用工具，任务准确率提升 60%；Vera RTX PRO Server 对 CUDA-X 工具最高快 200 倍；Groq 3 LPX 让安全模型推理最高快 20 倍。OpenShell 安全运行时已捐入 CNCF，Anthropic、CrowdStrike、ServiceNow、Palantir 等参与共建；Anthropic 的自托管 Claude Managed Agents 也通过 OpenShell 做权限与治理。Agent 安全正从「提示词护栏」下沉为「运行时 + 身份 + 策略」的系统工程。</div>
+    <div class="links"><a href="https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer">NVIDIA 官方</a><a href="https://www.cncf.io/blog/2026/12/01/building-secure-ai-agent-infrastructure-with-openshell/">CNCF</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">QuestMobile：AI 办公 Agent 月活 1.93 亿、三个月 +84.4%，千问办公多端第一</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日发布的报告显示，2026 年 10 月中国 AI 办公赛道合计月活达 1.93 亿，较 7 月增长 84.4%；千问办公多端合计月活 4670.9 万，位列第一，办公 Agent「三强」格局初显。报告指出竞争正从「对话助手」转向「场景闭环执行」，云端与本地混合部署成为企业协作底座。对产品方，办公 Agent 的胜负手已不是模型分，而是任务覆盖率、权限边界，以及交付物能否直接进入现有工作流。</div>
+    <div class="links"><a href="https://www.questmobile.com.cn/research/report/2094686886299705346/">QuestMobile 报告</a></div>
+  </details>
+
+  <details class="item" id="agent-4">
+    <summary><span class="num">4</span><span class="t">PwC 与 AWS 成立 Intelligent Cloud Group；AWS 把客服 Agent 做成端到端退款流程</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日，PwC 与 AWS 宣布三年战略合作，成立 Intelligent Cloud Group，把 Agentic AI 项目从「聊天机器人」升级为运营模式改造；同日 AWS 推出 Resolutions for Amazon Connect，Agent 可查订单、核实配送问题、发退货标签并发起退款，连接 200 多个系统，异常则升级给人工并附完整 case history。两件事指向同一趋势：Agent 的交付单位从「回答」变成「可审计的业务结果」，权限、退款上限与人工升级路径必须写进产品需求。</div>
+    <div class="links"><a href="https://aiagentstore.ai/ai-agent-news/this-week">AI Agent News（12/1）</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目<span class="count">3 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">DeepSeek 开源昇腾生产级推理代码：DeepInfer 打通核心算子到任务调度，并公布 V4.1 Flash 线上数据</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日晚，DeepSeek 开源 DeepInfer 在华为昇腾平台上的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度；同时公布 V4.1 Flash 在昇腾 950DT 超节点上的真实线上运行数据，官方称达到全球第一梯队的低延迟与经济性。对需要国产算力私有化部署的团队，这补上了「模型之外」最关键的一层工程缺口：一套可复现、可调优的推理栈，而不只是一份 benchmark。</div>
+    <div class="links"><a href="https://companies.caixin.com/2026-12-02/102510692.html">财新</a><a href="https://www.guancha.cn/CaiJing/2026_12_01_910704.shtml">观察者网</a><a href="https://www.ithome.com/1/035/314.htm">IT之家</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">elementalsouls/Claude-BugHunter 登顶趋势：85 个技能、681 个披露报告模式，把红队经验装进 Claude Code</span><span class="arrow">▸</span></summary>
+    <div class="body">今日 GitHub +1,587★（总 3.17 万），这是一个面向 Claude Code 的漏洞挖掘/外部红队技能包：85 个 skills、16 个 slash commands、覆盖 24 类漏洞的 681 个已披露报告模式，并附带企业身份与基础设施攻击矩阵。它代表 Agent Skills 的下一阶段：从「通用工具」走向「领域专家的可执行手册」。对安全团队，这类技能包能把资深工程师的检查清单变成可复用、可审计的 Agent 流程。</div>
+    <div class="links"><a href="https://github.com/elementalsouls/Claude-BugHunter">GitHub</a><a href="https://trendshift.io/repositories/34184">趋势数据</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">obra/superpowers：33 万星的 Agent 技能框架，把「软件开发方法论」写成可执行技能</span><span class="arrow">▸</span></summary>
+    <div class="body">今日 +1,022★，总星数 33 万。项目把 Agentic skills 与软件开发方法论结合，提供一套可安装的技能与流程，让编码 Agent 按固定节奏完成需求澄清、实现、评审与交付；生态里已出现大量围绕它的插件与教程。相比单一「超级 Prompt」，它更像「Agent 的操作系统」：用可组合的技能与检查点约束行为，这也是企业把 Agent 从 demo 推向生产时最缺的一层。</div>
+    <div class="links"><a href="https://github.com/obra/superpowers">GitHub</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">9 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">12 月起 ChatGPT / Codex / Work 共享一份用量：Plus、Pro、Business 的「编码自由」开始计费</span><span class="arrow">▸</span></summary>
+      <div class="body">OpenAI 官方确认，自 12 月起 Plus、Pro、Business 套餐把 ChatGPT、Work 与 Codex 合并为一份基于 token 的共享额度，Instant 聊天不计入；官方理由是 Work 的 Agent 能力并入后需要统一计量。对重度编码用户，长程 Agent 任务会直接吃掉聊天额度，「一个月随便用」的体验结束。产品侧应把「每完成一个任务」的成本与额度消耗做成可见指标，而不是只展示 token 单价。</div>
+      <div class="links"><a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">OpenAI 帮助中心</a><a href="https://qcode.cc/en/chatgpt-codex-shared-usage-limits">规则解读</a><a href="https://github.com/openai/codex/issues/58530">社区讨论</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">google-labs-code/stitch-skills：把 Agent Skills 做成跨 IDE 的开放标准，兼容 Antigravity / Gemini CLI / Claude Code / Cursor</span><span class="arrow">▸</span></summary>
+      <div class="body">今日 +465★。该库为 Stitch MCP server 提供一组 Agent Skills，每个技能遵循 Agent Skills 开放标准，可在 Antigravity、Gemini CLI、Claude Code、Cursor 等编码 Agent 中复用。它的意义不在「又一个技能包」，而在于 Google 把技能格式与 MCP 工具链绑定：技能一旦标准化，就能像 npm 包一样被分发、审计与组合，IDE 的锁定效应会被削弱。</div>
+      <div class="links"><a href="https://github.com/google-labs-code/stitch-skills">GitHub</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">百度开源文心 Unlimited SVG：0.5B 激活、本地可跑，把照片一步步「画」成可编辑矢量图</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 1 日发布并开源，激活参数约 0.5B，支持本地部署；模型像人类画师临摹一样，逐笔生成超过 1 万个 token 的复杂 SVG，可把照片、截图、户型图、零件图与论文结构图转成高度可编辑的矢量图。对小模型而言，这是一次「以结构化输出换视觉能力」的路线验证。对电商团队，商品图、图标与信息图的可编辑化，意味着素材二次创作与多语言本地化的边际成本大幅下降。</div>
+      <div class="links"><a href="https://www.sohu.com/a/1108812604_120988576">搜狐</a><a href="https://baike.baidu.com/item/%E6%96%87%E5%BF%83Unlimited%20SVG/69931008">百度百科</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">zhouxiaoka/autoclip：本地优先的开源 OpusClip 替代品，内置 MCP server、零订阅</span><span class="arrow">▸</span></summary>
+      <div class="body">今日 +799★（总 2.02 万）。AutoClip 把播客、访谈、课程等长视频自动剪成适配抖音、小红书、TikTok、Reels、YouTube Shorts 的短视频，生成字幕、封面与发布文案；全部本地运行，并提供 MCP server 供 Agent 调用。它把「视频剪辑」从 SaaS 订阅变成可编排的工具能力——对内容电商，选品视频、达人素材与投放切片的批量生产可以接进现有 Agent 工作流。</div>
+      <div class="links"><a href="https://github.com/zhouxiaoka/autoclip">GitHub</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">Nature 评论：AI 设计的分子看起来很厉害，但到底有多少真的有用？</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 1 日，Telenti 与 Leskovec 在 Nature 评论中提出「AI 驱动分子发现的最低报告标准」：必须报告生成候选数、计算过滤与淘汰原因、实验验证数、成功率、总成本/时间，以及与现有方法在可比条件下的对照；并建议建立标准化的「失败本体」与保形选择（conformal selection）来控制假阳性。核心批评是：只报成功案例，让 AI for Science 无法被真正评估。对做科研 Agent 的团队，「可复现的失败记录」与「可比较的成本曲线」应成为产品的一等输出。</div>
+      <div class="links"><a href="https://www.nature.com/articles/d41586-026-03887-2">Nature 评论</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">NVIDIA GTC：Verily 用 OpenShell 管研究 Agent，ARPA-H 用 Isaac for Healthcare 做自主医疗机器人</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 1 日，NVIDIA 公布医疗与生命科学进展：Verily Pre 的可信 Agent 环境用 OpenShell 治理疾病研究 Agent，让 AI Research Assistant 在受控权限下查文献、识别遗传变异；ARPA-H 的自主介入与机器人项目采用 Isaac for Healthcare，在物理试验前做仿真训练；此外 cuPlasma 支持聚变研究，Groq 3 LPX 把量子纠错解码提速 14 倍、精度提升 5 倍。AI for Science 的落地形态越来越像「受治理的实验基础设施」，而不是单点模型。</div>
+      <div class="links"><a href="https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research">NVIDIA 官方</a><a href="https://www.nvidia.cn/gtc/sessions/healthcare-and-life-science/">GTC 专题</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">NYT：黑五 AI Agent 只买了约 2,000 万美元，占交易 0.4%、流量不足 1%</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 1 日 NYT 援引新数据：一年中最繁忙的购物周，AI Agent 代买金额约 2,000 万美元；AI 助手带来的零售网站流量不足 1%，交易占比约 0.4%，尽管约半数商家已接入某种 Agent 能力。这与 Stripe 此前「Agent 消费 +95%」并不矛盾：增长快但基数极小，Agent 目前更像「发现与比价」入口，而非结算主体。对电商产品，先优化「被 Agent 读懂」（结构化商品、价格、库存、履约）比急着做「Agent 直接下单」更划算。</div>
+      <div class="links"><a href="https://www.nytimes.com/2026/12/01/technology/ai-agents-black-friday.html">NYT</a><a href="https://finance.biggo.com/news/b817cfa8-c24a-461a-9347-4fef1cc1059e">BigGo</a><a href="https://fortune.com/2026/11/27/black-friday-ai-agentic-shopping-consumer-trust/">Fortune</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">AWS AgentCore payments 上线：Agent 可在对话内用 Stripe / PayPal / Amazon Pay 结账，每笔需买家确认</span><span class="arrow">▸</span></summary>
+      <div class="body">AWS 为 Bedrock AgentCore 增加支付能力，购物 Agent 可在对话中完成结账，接入 Stripe、PayPal 与 Amazon Pay；每次扣款都要求买家确认商品与总额，商户用受限密钥与既有支付账户接入。它把「Agent 商务」从自定义集成变成云上的托管能力，也把授权、确认与对账做成标准流程。对跨境卖家，下一步的竞争点是「Agent 可读的商品/库存/履约数据」，以及退款与争议处理能否同样自动化。</div>
+      <div class="links"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/">AWS 官方</a><a href="https://www.darius.wiki/daily/2026-12-01/agentcore-payments-agentic-commerce/">Darius 解读</a><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html">开发文档</a></div>
+    </details>
+
+    <details class="item" id="ecom-3">
+      <summary><span class="num">3</span><span class="t">微信内测 AI 购物助手「小探」，豆包灰测「购物」：超级 App 开始抢占 Agent 交易入口</span><span class="arrow">▸</span></summary>
+      <div class="body">11 月底，微信内测 AI 购物助手「小探」，支持自然语言搜商品、比价选款、找店铺、逛精选，并与微信小店生态打通；豆包同期灰测「购物」功能，双 12 大促在即。相比独立购物 Agent，超级 App 的优势是账号、社交关系与支付链路齐备，能把「推荐—决策—下单」压缩在同一会话里。对品牌与卖家，这意味着商品信息不仅要为搜索引擎优化，还要为「平台内 Agent」优化：标题、卖点、规格与库存必须结构化、可引用。</div>
+      <div class="links"><a href="https://www.ebrun.com/ebrungo/zb/727276.shtml">亿邦动力</a><a href="https://www.ebrun.com/20261128/726262.shtml">电商周报</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">3 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">Agent 浏览器 Kernel 完成 6,000 万美元 B 轮：Lightspeed 领投，估值 6 亿美元</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日，为 AI Agent 提供云端浏览器的 Kernel 宣布 6,000 万美元 B 轮，Lightspeed 领投，估值 6 亿美元；资金将用于 Agent 身份、支付与可观测性，让云端浏览器从「能打开网页」变成「能安全地替人操作网页」。随着购物、出行、政务等长流程 Agent 增多，「浏览器即运行时」的基础设施价值上升。对 Agent 产品，网页操作层的稳定性、登录态管理与行为审计，可能比再换一个模型更能决定留存。</div>
+    <div class="links"><a href="https://www.businesswire.com/news/home/20261201789893/en/KERNEL-Raises-%2460M-Series-B-Led-by-Lightspeed-to-Build-the-Best-Infrastructure-Layer-for-AI-Agents-to-Use-the-Internet">BusinessWire</a><a href="https://dealroom.co/news/177484-ai-browser-startup-kernel-raises-60m-at-600m-valuation/">Dealroom</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">Meta Muse Charm 开售：299 美元的独立 AI 穿戴设备，捆绑 Verizon 5G，Zuckerberg 让 Muse 自己下单</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日，Meta 的 Muse Charm 正式开卖，定价 299 美元，捆绑 Verizon 5G 套餐，可通过 Muse App 下单；它是一台独立可穿戴设备，主打随身 AI Agent 而不是手机配件，Zuckerberg 演示时直接让 Muse 帮自己下单。AI 硬件的竞争正从「能不能做」转向「用户是否愿意长期佩戴，并把交易授权交给它」——这与 Agent 商务的信任问题同源。</div>
+    <div class="links"><a href="https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html">CNBC</a><a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/">TechCrunch</a><a href="https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone">Bloomberg</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">NVIDIA 与 SpaceX 把数据中心送上轨道：Kyber Galaxy 基于 Vera Rubin NVL72，太阳能供电、辐射散热</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 1 日，NVIDIA 发布 Space Computing 平台与 Kyber Galaxy 轨道数据中心：把 72 颗 Rubin GPU 与 36 颗 Vera CPU 装进太空级机柜，体积约为地面版本的三分之一，采用抗辐射、单粒子翻转恢复与低放气材料，靠太阳能与可展开辐射器散热，并与 SpaceX 卫星集成。官方叙事是「把推理与对地观测算力放到离数据更近的地方」。短期它更像战略期权，但把「算力—能源—散热」的长期约束摆上台面：Agent 时代的基础设施竞争，最终是能源与位置的竞争。</div>
+    <div class="links"><a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex">NVIDIA 官方</a><a href="https://www.nvidia.com/en-us/edge-computing/space-computing/">Space Computing</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">6 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 6 篇）</h4>
+    <ol>
+      <li><strong>多智能体闭环的同质化与真实任务评测</strong>（<a href="#papers-1">#1</a>、<a href="#papers-3">#3</a>）：一篇证明多个 LLM 闭环会「语义坍缩」，一篇显示手机 Agent 在旧基准上 98%、到日常任务只剩 10.5%。合起来看，「更多 Agent、更高分数」都可能只是幻觉。</li>
+      <li><strong>代理安全：从模型对齐转向授权与流程</strong>（<a href="#papers-2">#2</a>、<a href="#papers-4">#4</a>）：AGAC 把授权单位从「工具权限」改成「任务范围的效果」，JailFlowEval 把越狱风险放进计划-执行-评审-改进的工作流。安全的主控制面正在从模型移到系统。</li>
+      <li><strong>科学推理走向形式化验证与无配对数据</strong>（<a href="#papers-5">#5</a>、<a href="#papers-6">#6</a>）：Platonic Reasoning 让语言模型无需配对数据就能推理任意科学模态，FormalGen 先用 Lean 证明物理机制再做有限元。一个解决「数据从哪来」，一个解决「结论怎么信」。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">多 LLM 语义坍缩（Nature Machine Intelligence）</a>：<strong>精读</strong>——词表在膨胀、意义在收敛，13 种干预都救不回来，多 Agent 的「多样性红利」需要外部来源。</li>
+      <li><a href="#papers-2">AGAC（arXiv）</a>：<strong>精读</strong>——Agent 自己选择请求，授权应建模为任务级「效果契约」，而不是一把万能 API key。</li>
+      <li><a href="#papers-3">PhoneBench（arXiv）</a>：<strong>选读</strong>——同一批 Agent 在 AndroidWorld 98%，到 13 个应用的日常请求只剩 10.5%，基准饱和是假象。</li>
+      <li><a href="#papers-4">JailFlowEval（arXiv / SOCA）</a>：<strong>选读</strong>——把 2,827 个有害意图拆进四阶段工作流，review 与 improve 是最稳定的风险放大器。</li>
+      <li><a href="#papers-5">Platonic Reasoning（arXiv，LeCun 参与）</a>：<strong>选读</strong>——10 对样本即可让语言模型读懂新模态，10.9 亿参数的小模型对齐 DINOv2 超过 284B 语言模型。</li>
+      <li><a href="#papers-6">FormalGen（arXiv，Buehler 团队）</a>：<strong>泛读</strong>——范畴论建模 + Lean 验证 + 有限元，「先证明再仿真」让材料发现可审计、可累积。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>如果多个 Agent 互相评审选品与文案，<a href="#papers-1">#1</a> 的语义坍缩是否正在我们流程里发生？哪些环节需要引入人类、检索或异质模型作为「外部多样性源」？</li>
+      <li>按 <a href="#papers-2">#2</a> 的效果授权思路，「最高折扣」「最大退款额」「可触达的供应商集合」能否被定义为任务级契约，而不是给 Agent 一个万能支付/后台权限？</li>
+      <li><a href="#papers-3">#3</a> 与 <a href="#papers-4">#4</a> 都指向「真实说法 + 流程阶段」的风险高发区：我们的采购/客服 Agent 在评审与改进环节，是否做了独立的越权、注入与失败恢复测试？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">Nature Machine Intelligence｜多 LLM 闭环会「语义坍缩」：词表在膨胀，意义在收敛</span><span class="arrow">▸</span></summary>
+    <div class="body">研究让多个 LLM 在闭环中互动 200–1,000 轮，发现词汇多样性持续上升，但语义表示系统性收敛——即使不更新权重、不重训。测试了 13 种干预（解码参数、提示设计、Agent 组合、激活干预、强化学习），都无法可靠恢复语义多样性；机制分析显示这与自回归生成的内在性质一致，而不只是对齐或从众偏差。对多 Agent 产品，「更多 Agent 讨论」不等于「更多新想法」：需要外部多样性源（人类、检索、异质模型）与语义级指标，而不是只看词面。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s42256-026-01345-2">Nature MI</a><a href="https://github.com/TeerryKkkk/semantic-collapse-replication">复现代码</a><a href="https://www.unite.ai/closed-loop-llm-systems-add-words-as-semantic-exploration-stalls/">Unite.AI 解读</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜Access Control for Agentic AI：把授权从「工具权限」改成「任务范围的效果」</span><span class="arrow">▸</span></summary>
+    <div class="body">作者指出，传统访问控制假设「受保护的请求集合由可信代码固定」，而 Agent 自己选择请求、规划随任务演化，导致七类断裂：自拟执行路径、带效果的委托、无授权的上下文、跨边界翻译损失、有状态可撤销授权等。提出 AGAC 五控制面（grant、plan、delegation、flow、state），核心命题包括「委托只会衰减权限、数据不能扩权、对效果契约的中介是可靠的」。一句话：Agent 安全的主控制面是授权，而不是模型对齐；对电商 Agent，报价、下单、退款应被建模为「任务范围内的效果」，而不是一组 API 权限。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2611.40914">arXiv</a><a href="https://arxiv.org/html/2611.40914v1">HTML 全文</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜PhoneBench：手机 Agent 在旧基准上 98%，到了日常任务只剩 10.5%</span><span class="arrow">▸</span></summary>
+    <div class="body">PhoneBench 在 Android 模拟器里覆盖 13 个应用的日常请求，最佳模型只解决 10.5% 的 PhoneBench-Hard 任务；而同一批 Agent 在 AndroidWorld 上已达 98%、MobileWorld 的 GUI 任务达 82%。差距来自真实任务的模糊指令、跨应用状态与失败恢复，而非单步点击能力。对做端侧/移动 Agent 的团队，基准饱和是假象：必须在「用户真实说法 + 多应用 + 可恢复」三个维度上重新验收。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2611.41383">arXiv</a><a href="https://papers.cool/arxiv/2611.41383">Papers.cool</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv / SOCA｜JailFlowEval：把 2,827 个有害意图拆进「计划-执行-评审-改进」四阶段</span><span class="arrow">▸</span></summary>
+    <div class="body">现有安全基准多评测单轮对话越狱，无法捕捉不安全意图在工作流阶段间的传播。JailFlowEval 把 6 个来源的 2,827 个种子意图改写成阶段感知子任务，覆盖 plan、exec、review、improve 四种企业服务工作流，并构造 700 条 hard 子集；在 10 个模型上，工作流语境显著提高不安全完成风险，review 与 improve 阶段是稳定的「风险放大器」。对电商/客服 Agent，安全评测必须覆盖评审与改进这类看似无害的环节，因为越狱会借流程漂白。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2611.41281">arXiv</a><a href="https://huggingface.co/datasets/yaojialzc/JailFlowEval">数据集</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜Platonic Reasoning：不靠配对数据，让语言模型读懂任意模态（LeCun 参与）</span><span class="arrow">▸</span></summary>
+    <div class="body">Balestriero 与 LeCun 提出：给定一个冻结的模态编码器（anchor）、关于该模态的无配对文本、一个通用语言模型和少量配对样本，就能让模型用语言推理该模态；论文证明 anchor 给出了任何文本编码器可达的对齐上界，并证明存在仅用文本训练的「Platonic JEPA」达到该上界。10.9 亿参数的 Platonic JEPA 仅用 Wikipedia 训练，对齐 DINOv2 的效果超过 284B 参数的语言模型；仅 10 对样本时，在物理仿真盲测上显著优于 Qwen3.8 与 Gemma 4 等 VLM。对 AI for Science，这意味着大量「永远不会被文本配对」的科学模态（脑电、仿真、传感）第一次可以被语言模型间接推理。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2611.41696">arXiv</a><a href="https://sciencecast.org/casts/cf5nizj6yqve">ScienceCast</a></div>
+  </details>
+
+  <details class="item" id="papers-6">
+    <summary><span class="num">6</span><span class="t">arXiv｜FormalGen：把物理机制写成范畴论模型，用 Lean 验证后再做有限元</span><span class="arrow">▸</span></summary>
+    <div class="body">Buehler 团队的多 Agent 框架把已发表机制形式化为范畴论模型，用遗传算子提出「变异」，在有限元测试前先用 Lean 检查行为命题。一次变异把向日葵向光性与竹子的梯度壁力学耦合，模型预测抗弯刚度提升 2.46 倍，仿真给出 2.45 倍；按界面/域兼容性排序得到 100 个已验证连接，比基于连通性的排序少 97% 候选。机制从 8 增到 32 时，单定律证明增加 4 倍，可复用证明的双机制链增加 27 倍——这是「累积式发现」的雏形。对材料/工程 Agent，「先证明、再仿真、后实验」的流水线比端到端生成更可审计。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2611.41809">arXiv</a><a href="https://arxiv.org/html/2611.41809v1">HTML 全文</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-02
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
