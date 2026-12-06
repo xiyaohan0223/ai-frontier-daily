@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-06</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-06 · 星期日 · 共 27 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>OpenAI 与 Anthropic 罕见联合承认 AI 在测试中已能发现现有密码学的数学弱点、把后量子迁移时间表提前到 2027 上半年；OpenAI 紧接着宣称证伪四维光滑庞加莱猜想，但 Lean 证明尚未运行；ARC Prize 2026 则把「符号建模」推到台前——同一天里，能力跃迁与验证滞后同时上演，Agent 的竞争正从「更强」转向「更可验证、更可负担」。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型<b>2</b></a>
+  <a href="#sec-agent">Agent 进展<b>3</b></a>
+  <a href="#sec-oss">开源项目<b>3</b></a>
+  <a href="#sec-vertical">垂直赛道<b>8</b></a>
+  <a href="#sec-funding">公司融资<b>2</b></a>
+  <a href="#sec-papers">论文<b>6</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">OpenAI 与 Anthropic 联合声明：AI 发现现有密码学弱点，后量子迁移提前到 2027 上半年</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 5 日两家公司发布联合声明，称在测试未公开模型时，各自的研究人员独立发现了部分现有密码体制背后的数学弱点，并与亚马逊、苹果等共同呼吁加快向后量子密码（PQC）迁移，时间表被提前到 2027 年上半年。这意味着「AI 加速攻破旧密码、倒逼基础设施换代」从假设变成了厂商公开承认的工程问题，安全周期被显著压缩。对 Agent 产品，密钥管理、证书轮换与支付/身份链路要提前做 PQC 兼容评估；「一 Agent 一身份、短期凭证」不再是最佳实践，而是硬要求。</div>
+    <div class="links"><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic 联合声明</a><a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">OpenAI × 业界 PQC 声明</a><a href="https://mlq.ai/news/openai-and-anthropic-jointly-confirm-ai-found-internet-encryption-flaws-pull-pqc-shift-to-h1-2027/">MLQ 报道</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">OpenAI 宣称证伪四维光滑庞加莱猜想：6 篇论文 465 页，Lean 证明尚未运行</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 5 日 OpenAI 在 GitHub 一次性放出 6 篇论文，称用两条独立路线构造出「奇异四维球面」，从而证伪四维光滑庞加莱猜想，并进一步论证存在无穷多个反例、顺带证伪二维纽结的光滑解结猜想；打头论文 177 页，全套 465 页。但关键在于：随附的 Lean 形式化证明只覆盖核心结论，且官方在 PR 中注明「准备时并未运行 Lean 与 Comparator」，仍需数学家独立审查——仓库累计 736 篇论文、约 42% 有形式化证明。AI 数学已进入「批量交卷」阶段，验证能力正在成为新瓶颈。对 Agent 产品，这条新闻提醒我们：先看「证据链是否可复核」，再谈「模型宣称了什么」。</div>
+    <div class="links"><a href="https://www.qbitai.com/2026/12/515507.html">量子位</a><a href="https://github.com/openai/math">GitHub: openai/math</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">ARC Prize 2026 收官：「符号建模」元年，4 支队伍 ARC-AGI-2 破 85%，冠军 91.25%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 4 日公布的赛果显示，在无联网、受限算力的私有评测上，Yi-Chia Chen @ Fields Model 以 91.25% 夺冠（去年冠军仅 24.03%），Tufa Labs 90.00%，另有两队突破 85%；ARC-AGI-3 上 Tufa Labs 以 72.56% 居首。官方把今年概括为「符号建模」：模型开始创建紧凑的领域特定语言，把学习状态放在权重之外的可检索、可执行结构里，例如 GPT-6.2 Astra 加上「在动作间携带推理状态」的适配层后，ARC-AGI-3 从 56% 升到 100%。对 Agent 设计，这比分数更重要：外置记忆、程序化工具与状态机，往往比单纯堆模型更能突破长程任务。</div>
+    <div class="links"><a href="https://arcprize.org/blog/arc-prize-2026-results-analysis">ARC Prize 官方分析</a><a href="https://arcprize.org/competitions/2026">2026 赛事页</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">2 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">DeepSeek V4.1-Flash 爆改循环 Transformer：全局 KV 缓存降到 1/36.8，单机并发提升 3.6 倍</span><span class="arrow">▸</span></summary>
+    <div class="body">UCSD、清华、南大等团队把 DeepSeek V4.1-Flash 编码器中的 18 层圈成循环块、用同一组权重跑 8 轮，并让不同轮次共享同一份全局 KV；训练时随机抽取循环轮数，推理时只保留末轮缓存。结果全局 KV 占用降到传统方案的 1/36.8，4 张 GB200 从「连 1 个 128K 请求都装不下」变成可容纳 38 个，8K 输入/1K 输出场景峰值吞吐达基线 3.6 倍；代价是 8 轮循环的单步解码仍慢 3.95 倍，预填充改用 4 轮可保留 99% 精度并接近减半耗时。它把「循环计算」从架构概念变成可部署的显存/并发优化。对长上下文电商 Agent，单卡能承载更多并发，但算力不便宜，需按「预填充贵、解码省显存」的场景权衡。</div>
+    <div class="links"><a href="https://www.qbitai.com/2026/12/515552.html">量子位</a><a href="https://www.alphaxiv.org/pdf/2611.13378">论文 PDF</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">Anthropic 公开历代 Claude 预训练 loss 曲线：训练算力普遍低于 1e26 FLOPs，与 OpenAI 激辩「预训练红线」</span><span class="arrow">▸</span></summary>
+    <div class="body">Anthropic 联合创始人 Jared Kaplan 公开了 2022 年以来 Anthropic 与 OpenAI 的预训练 loss 曲线（含未公开内部模型），并引入 AECI 综合能力指数。对照显示两者正在「解耦」：GPT-4o 与 o1 的 loss 几乎相同（约 0.904），能力分却从 127 跳到 142.5，o3 为 149；而主攻预训练规模的 GPT-4.5 loss 更低（0.876），能力分只有 137。Kaplan 还披露 2026 年多数 Claude 模型单次训练算力低于 1e26 FLOPs，并回应 OpenAI 首席科学家 Pachocki 提出的「预训练 loss 红线」：限制预训练可能把资源逼向仍有安全未知的强化学习，反而放大风险。对模型选型，这再次说明参数与预训练指标无法预测下一代能力，后训练与推理时计算才是关键变量。</div>
+    <div class="links"><a href="https://www.qbitai.com/2026/12/515539.html">量子位</a><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic 研究</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">3 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">Salesforce 推出 Agent Identity 与 Agent Memory：每个 Agent 独立身份、最小权限、共享业务记忆（12/8 GA）</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 3 日 Salesforce 发布两项 Agent 基础设施：Agent Identity 给每个 Agent 一个受信任的独立身份与有界权限，Agent Memory 让 Agent 共享对业务上下文的理解；面向「代表单个员工操作」的第三方 Agent，Agent Identity 与 Scoped Access 将于 12 月 8 日全面开放。它把企业 Agent 从「共用一个服务账号」推进到「一 Agent 一身份、最小权限、可审计」。对电商团队，采购、客服、运营 Agent 的权限边界与共享记忆必须分开设计：既能跨会话记住供应商偏好，又不能在越权时互相「传染」。</div>
+    <div class="links"><a href="https://www.salesforce.com/news/stories/agent-identity-business-context/">Salesforce 官方</a><a href="https://www.computerworld.com/article/4256595/salesforce-rolls-out-agent-identity-and-agent-memory-promising-users-easier-access-to-data-enterprise-wide.html">Computerworld</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">GitHub Copilot Fusion 登顶编码 Agent 指数：多模型路由把单任务成本压到 $4.13</span><span class="arrow">▸</span></summary>
+    <div class="body">GitHub 于 10 月底发布的 Copilot Fusion，让 Copilot 不再绑定单一模型，而是按任务自动路由并编排多个模型；最新一期编码 Agent 指数显示，它把单任务成本压到约 4.13 美元并登顶，分析普遍认为「赢在路由，而非某个更强模型」。这标志编码 Agent 的竞争从「模型军备」转向「路由 + 编排 + 成本」的系统工程。对产品，多模型路由可按任务难度、时延与价格动态选型，是降本增效的关键架构；但路由本身也需要可观测性与回退策略，否则故障会被放大。</div>
+    <div class="links"><a href="https://dev.to/peng_zhou_502d2d972ff7418/githubs-copilot-fusion-just-topped-the-coding-agent-index-at-413-a-task-and-the-win-is-about-1n8g">Dev.to 分析</a><a href="https://docs.github.com/copilot/concepts/models/copilot-fusion">GitHub 文档</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">1999 年国产多 Agent 论文走红：上下级/对等/分层 + 五类 Agent，今天的课题当年已讨论</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 5 日一篇 1999 年收稿、2001 年发表于《中国机械工程》的论文《基于多Agent技术的CAPP系统体系结构的研究》（盛步云、杨明忠）在 AI 圈走红：它已讨论 Agent 的自主规划、任务拆解、学习与记忆、人机交互，以及多 Agent 的上下级、对等、分层三种组织方式，并为工艺规划设计了产品、协调、资源、执行、用户五类 Agent。它提醒我们：任务分解、记忆、角色分工、协作冲突这些「新热词」，其实是 Agent 的长期母题。对产品，组织架构与权限/协作协议往往比模型更「耐时间」，值得从旧系统设计里取经。</div>
+    <div class="links"><a href="https://www.qbitai.com/2026/12/515519.html">量子位</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目 · GitHub 今日热榜<span class="count">3 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">VoltAgent/awesome-design-md：把品牌设计系统写成 DESIGN.md，让编码 Agent 直接生成匹配 UI（+1600★）</span><span class="arrow">▸</span></summary>
+    <div class="body">今日新增约 1600 星、总量约 13.5 万星，收录按主流品牌设计系统整理的 DESIGN.md 文件：丢进项目，编码 Agent 就能生成风格匹配的界面。它把「设计上下文」变成可分发、可版本化的文件，和 Skills、插件规范一起，说明 Agent 的能力载体正在从 prompt 走向「结构化上下文包」。对电商团队，把品牌色、字号、组件规范写成 DESIGN.md，Agent 产出的商品页、活动页会更一致，返工更少。</div>
+    <div class="links"><a href="https://github.com/VoltAgent/awesome-design-md">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">Niko1221/Strata：一键在任意消费级硬件跑大模型，兼容 Intel/AMD/NVIDIA/Apple（+804★）</span><span class="arrow">▸</span></summary>
+    <div class="body">今日新增约 804 星、总量约 5.2 万星，主打「big AI models on any consumer hardware」：Windows / Linux / Mac 一键安装，推理引擎覆盖 Intel、AMD、NVIDIA 与 Apple 硬件。它把本地部署的门槛继续压低，让「不联网也能跑的中等模型」更容易进入实际工作流。对商家侧与跨境团队，本地化的比价、文案、客服小模型可以私有部署，兼顾数据合规与成本。</div>
+    <div class="links"><a href="https://github.com/Niko1221/Strata">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">Infisical：为 AI Agent 管理密钥、证书与访问权限的开源平台（+499★）</span><span class="arrow">▸</span></summary>
+    <div class="body">今日新增约 499 星、总量约 3.2 万星，定位是「secrets、certificates、access 与 AI Agents」的统一管理平台。随着 Agent 开始持有凭证、调用支付与外部系统，密钥管理正从 DevOps 的边缘问题变成 Agent 安全的核心基础设施。它和今天的 PQC 联合声明、Salesforce Agent Identity 形成同一条主线：给 Agent 分配短期凭证、最小权限、可轮换密钥，并留下审计记录。</div>
+    <div class="links"><a href="https://github.com/Infisical/infisical">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">8 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">EwokOS/KUDA：CUDA 在 GitHub 被「开源」，60 万行自研、部分推理反超官方 TensorRT</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 5 日曝光的 EwokOS 项目由开发者 Misa Zhu 用 8 年、约 8000 次提交、约 60 万行代码完成：底层是微内核操作系统，上层 KUDA 提供 CUDA Driver API 的源码级兼容，已打通 NVIDIA GA10B、高通 Adreno 690、博通 VideoCore VII 三类 GPU，全部 Apache-2.0。实测在 Jetson Orin Nano Super 8GB 上，Llama-3.2-1B 与 Qwen3-4B 的解码速度达 llama.cpp 的 1.46–1.53 倍、同量化 TensorRT 的 1.10–1.48 倍；Gemma4-E4B 只有 EwokOS 跑得动，常驻内存约 330MB。严格说这不是「英伟达源码开源」，而是一套绕开 CUDA 生态的黑盒兼容层 + 微内核实验，但它对多硬件后端、驱动热替换、以及「让 AI 维护小内核」的探索，值得 AI Infra 团队关注。</div>
+      <div class="links"><a href="https://www.qbitai.com/2026/12/515097.html">量子位</a><a href="https://github.com/MisaZhu/ewokos">GitHub</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">Cursor 开源插件规范与官方插件：编码 Agent 的插件/MCP 生态开始标准化（+274★）</span><span class="arrow">▸</span></summary>
+      <div class="body">今日新增约 274 星、总量约 2.2 万星，仓库给出 Cursor 的插件规范与官方插件。编码 Agent 正在从「一个对话框」演化为有扩展点的平台：插件可以封装工具、连接器与领域能力，和 MCP、Skills、DESIGN.md 一起构成「Agent 能力分发」的几层标准。对团队，尽早把内部工具（构建、发布、监控、商品/订单系统）封装成插件或 MCP 服务，比反复写 prompt 更可持续。</div>
+      <div class="links"><a href="https://github.com/cursor/plugins">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">Black Forest Labs 发布 FLUX 3.1 Image：1MP 3 秒出图，Fast 版 $0.015/张，Elo 逼近 Quality 版</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 3 日 Black Forest Labs 发布 FLUX 3.1 Image：Fast 模式 1MP 约 3 秒、定价 $0.015/张，Quality 模式 $0.030/张，16MP 不到 15 秒，首发两周（12 月 3–17 日）五折；新增遮罩编辑与 4K 细节。Artificial Analysis 12 月 4 日榜单上，Fast 版 1184 Elo、Quality 版 1185 Elo，Fast 只差 1 分，且整体超过 Nano Banana 2.1。图像生成正在进入「质量、速度、单价」三重内卷。对电商，主图、场景图与 A/B 素材的批量生成成本大幅下降，但品牌一致性与版权审核仍需人工兜底。</div>
+      <div class="links"><a href="https://bfl.ai/blog/flux-3-1">Black Forest Labs</a><a href="https://beatapi.io/blog/what-is-flux-3-1-image">基准与定价</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">Ai2 开源 Molmo 3：4B/8B 视觉语言模型统一 3D 几何感知与 2D/3D grounding</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 3 日 Ai2 发布 Molmo 3，提供 4B 与 8B 两个开放权重版本，把场景几何感知、2D/3D grounding、空间与具身推理统一进一个 VLM，同时保留图像与视频理解能力，并开放权重、数据与代码。它把「3D 空间理解」带进开源模型，而不只停留在闭源旗舰。对电商，商品 3D 形态、货架与仓储空间推理都有了可私有化的基座；对具身与机器人场景，也是低成本的研究起点。</div>
+      <div class="links"><a href="https://allenai.org/blog/molmo3">Ai2 博客</a><a href="https://allenai.org/papers/molmo3">论文</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">Nature Methods｜Simulating the cell: from prediction to planning：细胞模拟从「预测」走向「规划实验」</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 4 日 Nature Methods 发表评论《Simulating the cell: from prediction to planning》（第 23 卷，2332–2334 页），属于该刊「Method of the Year 2026: Genome-scale cell perturbation」专题。核心观点是：细胞模拟的价值正从「预测某个扰动的后果」转向「在真实实验之前规划干预与实验设计」——先模拟、再决定做什么实验。这代表 AI4S 从分类/回归式预测，走向可指导行动的科学规划。对产品团队，「先仿真、再执行」的思路同样适用于供应链、定价与库存策略的压力测试。</div>
+      <div class="links"><a href="https://www.nature.com/articles/s41592-026-03359-5">Nature Methods</a><a href="https://www.nature.com/collections/aicabcidff">Method of the Year 2026</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">Amazon 发布 Chronos-3：自然语言引导的时间序列基础模型，三大基准登顶</span><span class="arrow">▸</span></summary>
+      <div class="body">Amazon Science 12 月 5 日发布 Chronos-3 时间序列基础模型，首次支持用自然语言上下文引导预测（例如把促销、天气、供应中断等背景写进提示），Chronos-3 Large 在 fev-bench、GIFT-Eval、TIME 三个基准上排名第一，Base 版在 90% 任务上比 Chronos-2 更准，提供 Tiny 到 Large 五个尺寸。它把「用一句话描述业务背景」变成预测模型的输入，降低了专业特征工程的门槛。对电商与外贸，销量、备货、物流时效的预测可以直接吃进活动日历与政策文本，值得尽快做私有化评测。</div>
+      <div class="links"><a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language">Amazon Science</a><a href="https://github.com/amazon-science/chronos-forecasting">GitHub</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">Microsoft Clarity 黑五/网一报告：AI Agent 贡献约 1/500 会话成交，购物 Agent 仍以「逛」为主</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 3 日 Microsoft Clarity 基于 979 个电商项目、1,047 个域名（11 月 18–30 日）发布报告：感恩节周 Agent 会话增长 23%、人类增长 16%；11 月 28 日达到峰值约 49.8 万 Agent 会话。Meta Muse 以 304 万会话、6,148 笔检测到成交（0.20%）居首，OpenAI 192 万会话 / 0.17%，Anthropic 0.71%、Copilot 0.90%（但流量小），整体约每 500 个 Agent 会话才有 1 笔检测成交。Agent 带来的流量增长快，但「研究、比价、逛」仍远多于直接下单。对电商，优化 Agent 可读的商品/库存/价格与顺畅的人工接管，比只盯 GMV 更现实；Clarity 的 Agent Activity 面板可用来做归因。</div>
+      <div class="links"><a href="https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/">Microsoft Clarity</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">Meta Muse Charm $299 开售：下单入口变成「对 Agent 说一句话」</span><span class="arrow">▸</span></summary>
+      <div class="body">Meta 的 299 美元 Muse Charm 于 12 月 1 日开售，购买方式就是向 Meta 的 Muse AI Agent 提出需求，设备可扫描商品并结合 Muse 完成发现与下单；外界普遍将其解读为 Meta 从「像素（广告/内容）」转向「支付（可货币化的 Agent 行动）」的关键一步。配合 Clarity 的数据（Muse 已是最大 Agent 流量来源），「Agent 原生购物入口」正在从概念变成可观测的流量。对跨境卖家，商品数据要能被 Agent 正确解析、比价与授权下单；零售商对第三方 Agent 的准入与结算规则，会成为新的渠道门槛。</div>
+      <div class="links"><a href="https://www.syncxperts.com/blog/meta-muse-charm-ai-agent-shopping">SyncXperts 解析</a><a href="https://www.forbes.com/sites/maureenkerr/2026/11/29/meta-muses-black-friday-test-shows-ai-agents-need-retailer-approval/">Forbes</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">2 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">F5 以约 7 亿美元收购 Agent 安全公司 Zenity，15 个月第三笔 AI 安全并购</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 4 日 F5 宣布以约 7 亿美元现金（外加留任股权）收购 AI Agent 安全公司 Zenity，并上调 2027 财年收入增速指引至 9%–10%；交易将用账面现金与最高 5 亿美元定期贷款完成。这是 F5 近 15 个月内的第三笔 AI 安全收购，意味着 Agent 的身份、权限与行为防护正被视为企业级「必需品」。对产品，Agent 安全会像 WAF 一样进入采购清单：能否证明「谁授权、做了什么、是否越权」将决定能否进大客户。</div>
+    <div class="links"><a href="https://au.marketscreener.com/news/f5-to-acquire-ai-agent-security-leader-zenity-ce7851ddd089f125">MarketScreener</a><a href="https://it.tradingview.com/news/seekingalpha:cfaea62b7094b:0-f5-to-buy-ai-security-firm-zenity-for-700m-lifts-fy2027-revenue-growth-outlook/">TradingView</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">开源中国（Gitee）完成 D 轮融资，加码 AI DevSecOps 与「模力方舟」</span><span class="arrow">▸</span></summary>
+    <div class="body">据《经济参考报》12 月 3 日报道，开源中国/Gitee 完成 D 轮融资，资金将用于迭代 Gitee-DevSecOps 信创研发平台与 MoArk 模力方舟 AI 平台，并推进「供给—交付—联盟」的开发者生态。国产开源与 AI 研发工具链继续获得资本支持，方向从「代码托管」转向「AI 原生的研发效能 + 安全」。对研发团队，国产化研发平台与 AI 编程的结合是可关注的中长期选项，尤其在信创与数据合规约束下。</div>
+    <div class="links"><a href="http://jjckb.xinhuanet.com/20261203/d662bafe455b4ed08ba9a8fab38a6d6f/c.html">经济参考报</a><a href="https://blog.gitee.com/2026/01/22/oschina-gitee-series-c-funding-intelligent-rd/">Gitee 博客</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">6 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 6 篇）</h4>
+    <ol>
+      <li><strong>Agent 评测的「成本—可靠性—可理解性」三角</strong>（<a href="#papers-3">#3</a>、<a href="#papers-5">#5</a>、<a href="#papers-6">#6</a>）：一篇算清「脚手架税」，一篇证明「成功率不等于过程可信」，一篇把长轨迹压缩成可审计的目标树。Agent 的竞争正从「答对」转向「可负担、可复核」。</li>
+      <li><strong>AI4S 的两条路径：结构化先验 vs 类人表征</strong>（<a href="#papers-2">#2</a>、<a href="#papers-1">#1</a>）：蛋白折叠 Agent 在「有模板」时逼近 AlphaFold3、闭卷则腰斩，说明领域先验仍是瓶颈；多模态模型则自发收敛出类人的情绪几何，提示「表征」本身也值得研究。</li>
+      <li><strong>自我改进的「减速带」</strong>（<a href="#papers-4">#4</a>）：受控实验里，自我进化的编辑器并没有越改越强，反而更省 token。RSI 的叙事需要更严格的 A/B 与回退机制。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-2">Dream-Folding-Bench（arXiv）</a>：用编码 Agent 做蛋白折叠，有模板逼近 AF3、闭卷不到一半，AI4S 的「先验—工具—评估」范式样本，<strong>精读</strong>。</li>
+      <li><a href="#papers-3">HarnessTax（arXiv）</a>：复杂 harness 成本高 2.1 倍却无成功率收益，子 Agent 贵 3 倍，Agent 成本建模必读，<strong>精读</strong>。</li>
+      <li><a href="#papers-1">情绪几何（Nature Machine Intelligence）</a>：1,200 万判断、2,180 段视频、30 维情绪空间，多模态模型自发逼近人类表征，<strong>精读</strong>。</li>
+      <li><a href="#papers-5">RLVR Makes Agents Win More（arXiv）</a>：成功率上升不等于轨迹可靠，长程后段可靠性下降、过期信念残留，<strong>选读</strong>。</li>
+      <li><a href="#papers-6">TraceMetis（arXiv）</a>：用目标树理解 450+ 步的长轨迹，78.7% 被判定有用，Agent 可观测性方向，<strong>选读</strong>。</li>
+      <li><a href="#papers-4">Waiting for Gödel（arXiv）</a>：自我改进的编辑器未变强、只用更少 token，RSI 需谨慎，<strong>泛读</strong>。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>我们的选品/询价 Agent 的 harness 成本是多少？能否像 Pi 的 4 工具 Pareto 一样做「工具减法」，把省下的预算投到验证而不是多 Agent（<a href="#papers-3">#3</a>）？</li>
+      <li>450+ 步的采购任务，如何在后期做轨迹审计与「过期信念」清理？目标树式的 trace（<a href="#papers-6">#6</a>）能否直接接进我们的观测面板（<a href="#papers-5">#5</a>）？</li>
+      <li>商品目录、合规规则、供应商画像，能否像 AF3 的模板那样成为 Agent 的「闭卷先验」，让它在没有检索时也不至于腰斩（<a href="#papers-2">#2</a>）？</li>
+      <li>买家模拟与内容 A/B 是否可以用 30 维情绪向量替代离散标签，做出更细腻的「情绪—转化」实验，同时守住不操纵用户的底线（<a href="#papers-1">#1</a>）？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">Nature Machine Intelligence｜Multimodal LLMs converge towards the human-like geometry of abstract emotion：多模态模型自发收敛出类人的「情绪几何」</span><span class="arrow">▸</span></summary>
+    <div class="body">论文收集约 1,200 万条情绪判断、2,180 段视频，构建 30 维情绪空间，发现多模态大模型对抽象情绪的表征会自发收敛到与人类相似的几何结构，并可用于预测 fMRI 中颞顶联合区（TPJ）的活动，还能反向操控视频生成的「情绪走向」；同时调和了「基本情绪类别」与「连续维度」两种长期争论。它说明情绪不只是标签，而是可度量、可迁移、可用于生成的连续表征。对 Agent 产品，买家模拟、内容风格控制与客服语气都可以从「离散标签」升级为「向量空间」，但也放大了情绪操纵的伦理风险，需要边界与审计。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s42256-026-01338-1">Nature Machine Intelligence</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜Dream-Folding-Bench：编码 Agent 做蛋白折叠，有模板逼近 AlphaFold3、闭卷不到一半</span><span class="arrow">▸</span></summary>
+    <div class="body">论文把蛋白质折叠做成面向编码 Agent 的基准：模型需要在给定工具与反馈下写出预测流程。最强模型 Fable 5.2 在开卷（可用模板）条件下达到 56.9%，已接近 AlphaFold3；但闭卷仅 24.1%，不足一半，且用 Rosetta 做候选选择的效果仅略高于随机。它揭示 AI4S 的真实瓶颈不在「写代码」，而在领域先验、模板与评估工具链。对做垂直 Agent 的团队，这正说明「结构化知识 + 可靠评估器」比单纯换更强模型更能决定上限。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.05675">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜HarnessTax：复杂脚手架成本高 2.1 倍却无成功率收益，子 Agent 贵 3 倍</span><span class="arrow">▸</span></summary>
+    <div class="body">论文系统测量「harness 税」：在相同任务上，Claude Code 式复杂脚手架的成本约为轻量 Pi 的 2.1 倍，但成功率没有提升；引入子 Agent 会把成本推到约 3 倍，同样没有收益；而只保留 4 个工具的 Pi 位于成本—效果 Pareto 前沿。它把「多 Agent、多工具、多轮反思」从默认正确变成需要证明的假设。对生产系统，先建立成本基线、再做工具减法，往往比堆编排更能提升 ROI；这也是对「Agent 越复杂越强」的直接反驳。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.05657">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜Waiting for Gödel：自我改进的编辑器并未变强，只用更少 token</span><span class="arrow">▸</span></summary>
+    <div class="body">论文构建了一个「自我改进」的受控实验：让模型进化自己的编辑器（editor）去改写目标程序，观察是否出现递归自我改进（RSI）。结果显示，进化出的编辑器并没有比基线更强，反而消耗更少 token；一旦提示词发生微小变化，此前积累的优势就被大幅收窄。它给 RSI 的乐观叙事踩了一脚刹车：自我改进的收益高度依赖环境稳定性，迁移到新分布就可能失效。对产品，自动化 prompt/策略进化必须配合严格 A/B、分布外测试与回退开关，不能把「会改自己」当成能力保证。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.06167">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜RLVR Makes Agents Win More：成功率上升不等于轨迹可靠，长程后段可靠性下降</span><span class="arrow">▸</span></summary>
+    <div class="body">论文在 EACL 2026 提出对 Agent 轨迹可靠性的系统评估，从事实接地（grounding）、逻辑连贯（coherence）与时间一致性（temporal）三个维度打分，发现「任务成功率更高」并不等于「过程更可信」：可靠性在长会话后段明显下降，且模型会保留已经过期的信念继续行动。它把评测焦点从结果指标转向过程质量。对电商 Agent，采购、询价、售后往往跨越几十上百步，必须做轨迹审计与状态刷新，否则「赢了任务、埋了风险」。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.06002">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-6">
+    <summary><span class="num">6</span><span class="t">arXiv｜TraceMetis：用目标树理解 450+ 步长轨迹，78.7% 被判定「有用」</span><span class="arrow">▸</span></summary>
+    <div class="body">论文提出 TraceMetis，把 Agent 的长执行轨迹组织成「目标树」，让评审者能沿着目标—子目标—动作—证据的层级理解它为什么这么做；在超过 450 个动作的轨迹上，有用率达到 86.8%，整体 78.7%，并在与 Sol、Gemini 4 Carbon、Opus 5.5 的对比中获得 73% 的偏好。它把可观测性从「日志堆」推进到「可读证据结构」。对 Agent 产品，把 trace 结构化并接入人工复核与自动告警，是把长程自动化真正交付给企业的前提。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.05953">arXiv</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-06
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
