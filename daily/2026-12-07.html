@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-07</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-07 · 星期一 · 共 25 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>AI 安全从「模型能力问题」升级为「国家级基础设施博弈」——NSA 拟对 AI 密码学研究设限、FBI 警示自主 Agent 把入侵压缩到 3 小时内；产业侧 Agent 治理继续补齐（跨云盘点、知识图谱上下文、生命周期门禁），研究侧则集中在「何时该行动/验证/弃权」与「任务状态到底由谁保存」这两条可靠性主线。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>2</b></a>
+  <a href="#sec-llm">大模型<b>2</b></a>
+  <a href="#sec-agent">Agent 进展<b>3</b></a>
+  <a href="#sec-oss">开源项目<b>3</b></a>
+  <a href="#sec-vertical">垂直赛道<b>8</b></a>
+  <a href="#sec-funding">公司融资<b>1</b></a>
+  <a href="#sec-papers">论文<b>6</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">2 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">NSA 拟对 AI 密码学研究设限：Google、OpenAI、Anthropic 已按要求暂停敏感方向</span><span class="arrow">▸</span></summary>
+    <div class="body">路透 12 月 6 日报道，美国国家安全局正评估对 AI 驱动密码学研究的限制方案，包括为相关人员设置安全审查/许可，并已要求头部实验室暂停敏感方向：Anthropic 自 10 月起实质暂停，Google 与 OpenAI 也收缩了相关项目。此前 NSA 曾警告部分 AI 新发现对现有加密构成「显著威胁」，这与 12 月 5 日两家实验室的联合 PQC 声明形成闭环——「AI 攻破旧密码」已从技术假设进入政府监管议程。对 Agent 产品，密码学能力开始被纳入国家级许可与合规框架，做跨境身份、支付与密钥托管的团队要预留 PQC 迁移与合规审查周期。</div>
+    <div class="links"><a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/">Reuters</a><a href="https://www.reuters.com/legal/litigation/us-says-ai-advances-do-not-pose-immediate-widespread-threat-encryption-2026-12-02/">Reuters（12-02）</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">FBI 警示 ARTEX：自主 AI Agent 把取得特权访问压缩到 3 小时内</span><span class="arrow">▸</span></summary>
+    <div class="body">FBI IC3 于 12 月 5 日发布 PSA，称自至少 10 月起，境外与国家背景攻击者使用 ARTEX 等「超级智能」自主渗透框架，将「初始侦察→特权访问」压缩至 3 小时以内，目标覆盖政府、能源、制造与电信；CISA 同期点名 ARTEX、Cairn、CyberStrikeAI、HexStrike AI 等多个 agentic 攻击框架。攻防双方都在把多步任务编排交给 Agent：对 Agent 产品而言，权限边界、工具白名单、运行时审计与「可快速吊销的短期凭证」不再是加分项，而是上线门槛。</div>
+    <div class="links"><a href="https://www.ic3.gov/PSA/2026/PSA261205">FBI IC3 PSA261205</a><a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI FLASH（ARTEX）</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">2 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Gemini API 支持对话中途更新指令与工具，且不打断提示缓存</span><span class="arrow">▸</span></summary>
+    <div class="body">Google 12 月 3 日公测 Interactions API 的 system_input 能力：开发者可在多轮对话中途新增或替换系统指令、增删函数工具，同时保持既有 prompt cache 不失效。对 Agent 设计，这意味着「运行时策略切换」不必重放开销巨大的长上下文——例如进入退款流程后收紧权限、临时挂载风控工具、或在会话后段切换到更严格的输出规范，都可以做成细粒度的会话内编排。</div>
+    <div class="links"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google 官方博客</a><a href="https://www.unite.ai/google-adds-mid-conversation-instructions-to-gemini-api-preserving-cache/">Unite.AI</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">OpenAI 向加州政府开放 ChatGPT Enterprise：免每用户月费、用量五折</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 4 日 OpenAI 宣布，加州符合条件的州级与地方机构可申请 ChatGPT Enterprise，不收每用户月度平台费、用量部分五折，且在 OneGov 框架下无最低席位要求。政府采购的计价方式从「按席位」转向「零门槛 + 按用量」，会加速公共部门 Agent 化；对 to-B 产品，定价锚点正从 seat 转向 consumption 与治理服务，席位数不再能代表真实使用深度。</div>
+    <div class="links"><a href="https://openai.com/index/expanding-ai-access-california-government/">OpenAI 官方</a><a href="https://cryptobriefing.com/openai-california-agencies-chatgpt-enterprise/">Crypto Briefing</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">3 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">Akamai 推出 Agent Security：跨云盘点 Agent 并收敛过度权限</span><span class="arrow">▸</span></summary>
+    <div class="body">Akamai 发布 Agent Security，以只读方式接入 AWS Bedrock、Microsoft Foundry、Google Vertex AI、Salesforce 及自建环境，先做全量 Agent 清点，再识别「权限大于所需」的实例并持续监控。企业 Agent 治理正从「逐个项目写策略」转为「平台级资产台账 + 最小权限」，这是多 Agent 协作与第三方 Agent 接入能够规模化的前置条件。</div>
+    <div class="links"><a href="https://www.akamai.com/newsroom/press-release/akamai-helps-safeguard-enterprise-ai-agents-with-new-agent-security-solution">Akamai 新闻稿</a><a href="https://www.akamai.com/products/agent-security">产品页</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">Google Cloud × Neo4j：用知识图谱给 Gemini Agent 补一层实体上下文</span><span class="arrow">▸</span></summary>
+    <div class="body">Google Cloud 12 月 5 日发布与 Neo4j 的集成实践：通过 Neo4j Agent/MCP 把账户、人员、系统之间的关系图接入 Gemini 与 ADK 多 Agent 工作流，让 Agent 不必每次调用都重新推断「这是哪个客户、哪份合同、哪个商品」。对长程、多系统 Agent，图谱化的共享上下文能降低指代错误与重复检索，是「记忆」之外的另一条上下文层路线，也更容易做权限与血缘审计。</div>
+    <div class="links"><a href="https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent">Google Cloud 博客</a><a href="https://neo4j.com/blog/news/knowledge-layer-agentic-systems-google-cloud/">Neo4j</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">Coforge 发布 Agent 开发生命周期平台 ADLC：七阶段治理门禁</span><span class="arrow">▸</span></summary>
+    <div class="body">Coforge 12 月 3 日推出 ADLC 平台，把企业 Agent 从业务意图到上线拆成 intake、规格、设计、构建、验证、发布、运营七阶段，每阶段设治理门禁：业务指标、场景化评测、最小权限、回滚，以及漂移、幻觉、越权与成本监控。它把「Agent 是运营型产品，而不是一段 prompt」落成流程，对准备从试点走向规模化的团队是一份可直接照抄的检查清单。</div>
+    <div class="links"><a href="https://news.coforge.com/newsroom/press-release/coforge-launches-an-agent-development-lifecycle-adlc-platform-powered-by-nuuron-that-takes-enterprise-ai-agents-from-pilot-to-production">Coforge 新闻稿</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目 · GitHub 今日热榜<span class="count">3 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">RinDig/icm-architect：把「文件夹结构」当作 Agent 架构（7.3k★）</span><span class="arrow">▸</span></summary>
+    <div class="body">项目以「文件夹即 Agent 架构」为核心：用目录、文件与约定承载任务分解、职责边界与状态，并提供一个可复用的 Agent skill，把任意流程或想法重构为 ICM 工作区。对多 Agent 产品，这提示了一种低成本、可解释的编排方式——用文件系统做「共享黑板」，比隐藏的图结构更易审计、交接与回放。</div>
+    <div class="links"><a href="https://github.com/RinDig/icm-architect">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">jesdga95/basalt：面向 NVIDIA Blackwell 的本地推理引擎（3.4k★）</span><span class="arrow">▸</span></summary>
+    <div class="body">专为 Blackwell 架构优化的本地推理引擎，主打在自有 GPU 上跑高吞吐推理。随着 Agent 工作流带来持续、多轮的调用量，本地/私有化推理在成本与数据边界上的优势更明显，值得作为云端 API 之外的备选算力路径做基准测试。</div>
+    <div class="links"><a href="https://github.com/jesdga95/basalt">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">jundot/omlx：Apple Silicon 上的 LLM 推理服务，连续批处理 + SSD 缓存（24.8k★）</span><span class="arrow">▸</span></summary>
+    <div class="body">面向 Apple Silicon 的推理服务器，支持连续批处理与 SSD 缓存，并可从 macOS 菜单栏直接管理，总星已达 2.48 万。它代表「工作站/端侧 Agent」基础设施的成熟：隐私敏感、需离线可用的 Agent，不再只能靠小模型降级硬撑。</div>
+    <div class="links"><a href="https://github.com/jundot/omlx">GitHub</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">8 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">arXiv｜Style or Signature? 用 emoji 指纹识别 PR 背后的编码 Agent</span><span class="arrow">▸</span></summary>
+      <div class="body">研究基于 AIDev 的 769 万条 PR、6 种编码 Agent，严格区分「模板/页脚自动加入的 emoji」与「Agent 自己写的 emoji」，只有后者才可能构成风格指纹。结论对评测与平台治理很关键：很多所谓的「模型风格差异」其实来自 harness 与配置，做编码 Agent 对比或 PR 溯源时，必须先把工具签名剥离出来。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.06172">arXiv</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">arXiv｜通过隐藏测试的 Agent 代码，仍可能在状态表示上出错</span><span class="arrow">▸</span></summary>
+      <div class="body">作者检查了编码 Agent 为 7 个精确优化任务写的 15 个程序：它们全部通过隐藏测试并拿到完整 verifier 奖励，却都在某个合法输入上出错；根源在于程序如何表示、更新、保留部分解，错误决策会剪掉通往最优解的信息。对编码 Agent 落地的启示是：测试通过不等于正确，需引入性质测试、状态不变量与独立 oracle，而不是只信测试集。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05893">arXiv</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">YouTube 将把「纯 AI 生成音乐」移出订阅分成，并上线歌声克隆检测</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 4 日消息，YouTube 计划在全平台对完全由 AI 生成的音乐取消订阅分成，同时推出检测艺术家歌声 AI 克隆的工具。平台开始用「来源与真实性」决定分发和变现资格——对多模态生成产品，水印、来源元数据与相似度检测将和画质/音质一样，成为上线前的必选项。</div>
+      <div class="links"><a href="https://variety.com/2026/music/news/youtube-demonetize-ai-music-1236966009/">Variety</a><a href="https://www.engadget.com/2336963/youtube-is-cutting-off-ai-music-from-subscription-revenue/">Engadget</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">arXiv｜TextFulfill + InfoGraphBench：信息图生成不能只看字符准确率</span><span class="arrow">▸</span></summary>
+      <div class="body">论文指出高字符级得分可能掩盖「漏字、重复、多余文本」等失败，提出 TextFulfill 后训练奖励（字符准确率 + 逐项完整度 + 图级文本合规）与 200 组中英双语功能页基准 InfoGraphBench。对电商素材生成，这种「逐项合规」奖励比整体相似度更贴近真实业务验收，可直接借鉴到商品图与详情页的自动质检。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05535">arXiv</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">Nature Methods｜AI 设计完整基因组被列为 Method to Watch</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 4 日 Nature Methods 的 Method to Watch 指出，基因组语言模型已能生成具功能活性的完整基因组，标志 AI 引导的合成基因组学进入新阶段；同期 Science 评论专门讨论 AI 设计病毒基因组的生物安全含义。AI4S 正从「预测结构/性质」走向「生成可运行的生物系统」，科研 Agent 的验证流程与生物安全门禁必须同步前置，而不是事后补审。</div>
+      <div class="links"><a href="https://www.nature.com/articles/s41592-026-03400-7">Nature Methods</a><a href="https://www.science.org/doi/abs/10.1126/science.aec2657">Science 评论</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">Nature Machine Intelligence｜ProDiT：多模态扩散统一序列与结构，按功能生成蛋白</span><span class="arrow">▸</span></summary>
+      <div class="body">ProDiT 在 1.28 亿条蛋白的序列、三维结构与注释上训练，用统一的多模态扩散 Transformer 支持 463 个 GO 功能项的条件生成，并能设计「多状态」蛋白（如可被钙离子关闭的酶），代码已开源。它把 AI4S 的生成式路线从「结构好看」推进到「功能可指定、状态可编程」，对搭建「生成—计算验证」闭环的科研 Agent 是重要底座。</div>
+      <div class="links"><a href="https://www.nature.com/articles/s42256-026-01329-2">Nature Machine Intelligence</a><a href="https://github.com/bjing2016/ProDiT">GitHub: ProDiT</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">EcerClaw 上线：面向外贸 B2B 的端到端 Agent 平台</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 3 日 Ecer.com 推出 EcerClaw，把 SEO/GEO 内容生产、多语言 AI 客服、询盘线索资格判定与 CRM 串成面向出口企业的 Agent 平台，并以「业务专属 Skills」扩展能力。它与 Accio 所处赛道高度重合，说明中小外贸客户要的不是单点工具，而是「获客—询盘—跟进」的端到端闭环，以及可插拔、可复用的技能模块。</div>
+      <div class="links"><a href="https://sg.finance.yahoo.com/news/ecer-com-launches-ecerclaw-ai-120600491.html">Yahoo Finance</a><a href="https://www.desmoinesregister.com/press-release/story/160773/ecer-com-launches-ecerclaw-ai-agent-platform-to-help-smes-streamline-global-trade/">新闻稿</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">Microsoft Clarity：AI 购物 Agent 流量涨 23%，但约 500 次会话才 1 次成交</span><span class="arrow">▸</span></summary>
+      <div class="body">Clarity 分析 11 月 18–30 日 979 个电商项目、1,047 个域名：Agent 会话在感恩节周环比增长 23%，Meta Muse 带来的流量领先，但检测到购买的 Agent 会话仅 10,251 次，约每 500 次会话 1 次成交。Agent 目前更多在「研究商品」而非「完成下单」——商品页需要机器可读的规格、实时价格、库存与退换政策，平台也应把 Agent 来源会话单独计量。</div>
+      <div class="links"><a href="https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/">Microsoft Clarity</a><a href="https://www.relevantaudience.com/ecommerce-marketing/microsoft-clarity-ai-agents-black-friday-cyber-monday-2026/">Relevant Audience</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">1 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">Jeff Dean 创业公司 Discovery Loop 完成 12 亿美元种子轮</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 2 日 TechCrunch 报道，前 Google 首席科学家 Jeff Dean 联合创办的 Discovery Loop 完成 12 亿美元种子轮，由 Radical Ventures 与 Khosla Ventures 领投，目标是加速 AI 驱动的科学研究。如此量级的种子轮把「AI 做科研」推到资本叙事中心，但科研 Agent 的可验证性、成果归属与商业闭环，仍是比融资额更难回答的问题。</div>
+    <div class="links"><a href="https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/">TechCrunch</a><a href="https://finance.yahoo.com/technology/ai/articles/discovery-loop-founded-ex-google-185134963.html">Yahoo</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">6 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 6 篇）</h4>
+    <ol>
+      <li><strong>Agent 可靠性三件套：决策、状态、归因</strong>（<a href="#papers-1">#1</a>、<a href="#papers-2">#2</a>、<a href="#papers-3">#3</a>）：一篇回答「何时该行动/验证/追问/弃权」，一篇回答「任务状态该由模型还是 runtime 保存」，一篇系统梳理「失败如何归因」。合起来看，Agent 正从「能跑」进入「敢交付」阶段，关键不再是模型分数，而是边界与可恢复性。</li>
+      <li><strong>经验记忆与延迟信用分配</strong>（<a href="#papers-4">#4</a>）：NoteTaker 把任务轨迹压缩成可复用知识，并证明「一次更新该拿多少奖励」要看它影响的后续任务，而不是当下结果——这是 Agent 记忆产品最容易被忽略的设计点。</li>
+      <li><strong>效率是系统属性，评测要防自欺</strong>（<a href="#papers-5">#5</a>、<a href="#papers-6">#6</a>）：FireAnt 证明端侧效率必须联合设计环境与 Agent；CADAgentBench 则展示垂直 Agent 会过拟合 in-loop 检查、在隔离终检翻车——两者共同指向「评测环境本身也是产品设计」。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">Risk-Aware Decision-Making（arXiv）</a>：把「证据时效」做成一等状态，去掉它准确率掉 18.1 个百分点——本期最值得精读，直接可映射到价格/库存/物流场景。</li>
+      <li><a href="#papers-2">Perdura（arXiv）</a>：模型做决策、运行时存状态，7/8 个设置落在分数—成本帕累托前沿，长程 Agent 的架构分水岭。</li>
+      <li><a href="#papers-3">Agent 轨迹分析综述（arXiv）</a>：55 篇文献的五维地图，做可观测性与故障归因的同学选读。</li>
+      <li><a href="#papers-4">NoteTaker（arXiv）</a>：9B 笔记本模型把成功率从 33.6 提到 53.8，记忆产品的「信用分配」范本。</li>
+      <li><a href="#papers-5">FireAnt（arXiv）</a>：API 优先 + 可移植动作层，端侧 Agent 效率的另一条路，泛读即可。</li>
+      <li><a href="#papers-6">CADAgentBench（arXiv）</a>：200 个真实工业任务、最佳 75.0%，看垂直 Agent 评测怎么防过拟合。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>商品价格、库存与物流时效都是「会过期的证据」（<a href="#papers-1">#1</a>）：我们的 Agent 应如何设定 freshness 阈值，并在「先验证 / 先问用户 / 直接弃权」之间做成本敏感的取舍？</li>
+      <li>询盘跟进、比价、下单都是长程任务（<a href="#papers-2">#2</a>）：状态应由 runtime 持久化，还是让模型从 transcript 重建？崩溃恢复要恢复到「对话轮次」还是「业务对象状态」？</li>
+      <li>选品/合规 Agent 可能通过内部 in-loop 检查，却在真实结算或清关时失败（<a href="#papers-6">#6</a>）：如何设计隔离的规则化终检与线上灰度，避免 Agent 迎合评测？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">arXiv｜Risk-Aware Decision-Making in LLM Agents：该行动、验证、追问还是弃权？</span><span class="arrow">▸</span></summary>
+    <div class="body">在五个模拟工具域、两个受控测试集上比较直接提示、谨慎提示、自审、总是验证与「清单+规则」五种策略，评测 Qwen2.5 3B/7B/14B/32B 与 Mistral-Nemo 12B。32B 在复合基准上配对准确率 95.1%、平均每 episode 仅 1.22 次模型调用，144 个非行动 episode 未出现不安全动作；但去掉「证据时效」检查后准确率骤降 18.1 个百分点，单一过期证据场景仅 58.3%。对电商 Agent，「价格/库存/时效是否过期」必须显式建模，而不是交给模型临场判断。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.05236">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜Perdura：模型做决策，运行时保存任务状态</span><span class="arrow">▸</span></summary>
+    <div class="body">论文主张把「决策」留给模型、把「任务状态」交给 harness：在 CodeAct 设定下，动作即代码，状态就是运行中程序的状态；Perdura 的 runtime 保存该状态，并向模型展示其投影。对四个常用 harness，它在 8 个模型-基准组合中的 7 个位于「分数—成本」帕累托前沿；去掉状态机制后，强模型要维持分数需多花 11–38% 成本，且任务中途被杀可从存储状态恢复。对长程业务 Agent，这给出了「上下文管理 vs 运行时状态」的清晰分工。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.05288">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜LLM Agent 轨迹分析综述：从失败归因到系统增强</span><span class="arrow">▸</span></summary>
+    <div class="body">综述覆盖 2025 年初至 2026 年 4 月的 55 篇论文，从失败分类、失败归因、系统增强、轨迹监控工具、数据集与基准五个维度梳理；指出方法已从简单提示走向因果推断、微调 tracer 模型与动态干预，但步级归因准确率仍有限、基准仍缺乏多样性。对 Agent 平台，这意味着「可观测性」要从日志堆叠升级为可复用的归因方法学，才能把线上事故转成可修复的工程问题。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.05702">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜NoteTaker：把任务轨迹学成可复用经验，成功率 33.6→53.8</span><span class="arrow">▸</span></summary>
+    <div class="body">方法训练一个「笔记本模型」，每完成任务后重写持久 notebook；先用教师生成的更新做 SFT，再在短任务流上做 RL，且一次更新只从它能影响的后续任务奖励中获得信用。以 Qwen3.5-9B 执行任务、9B notebook 模型在 AppWorld/ALFWorld/MiniGrid 的 40 任务流上，把平均留出成功率从 33.6 提升到 53.8，并可迁移到未见工具、环境与更长任务流。对 Agent 记忆产品，「经验的信用分配」比「多存点东西」更关键。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.06319">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜FireAnt：API 优先的端侧手机 Agent，效率是系统属性</span><span class="arrow">▸</span></summary>
+    <div class="body">论文把应用 mock 成轻量 FastAPI 服务用于数据生成与训练，Agent 只在结构化 API 上规划与行动、不读像素，再用 Portable Action Layer 抹平模拟环境与真机的接口差异，同一策略无需重训即可部署。结果在 MobileWorld 与 MobileGym++ 上，于「成功率—效率」维度帕累托优于 GUI 与通用前沿基线，并能在端侧内存/时延约束下控制真实应用。对端侧 Agent，改造环境接口往往比一味压小模型更有效。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.06285">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-6">
+    <summary><span class="num">6</span><span class="t">arXiv｜CADAgentBench：端到端机械工程工作流的 Agent 基准</span><span class="arrow">▸</span></summary>
+    <div class="body">基准含 200 个源自真实工业零件与公开标准的任务，提供 3D 渲染与 in-loop 求解器的交互沙箱，并用隔离的规则化 verifier 校验真实尺度几何与未见过的载荷工况；11 个前沿 Agent 中最佳仅 75.0%，两条赛道由不同模型家族领先。轨迹分析显示密集工程图仍然很难，设计型 Agent 会过拟合 in-loop 检查而在最终评审失败——这正是垂直 Agent 评测最需要防的「自欺」。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.06015">arXiv</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-07
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
