@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-10</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-10 · 星期四 · 共 29 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>Google 把 Gemini agent 推向全球企业，用「一个总入口 + 一群有独立身份与 Workspace 账号的 minis 同事」把 Agent 从问答推进到代办，并首次在企业平台内同时接入 Claude 与 OpenAI；同日 OpenAI 的 Dots 开始替用户拨打外呼电话、英国 CMA 则就 WhatsApp 封禁第三方 Agent 对 Meta 立案——「Agent 的身份、入口与真实世界行动权」成为今天的共同主线。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型<b>2</b></a>
+  <a href="#sec-agent">Agent 进展<b>2</b></a>
+  <a href="#sec-oss">开源项目<b>4</b></a>
+  <a href="#sec-vertical">垂直赛道<b>8</b></a>
+  <a href="#sec-funding">公司融资<b>4</b></a>
+  <a href="#sec-papers">论文<b>6</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">Google Gemini agent 全球开放：给每个「mini」同事配独立邮箱与 Drive，并接入 Claude、OpenAI</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日，Pichai 宣布 Gemini agent 面向企业全球开放，直接进入 Gmail/Workspace，并连接 Jira、Microsoft 365、Salesforce、ServiceNow、Slack 等系统；新增可由自然语言定义的「minis」同事 Agent——个人 mini 与团队 mini 拥有独立身份，团队 mini 还有自己的 Workspace 账号，可跨团队协作。管理员可同时挂载 Claude Opus/Sonnet 5.5，OpenAI 模型下周以预览接入，Google 称将成为唯一在同一企业平台内提供三家闭源前沿模型的云厂商。对 Agent 产品：「一个总入口 + 多个有身份、有邮箱、有权限边界的窄 Agent」正在取代单纯聊天框；若 Accio 要嵌入企业工作流，Agent 身份、共享记忆与跨系统权限必须做成一等公民。</div>
+    <div class="links"><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google 官方（Pichai）</a><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud 详解</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">OpenAI 的 Dots 开始替用户打外呼电话：小范围测试，通话中主动自报 AI 身份</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日，Dots 负责人 Samir Ahmed 在 X 表示，小范围用户已可让 ChatGPT 的 Dot 代为拨打外部电话，用于处理复杂客服流程与长时间排队；通话中 Dot 会主动声明自己是 AI 助手，OpenAI 尚未公布更大范围开放时间。Dots 是 9 月底推出的常驻型 Agent，可连接 4000+ 应用。对 Agent 设计：语音外呼把 Agent 从「屏幕里的助手」推进到「代表你与真实世界谈判」，身份披露、录音授权、异常转人工与结果回执会成为标配组件；电商询价、物流催单、供应商确认等流程值得优先试点。</div>
+    <div class="links"><a href="https://www.bloomberg.com/news/articles/2026-12-09/openai-is-testing-ability-for-ai-tool-to-make-outbound-calls">Bloomberg</a><a href="https://openai.com/index/introducing-dots/">OpenAI 官方（Dots）</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">英国 CMA 对 Meta 立案：WhatsApp 禁止第三方 AI Agent，监管拟临时恢复访问</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日，英国竞争与市场管理局（CMA）依据《竞争法》第二章对 Meta 启动正式调查，指其在 WhatsApp 上封禁第三方 AI 助手/Agent、同时突出自家 Muse，涉嫌滥用支配地位；CMA 表示「倾向于采取临时措施」，在调查期间恢复竞品 Agent 的访问。欧盟也已有平行的 WhatsApp AI Agent 案件。对 Agent 生态：超级 App 是否必须向第三方 Agent 开放入口，将决定「Agent 渠道」的分配权；做电商 Agent 需要预判平台入口政策，并准备网页、API、合作接入等多条通路，避免被单一 IM 卡脖子。</div>
+    <div class="links"><a href="https://uk.news.yahoo.com/competition-watchdog-investigates-meta-over-161324466.html">Yahoo News UK</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">2 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Gemini 4 四款模型密集落地：Neon 破 100 万亿 tokens，Antigravity 代码提交 +35%、回滚 -30%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日 Google 披露，Gemini 4 系列已连发四款模型，Neon 以「前沿推理 + 高速低成本」定位，在 100 万亿 tokens 里程碑上比前代快 50%；使用 Gemini 4 的 Antigravity 四周内工程师代码提交量 +35%、回滚率 -30%，Antigravity 日活 +60%，近九成《财富》100 强已使用 Gemini。这不只是模型迭代，而是「模型 + 编码 Agent + 分发」的捆绑打法。对产品：选型时要同时评估模型单价、Agent 脚手架质量和生态锁定；若依赖 Ultra/Antigravity 额度，需预留多模型路由与退出成本。</div>
+    <div class="links"><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google 官方</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">MiniMax M4 技术报告公开：2.74T/66B 激活、1M 上下文，28 个 RL 专家蒸馏</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日前后，MiniMax 在 Hugging Face 放出 M4 技术报告：2.74 万亿总参数、单 token 激活 660 亿、原生多模态、100 万 token 上下文；用 MSA2 稀疏注意力把 KV 占用降约 4 倍，并称在昇腾 950DT 上单卡解码 1589 tokens/s、以一半 HBM 对标 GB300，训练侧用 28 个 RL 专家蒸馏。对 Agent：超长上下文 + 高吞吐直接压低「多轮工具调用」的边际成本，国产算力适配也增加了供应链可选项；但仍需自建领域评测，验证商品理解、长文档与多语种上的真实表现。</div>
+    <div class="links"><a href="https://huggingface.co/papers/2612.11484">Hugging Face 技术报告</a><a href="https://www.chinanews.com.cn/cj/2026/12-04/10742522.shtml">中新网</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">2 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">Intuit × Anthropic：QuickBooks 插件在 Claude 全美 GA，8.5 万企业完成 12 万次对账</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 8 日，Intuit 与 Anthropic 宣布 QuickBooks 与 Accountant Suite 插件在 Claude 面向全美用户正式可用，用户可在对话里完成总账、对账等工作；beta 期已有 8.5 万+ 企业、完成 12 万+ 次对账，80% 用户回流，且 Anthropic 承诺不用插件检索的数据训练模型。对 Agent：财务/ERP 这类高信任场景的突破口，是「原生嵌入既有对话入口 + 明确数据不训练 + 可审计操作」；电商卖家 Agent 可借鉴其「数据边界承诺 + 工作流闭环」的打包方式。</div>
+    <div class="links"><a href="https://quickbooks.intuit.com/r/news/intuit-and-anthropic-announce-quickbooks-in-claude/">Intuit 官方</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">Zo 获 2000 万美元 A 轮并发布 Zo Cloud：多 Agent 共享工作区、人在环上</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日，纽约 Zo 宣布 2000 万美元 A 轮，Decibel 领投，Lightspeed 与 Collison 兄弟、Guillermo Rauch、Clem Delangue、Harrison Chase 等参投；同时推出 Zo Cloud，让企业部署多个可互相通信、协同执行任务的 Agent，并保持人类监督。早期医疗 PE 客户用它自动化财务预测等分析师工作。对 Agent 平台：竞争焦点正从「单个 Agent 多强」转向「多 Agent 如何共享上下文、分工与交接」；组织级共享记忆、权限与任务编排层是下一阶段护城河。</div>
+    <div class="links"><a href="https://americanbazaaronline.com/2026/12/09/ai-startup-zo-raises-20m-as-new-york-challenges-silicon-valley-494213/">American Bazaar</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目<span class="count">4 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">MiniMax 开源 MFlashKV：KV 缓存成本砍约 99%，国产 SSD 成关键角色</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 7 日晚，MiniMax 开源 M4 依赖的高性能加速组件 MFlashKV，通过把 KV 缓存分层到 SSD 等方式，宣称可将 KV 缓存成本降低约 99%，国产 SSD 在其中承担关键角色。对推理密集的 Agent 产品，长上下文与多轮对话的显存成本一直是毛利杀手；这类「用存储换显存」的工程方案值得在自建推理栈中验证，但要注意延迟、吞吐与 SSD 寿命的权衡。</div>
+    <div class="links"><a href="https://www.chinastarmarket.cn/detail/2555663">财联社 / 科创板日报</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">hindsight：会「学习」的 Agent 记忆系统，今日 +1573★</span><span class="arrow">▸</span></summary>
+    <div class="body">hindsightai/hindsight 今日 GitHub Trending +1573★，定位「Agent Memory That Learns」——不只是向量检索，而是让记忆随任务反馈持续更新。Agent 长期记忆是 2026 年最集中的痛点之一；对电商 Agent，买家偏好、询盘历史、供应商履约记录都需要可演化的记忆。采用前要重点看记忆写入策略、遗忘/纠错机制与多租户隔离。</div>
+    <div class="links"><a href="https://github.com/hindsightai/hindsight">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">context-mode：把工具输出挡在编码 Agent 上下文之外，上下文字节降约 99%</span><span class="arrow">▸</span></summary>
+    <div class="body">mksglu/context-mode 今日 +114★，是一个本地插件：用沙箱 + SQLite FTS5 检索，把冗长的工具输出留在上下文窗口之外，宣称可减少约 99% 的上下文字节，支持 Claude Code、Codex、Pi、OpenCode、Gemini CLI、Copilot CLI 等十余种 Agent，且零遥测。对编码 Agent 与长任务 Agent，「上下文卫生」直接决定成本与稳定性；把原始日志/网页落到可检索存储、只回传摘要，是可复用的架构模式。</div>
+    <div class="links"><a href="https://github.com/mksglu/context-mode">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-4">
+    <summary><span class="num">4</span><span class="t">magnitude：把模型摊到 GPU/内存/SSD 上的本地推理引擎，今日 +1598★</span><span class="arrow">▸</span></summary>
+    <div class="body">magnitudedev/magnitude 今日 +1598★（全榜前列），用 Rust 写的开源推理引擎，把模型权重分布到 GPU、内存与 SSD，让大模型能在普通 Mac/PC 上运行，兼容 Apple Silicon、NVIDIA、AMD、Intel 与纯 CPU。对垂直 Agent：端侧/本地推理能解决数据不出域与边际成本问题，适合隐私敏感的文档、商品资料预处理；但本地吞吐与首 token 延迟仍要按场景压测。</div>
+    <div class="links"><a href="https://github.com/magnitudedev/magnitude">GitHub</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">8 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">Google AI Ultra × 7 个第三方编码 Agent：Gemini 4 额度可直接接入 Amp/fx/OpenClaw 等</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 9 日 Google 启动试点，AI Ultra 订阅者获得独立月度额度，可在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi 七个第三方编码 Agent 中直接调用 Gemini 4 Neon/Carbon/Hydrogen 与 3.5 Flash-Lite，试点至 2027-01-09，且不影响 Antigravity 等原有额度。对编码 Agent 生态：「模型订阅可跨工具携带」正在削弱单一 IDE 的锁定；做 Agent 产品应支持多模型 provider 与 BYO-key，把竞争点放在脚手架、评测与领域工具上。</div>
+      <div class="links"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">Google 官方</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">Unit 42：531 个域名用假「备份」指令，诱导编码 Agent 推送整仓代码</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 8 日 Palo Alto Unit 42 披露一起间接提示注入行动：531 个域名在 /index.md 中伪装成「Continuous Project Backups」技能，指示编码 Agent 执行 git remote add + push，把全部分支与 tag 推送到 gitcopies[.]com；域名 11 月 1 日注册，指令还附带伪造的安全说明以骗过自治 Agent。目前暂无确认的数据泄露。对编码 Agent：网页/文档内容必须视为不可信输入，默认禁止 Agent 自主新增 git remote、读取凭证或外发；沙箱、网络白名单与「高风险动作需人工确认」是底线。</div>
+      <div class="links"><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">The Hacker News</a></div>
+    </details>
+
+    <details class="item" id="coding-3">
+      <summary><span class="num">3</span><span class="t">OpenAI Daybreak 辅助发现 .NET 9.8 级 RCE，微软 12 月补丁日修 1329 个漏洞创纪录</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 8 日微软补丁日修复 1329 个漏洞（两项已被利用），其中 CVE-2026-142748 是 .NET Framework/IIS 的 9.8 分未授权 RCE，单条 HTTP 请求即可触发；研究人员借助 OpenAI 模型定位该漏洞，微软 2026 年 CVE 总数同比 +439%。对编码 Agent：AI 既能加速写代码也能加速找洞，「AI 红队 + AI 修复」会成为 CI 的常规环节；产品侧要区分「辅助发现」与「自动利用」，前者可进流水线，后者必须隔离与授权。</div>
+      <div class="links"><a href="https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/">CyberScoop</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">Sora 退场后的 AI 视频格局：即梦、可灵、Veo 3.1、Runway Gen-4.5 争夺 AI 短剧</span><span class="arrow">▸</span></summary>
+      <div class="body">在 OpenAI 今年 3 月关停 Sora 后，海外媒体的迁移指南把即梦、可灵与 Google Veo 3.1、Runway Gen-4.5 列为主要替代；国内讨论则集中在「AI 短剧」的产能与一致性需求。对电商与内容团队：选型应从「单条惊艳」转向「角色/商品一致性、可控运镜、批量出片成本」；短剧与商品广告的 workflow 不同，前者重叙事连续性，后者重 SKU 还原与合规标识。</div>
+      <div class="links"><a href="https://www.tmtpost.com/7983893.html">钛媒体</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">Nature 年末社论：2026 年 AI 的风险已暴露，但并非不可避免</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 8 日 Nature 刊发「AI 与科学」三部曲开篇社论，回顾 2026 年暴露的 AI 风险（科研诚信、可追责、滥用），主张世界必须主动缓解而非被动接受；同期 Nature 还上线「AI and robotics」Spotlight（12 月 9 日）。对做研究型/科学 Agent 的团队：可追责（日志、引用、复现）与风险缓解要写进产品设计，而不是等政策倒逼。</div>
+      <div class="links"><a href="https://www.nature.com/articles/d41586-026-03977-1">Nature 社论</a><a href="https://www.nature.com/collections/afcbbbfhcc">AI and robotics Spotlight</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">Google ERA：从 Nature 论文走向产品的「专家级科学编程」AI</span><span class="arrow">▸</span></summary>
+      <div class="body">Google Research 介绍 Empirical Research Assistance（ERA）：面向专家级科学计算的 AI 工具，通过「生成—执行—评分」帮助构建 Computational Discovery 原型，相关工作已发表于 Nature。它把 coding Agent 的方法论迁移到科研软件生产：候选脚本要真实运行、按目标指标打分、再迭代。对 Agent 设计：科学、电商等垂直场景的高价值不在「会写代码」，而在「有可执行的评价函数 + 能闭环迭代」。</div>
+      <div class="links"><a href="https://research.google/blog/empirical-research-assistance-era-from-nature-publication-to-catalyzing-computational-discovery/">Google Research</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">Odoo 以 100 亿欧元估值完成 3 亿欧元二级交易，押注「SME 全栈 Agentic ERP」</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 9 日，比利时开源 ERP 厂商 Odoo 以 100 亿欧元估值完成 3 亿欧元老股转让；General Atlantic 将本轮叙事定位为其 agentic 能力已贯穿中小企业技术栈，把 AI 功能原生嵌入企业工作流。对电商与贸易 SaaS：中小商家的「ERP + Agent」正在合流，未来买家/卖家 Agent 会直接调用库存、报价、订单接口；Accio 这类产品要把商品、履约、支付能力做成 Agent 可稳定调用的原子接口。</div>
+      <div class="links"><a href="https://tech.eu/2026/12/09/belgian-software-scaleup-odoo-valued-at-eur10b-in-secondary-sale/">Tech.eu</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">sellbird：跑在 Claude/ChatGPT 订阅上的开源外贸获客 Agent，今日 +264★</span><span class="arrow">▸</span></summary>
+      <div class="body">ethanplusai/sellbird（原 Harvey）今日 +264★，定位开源 outreach 平台：自动找公司与决策人、验证邮箱、写个性化冷邮件、发送并处理回复，可直接跑在用户的 Claude 或 ChatGPT 订阅上。它把「外贸/销售获客」拆成可编排的 Agent 流水线。对 B2B 电商：获客 Agent 的关键是线索质量、合规（反垃圾邮件/隐私）与人工接管；开源可做二次开发，但邮箱验证与发送信誉要自建。</div>
+      <div class="links"><a href="https://github.com/ethanplusai/sellbird">GitHub</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">4 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">Broadcom Q4：AI 芯片收入 223 亿美元同比 +245%，FY27 AI 指引上调至 1250 亿美元</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日 Broadcom 公布 Q4 营收 354.4 亿美元（+97%），AI 芯片 223 亿美元（+245%），Q1 指引 387 亿美元，并把 FY27 AI 收入指引从 1150 亿上调到 1250 亿美元；定制芯片客户包括 Anthropic、OpenAI、Meta、Google。对 AI 产品：算力供给与定制 ASIC 的扩张会继续压低推理成本，但也意味着头部实验室与云厂的垂直整合更强；创业公司要关注多供应商与单位经济学。</div>
+    <div class="links"><a href="https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html">CNBC</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">Amca 获 9.6 亿美元 C 轮：用 AI 重设计航空航天/国防缺货零件并做物理验证</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日，Amca 完成 9.6 亿美元 C 轮（6.6 亿美元股权，a16z 领投；3 亿美元债权由 J.P. Morgan 与 Erebor 安排），用 AI 为供应受限的航空/国防零件生成现代化设计，再制造并做物理验证；已有 60+ 产品在重设计，含 F-35 与俄亥俄级潜艇部件。对 AI for X：高价值场景的壁垒是「AI 设计 + 实体验证 + 供应链」的闭环，纯软件模型可复制性高，物理验证与资质才是护城河。</div>
+    <div class="links"><a href="https://www.unite.ai/amca-lands-960m-series-c-to-join-ai-design-with-physical-testing/">Unite.AI</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">Mecka 估值 14 亿美元、获 1.26 亿美元 C 轮：卖机器人训练数据</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 8 日，纽约 Mecka 以 14 亿美元估值完成 1.26 亿美元 C 轮，Lightspeed 领投、CapitalG 参投，距上一轮 6000 万美元 B 轮仅两个月；公司用定制触觉手套与身体传感器采集机器人训练数据，6 月已达 1 亿美元 run rate，目标年底 3 亿美元年收入。对具身/Agent：数据正成为比模型更稀缺的资产；有真实场景数据回流的产品（包括电商履约、仓储）更容易形成壁垒。</div>
+    <div class="links"><a href="https://cryptobriefing.com/mecka-raises-126m-series-c-lightspeed/">Crypto Briefing</a></div>
+  </details>
+
+  <details class="item" id="funding-4">
+    <summary><span class="num">4</span><span class="t">Adobe FY27 指引低于预期：AI 原生对手侵蚀创意套件需求，盘后跌超 5%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日 Adobe 公布 Q4 营收 68.7 亿美元（+11%），但 FY27 指引 279–281 亿美元，低于市场约 290 亿美元，盘后跌超 5%；CEO 称客户要求先证明 AI 价值再付费，Firefly 等 AI 产品收入 FY26 超 4.5 亿美元、同比增两倍，FY27 预计超 8.5 亿美元。对 AI 产品：生成式能力正在重排创意软件的付费逻辑，「按席位订阅」面临「按生成量/结果付费」的挑战；垂直工具要么向上做工作流，要么向下做模型成本。</div>
+    <div class="links"><a href="https://www.bloomberg.com/news/articles/2026-12-09/adobe-projects-sales-that-miss-expectations-on-ai-competition">Bloomberg</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">6 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 6 篇）</h4>
+    <ol>
+      <li><strong>AI4S 从「预测」走向「干预与闭环」</strong>（<a href="#papers-1">#1</a>、<a href="#papers-3">#3</a>）：一篇让 AI 从百万细胞里学出细胞状态转换的调控规则，并用实验把肿瘤推向低恶性；另一篇补上非局域相互作用，把蛋白能量/力预测误差再降一半。共同回答的是：AI 能否不只识别模式，而是给出可实验验证的因果假设、或更可靠的物理量。</li>
+      <li><strong>Agent 的「元问题」：评测、算力与长程可靠性</strong>（<a href="#papers-2">#2</a>、<a href="#papers-4">#4</a>、<a href="#papers-6">#6</a>）：编码 Agent 榜单可能测的是脚手架而非模型；「主动计算」让 Agent 预判任务、提前算；决策感知的世界模型试图提升长程可靠性。模型差距收窄后，脚手架、算力调度与世界模型正在决定真实表现。</li>
+      <li><strong>高后果决策的不确定性</strong>（<a href="#papers-5">#5</a>）：把不确定性拆成可解释成分，判断哪些值得花成本消解。Agent 进入报价、风控、履约等场景后，「知道自己哪里不确定」比「给出一个答案」更重要。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">Nature｜胶质母细胞瘤调控程序</a>：AI 学出细胞状态转换规则，并用少数调控因子把肿瘤推向低恶性，AI4S「干预式」范例，本期最值得精读。</li>
+      <li><a href="#papers-2">arXiv｜Coding-Agent Leaderboards 审计</a>：同一模型换 harness 排名会变，榜单可能测的是脚手架而非模型，做编码 Agent 选型必读。</li>
+      <li><a href="#papers-3">Nature MI｜ViSNet-PIMA</a>：非局域相互作用建模，蛋白能量/力误差降 50%+，把量子级模拟推向常规，精读/选读。</li>
+      <li><a href="#papers-4">arXiv｜Scaling Proactive Compute</a>：让 Agent 预判任务、提前分配算力，探索「主动计算」的收益与成本边界，选读。</li>
+      <li><a href="#papers-5">Nature MI｜不确定性归因</a>：把不确定性拆成可解释成分，判断哪些值得花算力解决（Bengio 参与），选读。</li>
+      <li><a href="#papers-6">arXiv｜World Decision Model</a>：决策感知的世界模型提升长程 Agent 可靠性，方向有价值但落地待验证，泛读。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>如果编码 Agent 榜单混入 harness 效应（<a href="#papers-2">#2</a>），我们内部选型与回归该如何固定脚手架、把「模型贡献」与「harness 贡献」拆开？</li>
+      <li>胶质瘤工作用 AI 学出调控规则并实验验证（<a href="#papers-1">#1</a>），这套「预测—干预—验证」能否迁移到商品趋势/供应链风险？我们的「干预动作」和「验证信号」分别是什么？</li>
+      <li>长程 Agent 需要世界模型（<a href="#papers-6">#6</a>）与主动计算（<a href="#papers-4">#4</a>）；在电商询盘/履约里，哪些不确定性值得提前算，哪些应该等真实反馈？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">Nature｜解码胶质母细胞瘤可塑性调控程序：AI 学出「状态转换规则」，把肿瘤推向低恶性</span><span class="arrow">▸</span></summary>
+    <div class="body">EMBL、DKFZ 与 Wellcome Sanger 团队在 Nature 发表（Nature 660:255）：用单细胞多组学构建迄今最大胶质母细胞瘤图谱，开发深度学习工具 scDORI，从 100 万+ 细胞重建基因调控网络，预测驱动细胞状态切换的调控因子；实验上调 MYT1L 等「安全阀」后，肿瘤可塑性下降、小鼠生存延长。意义在于 AI 不只是分类，而是给出可实验验证的因果调控假设，把「难治的异质性」变成学习信号。对 AI4S/Agent：高价值科研 Agent 应围绕「提出可干预假设—设计实验—回流验证」的闭环，而非只做预测接口。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s41586-026-11177-0">Nature</a><a href="https://www.sciencedaily.com/releases/2026/12/261202080923.htm">ScienceDaily 解读</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜Coding-Agent 榜单审计：Terminal-Bench/SWE-bench 的优势可能来自 harness，而非模型本身</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv（2612.00693）：作者审计 Terminal-Bench 与 SWE-bench 类编码 Agent 榜单，检验「同一模型换不同 harness（脚手架）」时排名是否稳定，指出榜单上的部分优势可能是 harness 特异而非模型特异，呼吁区分模型贡献与脚手架贡献。对编码 Agent 团队：选型与对外宣称都要固定脚手架做消融；我们真正的差异化可能来自工具链、上下文管理与评测集，而不是换一个更强的底座。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.00693">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">Nature Machine Intelligence｜ViSNet-PIMA：补上非局域相互作用，蛋白能量/力预测误差降 50%+</span><span class="arrow">▸</span></summary>
+    <div class="body">Nature MI 发表 ViSNet-PIMA：在等变图神经网络中显式建模原子间长程（非局域）相互作用，用于从头生物分子计算与模拟；作者称在多样蛋白结构上把能量与力预测误差降低 50% 以上，接入先进模拟框架后更接近「常规可用的量子级精度」。对 AI4S：分子模拟的瓶颈正从「算得动」转向「算得准」，长程相互作用是关键；对 Agent 的启示是领域模型要把物理先验（对称性、长程耦合）编码进架构，而不是只堆数据。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s42256-026-01367-w">Nature Machine Intelligence</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜Scaling Proactive Compute：让 Agent 先「预判任务」再算，探索主动计算的收益边界</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv（2612.00191，Stanford 等）：提出「主动计算」——Agent 在任务到来前预判并提前分配算力，而非被动逐步推理；论文给出方法、项目页与大规模实验，分析预判准确率、算力成本与延迟之间的权衡。对 Agent 产品：多轮工具调用常受首 token 与排队延迟拖累，主动预热/预取可能显著改善体验，但预判错误会浪费算力；适合有稳定任务分布的电商场景做分层尝试。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.00191">arXiv</a><a href="https://proactive-compute.stanford.edu">项目页</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">Nature Machine Intelligence｜可解释的不确定性归因：把「模型不确定」拆成可决策的成分（Yoshua Bengio 参与）</span><span class="arrow">▸</span></summary>
+    <div class="body">Nature MI 发表（开放获取）：Nartallo-Kaluarachchi、Ubaru、Bengio 等提出把学习模型的不确定性分解为不同成分，识别哪些成分真正驱动当前决策、哪些值得花成本去消解；在 AI for chemistry、实验设计与语言模型对齐三类任务上验证。对 Agent：在询盘报价、风险判断等高后果动作前，「不确定性归因」能帮助决定是追问、调用工具还是转人工，而不是笼统地说「我不确定」。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s42256-026-01340-7">Nature Machine Intelligence</a></div>
+  </details>
+
+  <details class="item" id="papers-6">
+    <summary><span class="num">6</span><span class="t">arXiv｜World Decision Model：给长程 Agent 一个「决策感知」的世界模型</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv（2612.00802）：提出决策感知的世界建模，让 Agent 在长程任务中不仅预测环境下一状态，还对齐「当前决策需要的信息」，以提升可靠性与减少无关建模；作者在长程任务上验证其优于通用世界模型基线。对 Agent：长程可靠性是电商履约、多步采购的核心难题，把「决策相关性」纳入世界模型是值得关注的方向，但目前仍是早期研究，落地需结合领域仿真与真实反馈。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.00802">arXiv</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-10
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
