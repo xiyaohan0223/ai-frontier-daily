@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-12</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-12 · 星期六 · 共 28 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>Anthropic 一边把 Claude Duet 推向 150+ 国家（自带云端电脑与浏览器的常驻型工作 Agent），一边上调自身「失准风险」评级、把下一代模型预训练推迟到 1 月；OpenAI 用 GPT-6.3 Astra 进 API，同日让六个 GPT-5/o3 旧快照退场；开源侧 Zyphra 用 8.8B 扩散模型在 SWE-bench 拿到 61.1%。——Agent 的「身份、钱包与自我约束」与模型的高频迭代节奏，成为今天的共同主线。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型<b>3</b></a>
+  <a href="#sec-agent">Agent 进展<b>2</b></a>
+  <a href="#sec-oss">开源项目<b>5</b></a>
+  <a href="#sec-vertical">垂直赛道<b>7</b></a>
+  <a href="#sec-funding">公司融资<b>2</b></a>
+  <a href="#sec-papers">论文<b>6</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">Anthropic 上调「失准风险」评级，下一代模型预训练推迟到 1 月</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 10 日 Anthropic 更新 8 月《风险评估报告》（12 月 12 日被报道）：灾难性失准（catastrophic misalignment）风险仍属「低」但较此前升高，「自动化 AI 研发」风险由「低」改判为「不确定」，并把下一代前沿模型的预训练推迟到 1 月；公司强调改动并非源于任何内部事件。意义在于头部实验室首次把「用 AI 加速 AI 研发」当作独立风险项并据此放慢节奏。对 Agent 产品：在规划越来越自主的 Agent 时，应把「能力自评 + 风险自评 + 发布节奏」做成显式治理动作，而不是只追求更强。</div>
+    <div class="links"><a href="https://aitoolsrecap.com/Blog/anthropic-raises-misalignment-risk-delays-pretraining">AIToolsRecap</a><a href="https://www.anthropic.com/news">Anthropic Newsroom</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">Claude Duet 正式 GA：常驻型「工作搭子」进 150+ 国家，自带云端电脑与浏览器</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 10–11 日，Anthropic 把 Claude Duet 移出研究预览、取消 waitlist，面向 Pro/Max/Ultra/Team 在 150+ 国家开放（EEA、英国、瑞士稍后）；默认跑 Opus 5.5，拥有独立云电脑与浏览器，可连 15,000+ 连接器/插件，持续跟踪邮件与日历并「不问就做」，在付款、删除等高风险动作前需批准，用量与 Claude/Claude Code 共用额度。对 Agent 设计：这是「常驻主动 Agent」的样板——独立执行环境 + 共享预算 + 分级审批（低风险自动、高风险确认）+ 全程可视可接管；Accio 若要托管选品、询盘、投放等长流程，这套骨架可直接迁移。</div>
+    <div class="links"><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Claude 官方</a><a href="https://aitoolsrecap.com/Blog/ai-news-december-11-2026">AIToolsRecap</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">OpenAI GPT-6.3 Astra 进 API：同日六个 GPT-5/o3 旧快照下线</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 11 日 OpenAI 在 API 上线 GPT-6.3 Astra（定位编码、分析、研究），并新增 Astra/Luna/Terra 三条「医疗配置」——可检索专用医疗索引并给出引用；同一天把覆盖 GPT-5 家族与 o3 的六个旧快照移出 API，连裸模型别名一并停止，绑死旧名的代码会一起失效，另有 4 天后的微调截止。对 Agent：模型版本更替正在变成「每几周一次」的运维事件，产品端必须做抽象层、别名锁版本与回归评测；医疗这类受监管场景的「检索 + 引用」打包，也值得电商合规（商品资质、标准引用）借鉴。</div>
+    <div class="links"><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI Release Notes</a><a href="https://developers.openai.com/api/docs/changelog">OpenAI Changelog</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">3 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Zyphra 开源 ZAYA1.5-8B-Diffusion：8.8B 扩散模型 SWE-bench 拿 61.1%，解码快 2.1 倍</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 10 日 Zyphra 以 Apache 2.0 放出 ZAYA1.5-8B-Diffusion：8.8B 总参数、1.3B 激活的自推测（self-speculative）扩散模型，SWE-bench Verified 61.1%，解码最高比同权重的自回归快 2.1 倍，权重上 Hugging Face、vLLM 当天支持。有意思的是它和 12-10 期「扩散 LLM 灵活性陷阱」的争论形成对照：这里用「自推测 + 工程化」把扩散推到能打的编码分数。对 Agent：成本敏感的编码、批量推理多了一条「扩散解码」降本路线，但要用自有任务集验证质量与延迟。</div>
+    <div class="links"><a href="https://aitoolsrecap.com/Blog/zyphra-zaya-diffusion-open-weights-swe-bench">AIToolsRecap</a><a href="https://aitoolsrecap.com/Blog/ai-news-december-12-2026">12-12 日报</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">Google 推出 Gemini Transcribe 1 / Transcribe Live 1：专做转录的语音模型线</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 10 日 Google 在 Gemini API / AI Studio 上线 Gemini Transcribe 1（约 93 种语言）与 Transcribe Live 1（约 88 种语言），支持最多 1,000 个自定义词、单段录音最长约 8 小时，把「语音转写」从通用聊天模型里单列成产品线。对 Agent：语音是询盘、客服、会议纪要的入口，专用转写模型在长音频、术语定制与成本上更容易压；跨语种语音询盘、直播 / 客服质检可直接受益。</div>
+    <div class="links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">Google 官方</a><a href="https://mlq.ai/news/deepmind-ships-gemini-transcribe-1-audio-to-text-lineup-spanning-93-languages-and-1000-custom-terms/">MLQ 解读</a></div>
+  </details>
+
+  <details class="item" id="llm-3">
+    <summary><span class="num">3</span><span class="t">Gemini 4 提示缓存规则将调整，2027-01-12 起生效</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 11 日 Gemini API 更新日志挂出「Gemini 4 提示缓存更新与价格变动」，自 2027 年 1 月 12 日起生效。对 Agent：长提示 + 多轮工具调用高度依赖缓存命中，缓存计费与失效规则一变，单位成本与首 token 延迟会明显波动；以 Gemini 4 为底座的产品应提前核算，并把缓存策略、模型路由做成可切换配置。（具体涨降幅度以官方页为准）</div>
+    <div class="links"><a href="https://aistudio.google.com/docs/changelog">Gemini API Changelog</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">2 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">Anthropic 提出 WAG：基于 OAuth 的「Agent 身份 + 短时凭证」开放标准</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 8 日 Anthropic 推出 Workload Authorization Grant（WAG）：每个 Agent 从平台领取短时、可追踪、按权限裁剪的凭证去访问工具与系统，取代共享 API key / 服务账号；已在 Claude Tag 与 Claude Managed Agents 进入 beta，Datadog、PostHog 的 MCP server 支持，CVS Health 用于内部 MCP，并作为 IETF 草案由 Anthropic、Defakto、Okta、OpenAI、Ping 联署。对 Agent：这是「Agent 身份」从口号走向标准的信号——可追踪、可最小授权、可单独吊销；多 Agent 协作（选品 / 议价 / 履约）需要同样的「一 Agent 一身份、按动作授权」。</div>
+    <div class="links"><a href="https://claude.com/resources/articles/workload-authorization-grant">Anthropic WAG</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">RSI-Exam 1.0：19 个研究 Agent 在「没见过的数据」上全线掉分，最高仅 48.7</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 8–9 日公开的 RSI-Exam 1.0（arXiv，Xinyu Ye 等）用 80 个任务 / 6 个领域检验 Agent 能否「改进研究方法并把收益带到未见输入」：19 个研究型 Agent 系统在隐藏数据上全部下滑，最高分仅 48.7/100。对 Agent：它把「自我改进」从演示拉回评测——真正的增益要在分布外成立；做 Agent 评估时应固定隐藏集、区分「记忆套路」与「可迁移方法」，别被训练集分数骗。</div>
+    <div class="links"><a href="https://cryptobriefing.com/rsi-exam-ai-agents-hidden-data-benchmark">Crypto Briefing</a><a href="https://blockchain.news/news/rsi-exam-1-0-ai-benchmark">Blockchain.news</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目 · GitHub 今日热榜<span class="count">5 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">langbot-app/LangBot：把 Agent 接进钉钉/企微/飞书等 IM，今日 +1556★</span><span class="arrow">▸</span></summary>
+    <div class="body">LangBot 今日 GitHub Trending +1556★，定位「在对话里干活」的 Agent 编排：工作流、知识库、插件系统，覆盖 Discord / Slack / Telegram / 微信 / 企微 / 飞书 / 钉钉 / QQ 等，可对接 ChatGPT、DeepSeek、Dify、n8n、Coze、Claude、Gemini、Ollama 等。对 Agent：「Agent 驻群 + 多 IM 分发」是 B 端落地最短路径；对本栏目团队（钉钉播报）也是现成参照，值得看它的会话隔离、权限与插件沙箱。</div>
+    <div class="links"><a href="https://github.com/langbot-app/LangBot">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">cloudflare/security-audit-skill：给编码 Agent 的「多阶段安全审计」技能，今日 +462★</span><span class="arrow">▸</span></summary>
+    <div class="body">Cloudflare 开源 security-audit-skill，让编码 Agent 按多阶段流程执行安全审计，产出「独立验证、机器可读」的发现，今日 +462★。对编码 / Agent：把安全审计从「人写报告」变成「可复算的技能」，可与 CI、漏洞看板对接；采用时要留意技能的信任边界与误报治理。</div>
+    <div class="links"><a href="https://github.com/cloudflare/security-audit-skill">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">koala73/worldmonitor：实时全球情报仪表盘 + MCP server，今日 +675★</span><span class="arrow">▸</span></summary>
+    <div class="body">worldmonitor 提供实时地缘政治、冲突、航运要冲、市场与国家风险的开源仪表盘、REST API 与 MCP server，今日 +675★。对 Agent：把「世界状态」做成 Agent 可查询的 MCP 工具，是供应链 / 贸易风险感知的现成底座；跨境业务可用它给履约、物流、汇率风险加一道外部信号。</div>
+    <div class="links"><a href="https://github.com/koala73/worldmonitor">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-4">
+    <summary><span class="num">4</span><span class="t">MiniMax-AI/minimax-code：主打「成本与注意力约束」的编码模型，今日 +413★</span><span class="arrow">▸</span></summary>
+    <div class="body">MiniMax 开源 minimax-code，定位「在成本与注意力约束下交付智能」的编码模型 / 工具链，今日 +413★。对编码 Agent：国产编码模型持续补位，价格与长任务稳定性是选型关键；建议用 SWE-bench 之外的内部任务实测（结合 12-10 期「榜单可能测的是 harness」的提醒）。</div>
+    <div class="links"><a href="https://github.com/MiniMax-AI/minimax-code">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-5">
+    <summary><span class="num">5</span><span class="t">weave-os/router：给 Agent 系统的模型路由，&lt;50ms 决策、省 40–70% 成本</span><span class="arrow">▸</span></summary>
+    <div class="body">weave-os/router 是 Go 写的 Agent 模型路由器，宣称在 50ms 内把每个 prompt 路由到合适模型，改一个 endpoint 即可降本 40–70%。对 Agent：多模型路由是「既要效果又要毛利」的关键件，尤其电商任务异质（改写、抽取、推理、闲聊）；接入前要用真实流量验证路由准确率与最坏时延。</div>
+    <div class="links"><a href="https://github.com/weave-os/router">GitHub</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">7 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">arXiv｜Complexity as Change Cost：给「AI 编码 Agent 能走多远」划一条可解边界</span><span class="arrow">▸</span></summary>
+      <div class="body">arXiv 2612.00752 提出统一的「软件复杂度 = 变更成本」模型，并据此讨论 AI 编码 Agent 的可解边界（72 页，附开源分析管线）。对编码 Agent：它给「哪些任务值得交给 Agent、哪些注定要人接手」一个可计算的判据，比单纯刷 SWE-bench 更贴近工程现实；可用来给内部任务的「可自动化度」打标签，指导人机分工。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.00752">arXiv</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">编码 Agent 的模型路线多了一条：扩散解码进入 SWE-bench 战场</span><span class="arrow">▸</span></summary>
+      <div class="body">结合今日 Zyphra ZAYA1.5-8B-Diffusion（SWE-bench Verified 61.1%、解码快 2.1 倍，见大模型动态第 1 条）与 12-10 期「扩散 LLM 灵活性陷阱」论文：扩散解码在编码上开始「能打」，但仍需在真实多文件改动、长程任务上验证。对编码 Agent：选型可做混合路由——扩散小模型承担高频补全 / 批量改写，自回归大模型负责复杂推理，按任务分层降本。</div>
+      <div class="links"><a href="https://aitoolsrecap.com/Blog/zyphra-zaya-diffusion-open-weights-swe-bench">AIToolsRecap</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">阿里把 HappyHorse 与 Wan 合并为 HappyWan：45 秒原生视频、约 0.6 元/秒，剑指电商广告</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 7–8 日，阿里把 HappyHorse 与 Wan 两条视频模型线合并为 HappyWan，在 LibTV 联合首发：支持最长 45 秒原生音视频联合生成、单次最多 70 个多模态参考（角色 / 服饰 / 场景一致），定价约 0.6 元/秒、约为 Seedance 2.5 的三分之一；第三方评测中 Wan 3.0 在 9 个视频模型的广告生成里综合第一，15 秒 720P 广告成本约 1.27 美元。对电商：AI 视频正从「单条惊艳」转向「SKU 级批量出广告」，商品还原、文字正确、跨镜头一致性决定能否进生产管线；Accio 类工具应把「商品图 → 多语言广告片」做成可批量、可控成本的流水线，并关注合规标识。</div>
+      <div class="links"><a href="https://eu.36kr.com/en/p/4103395173729797">36Kr</a><a href="https://www.wsj.com/tech/ai/alibabas-new-ai-video-generation-model-tops-global-ranking-after-debut-801fe3f7">WSJ</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">arXiv｜Agentic Group Evolution：用「智能体群体进化」攻前沿科学发现</span><span class="arrow">▸</span></summary>
+      <div class="body">arXiv 2612.00750 提出 Agentic Group Evolution：让多个科研 Agent 以群体进化的方式协同搜索假设与实验方案，面向前沿科学发现。对 AI4S：单 Agent 做科研受限于上下文与探索广度，「群体 + 进化」是提升发现覆盖度的结构化思路；对电商可类比为「多 Agent 并行试探选品 / 定价假设」，用群体多样性换更强的搜索。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.00750">arXiv</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">Claude 助 PhD 学生在公开望远镜档案中发现矮行星候选体</span><span class="arrow">▸</span></summary>
+      <div class="body">Anthropic 12 月 8 日披露：一名博士生借助 Claude 在公开望远镜档案中筛出矮行星候选体，并与 MIT 团队平行得到类似结论，是「AI 辅助海量档案筛查」的又一真实案例。对 AI4S：价值不在「AI 亲自发现」，而在把「检索—筛选—交叉验证」的重活并行化；科研 Agent 的产品化应聚焦数据接入、可复现筛选与人工复核。</div>
+      <div class="links"><a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Anthropic Research</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">Google 把 UCP 一键结账铺到 YouTube 广告：同一协议也让 Agent 就地购买</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 10 日 Google 把基于 Universal Commerce Protocol（UCP）的 Google Pay 一键结账铺到美国手机 / 电视端 YouTube 广告，商家可通过 Merchant Center、Shopify、Salesforce、BigCommerce 接入；关键在于同一协议让「买家与其 Agent 在发现商品处直接下单」，无需跳站。对 Accio：agentic commerce 的胜负点正转向「目录 / 价格 / 库存是否对 Agent 干净可读、能否被直接下单」；跨境卖家应把 SKU、价格、库存、履约承诺做成结构化、可被协议调用的原子数据。</div>
+      <div class="links"><a href="https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/">Google 官方</a><a href="https://arrow-ai.us/blog/ai-news-december-2026/">Arrow AI（背景）</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">CheQ 推出 MCP：在 ChatGPT / Claude 里直接办信用卡账单等金融操作</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 11 日印度 CheQ 在班加罗尔发布 CheQ MCP，让消费者在 ChatGPT、Claude 中直接完成金融操作，首批为信用卡账单管理；官方未细说哪些动作可完成、如何授权。对 Agent / 电商：「支付与账务进入对话」是 A2A 商业闭环的关键一环，也是信任与授权的高危面；做交易型 Agent 时，「哪些动作需二次确认、凭证如何最小化、回执如何留痕」必须前置设计。</div>
+      <div class="links"><a href="https://www.indiagazette.com/news/279497527/cheq-launches-mcp-integration-to-enable-financial-transactions-through-chatgpt-and-claude">India Gazette</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">2 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">Salesforce 被曝近 17 亿美元收购 AI 安全公司 Noma Security</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 12 日据 Calcalist，Salesforce 正谈判以约 16–17 亿美元收购 AI 安全公司 Noma Security（2023 年由以色列 Unit 8200 老兵创立，保护模型与 Agent）；双方未确认，金额属报道口径。对 Agent：大厂用并购补齐「Agent 安全 / 身份 / 治理」，说明 Agent 安全正成为企业软件的必选项；做 Agent 平台要把安全与审计当作产品能力，而非事后附加项。</div>
+    <div class="links"><a href="https://aitoolsrecap.com/Blog/salesforce-noma-security-acquisition-talks">AIToolsRecap</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">Foil 出隐身：做「分辨好机器人 / 坏机器人」的信任基础设施</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 9 日，前 X 产品负责人创立的 Foil 发布信任基础设施，帮企业区分「有用的 Agent」与「恶意机器人」，切入 Agent 流量激增下的 bot 识别与信任。对 Agent / 电商：当大量流量来自具名 Agent，平台需要「Agent 身份 + 信誉」来放行或拦截；它可与 WAG 等身份标准互补，成为 Agent 电商的风控底座。</div>
+    <div class="links"><a href="https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil">TechCrunch</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">6 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 6 篇）</h4>
+    <ol>
+      <li><strong>AI4S 的「基础模型化」</strong>（<a href="#papers-1">#1</a>、<a href="#papers-2">#2</a>）：一篇给机器学习原子间势函数（MLIP）基础模型划出六大开放问题，一篇把 3D 分子生成扩到「全周期表」——共同回答「科学领域的基础模型该长什么样、还缺什么」，也解释了为什么现在值得投。</li>
+      <li><strong>Agent 的「可信运行」</strong>（<a href="#papers-4">#4</a>、<a href="#papers-5">#5</a>）：FormalClaw 让 Agent 间通信可验证、Session Recovery 衡量崩溃后能否续跑——共同补上「Agent 从能跑走向可依赖」的两块拼图，正好与今天 CheQ、WAG 的落地相互印证。</li>
+      <li><strong>「AI 做研究」的现实差距与评测边界</strong>（<a href="#papers-3">#3</a>、<a href="#papers-6">#6</a>）：MFL 用 3.4% 达成率给递归自我改进降温，Beyond Theorem-Proving 追问「什么才算难倒 AI 的数学」——共同把「元科学」从口号拉回可测量的评测。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">MLIP 六大开放问题（Nature MI）</a>：判断「材料基础模型」成熟度的地图，本期最值得精读。</li>
+      <li><a href="#papers-3">Mini-Frontier-Lab（arXiv）</a>：最优模型仅 3.4% 达成率，给自动科研泼的冷水，做评测必读。</li>
+      <li><a href="#papers-2">MolGPF（arXiv）</a>：全周期表 3D 分子生成，AI4S 的实用能力件，选读。</li>
+      <li><a href="#papers-4">FormalClaw（arXiv）</a>：多 Agent 通信的「合约即校验」，选读。</li>
+      <li><a href="#papers-5">Session Recovery（arXiv）</a>：长任务 Agent 的可靠性盲区，选读。</li>
+      <li><a href="#papers-6">Beyond Theorem-Proving（arXiv）</a>：区分「验证型」与「探索型」能力，泛读即可。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>若「AI 自动做研究」只有 3.4% 达成率（<a href="#papers-3">#3</a>），我们的 Agent 该在哪些子环节（选题、数据、训练、评估）先求「可交付」，而不是一上来就全自动？</li>
+      <li>FormalClaw 的「通信可验证」（<a href="#papers-4">#4</a>）能否搬到电商多 Agent 的询盘 / 议价流程？我们要校验的「契约字段」到底是什么？</li>
+      <li>长任务崩了能否续跑（<a href="#papers-5">#5</a>），在询盘跟进、投放优化这类场景里，状态该怎么持久化，又如何避免重复下单 / 重复发送？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">Nature MI｜机器学习原子间势（MLIP）基础模型的六个开放问题</span><span class="arrow">▸</span></summary>
+    <div class="body">Nature Machine Intelligence 12 月 9 日综述（Creed、Rein、Butler 等）：系统梳理「机器学习原子间势（MLIP）基础模型」的兴起，给出该领域的工作定义，并列出六个关键开放问题（数据、迁移、不确定性、可评估性等）。对 AI4S：势函数是材料 / 化学模拟的「操作系统」，把它基础模型化意味着像 LLM 一样统一接口与预训练；本刊把 AI4S 置于更高优先级，值得精读以判断「材料基础模型」的成熟度与缺口。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s42256-026-01324-7">Nature Machine Intelligence</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜MolGPF：面向全周期表 3D 分子的生成式流模型</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.00782 提出 MolGPF，一个覆盖「整个周期表」的 3D 分子周期表级生成式预训练流（flow）模型，代码 / 权重 / CLI 已开源（pip install molgpf）。对 AI4S：把分子生成从「特定元素 / 小片段」扩到全周期表，是药物 / 材料发现的基础能力；对 Agent 的启示是「领域生成模型 + 可执行工具」可被封装成科研 Agent 的原子能力。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.00782">arXiv</a><a href="https://github.com/ShangChien/molgpf">GitHub</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜Mini-Frontier-Lab：最优模型仅 3.4% 达成率，「Agent 自动做 AI 研究」仍很远</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.17333（Jiacheng Zhu 等）发布 MFL 基准，用 29 个长程任务模拟「前沿模型研发闭环」（从想法到训练出一个小模型）；8 款前沿模型里最优者仅 3.4% 任务达成率，说明递归自我改进距离可用尚远。对 AI Agent：这是给「AI 造 AI」降温、也给「自动科研 Agent」定标尺的关键工作；做 Agent 产品时应把长程任务拆解、阶段性验收与失败恢复作为基础能力。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.17333">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜FormalClaw：用「可验证协议」让 Agent 间通信可靠</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.00411 提出 FormalClaw，以「验证驱动（verification-grounded）」的协议约束 Agent 间通信，提升多 Agent 协作的可靠性（北大 Yaodong Yang 团队）。对 Agent：多 Agent 系统的痛点常是「约定漂移 / 幻觉契约」，把通信协议形式化、可校验是对症解法；电商的多 Agent 谈判 / 分工可借鉴其「合约即校验」思路。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.00411">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜Measuring Session State Recovery for Crashed LLM Agents（衡量崩溃后会话恢复）</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.00477（IBM 团队）提出衡量「LLM Agent 崩溃后会话状态恢复」的方法与指标，直击长任务 Agent 的可靠性盲区。对 Agent：长程任务一旦中断，「能否从中断点正确续跑」直接决定可用性；做履约 / 投放等长流程时，应设计可持久化状态、幂等重放与恢复评测。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.00477">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-6">
+    <summary><span class="num">6</span><span class="t">arXiv｜Beyond Theorem-Proving：数学「猜想」对 AI 到底有多难？</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.00126（Ryan Alweiss）讨论「证明定理之外」的难题——数学猜想对 AI 的难度，提出不同于定理证明的难度视角。对 AI4S / 推理：它提醒「会证已形式化的定理」不等于「会提出 / 攻克猜想」；评测与研究 Agent 时应区分「验证型」与「探索型」能力，别用同一把尺子。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.00126">arXiv</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-12
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
