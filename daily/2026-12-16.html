@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-16</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-16 · 星期三 · 共 30 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>Anthropic 首份 Agent 规模化报告给出硬数据——43,000 个 Claude Agent 同时在线、10+ Agent 团队占比从 1% 升到 72%，并提出「团队扩展系数」0.38–0.91；同日 NVIDIA 暂停向中国出货四款合规 AI 芯片，算力供给与 Agent 组织方式同时出现新变量。另外，Google Gemini Decision 2 与 NVIDIA Nemotron 3.5 Decision 同日发布，决策模型正成为 Agent 新的基础设施层。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型<b>2</b></a>
+  <a href="#sec-agent">Agent 进展<b>3</b></a>
+  <a href="#sec-oss">开源项目<b>4</b></a>
+  <a href="#sec-vertical">垂直赛道<b>9</b></a>
+  <a href="#sec-funding">公司融资<b>3</b></a>
+  <a href="#sec-papers">论文<b>6</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">43,000 个 Claude Agent 同时在线、8 倍于员工：Anthropic 首份 Agent 团队规模化报告</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日发布《Evidence from scaling agents at Anthropic》：最常用内部 Agent 平台同时运行约 43,000 个 Agent，员工约 5,300 人；10+ Agent 团队占比从 3 月 1% 升至 10 月 72%；耗时≥1 人周的工作占 Agent 输出 token 从 4% 升至 70%，开放式任务从 5% 到 41%。报告提出 team scaling factor（0.38–0.91）：100 Agent 团队达到 95% 分数比 10 Agent 团队快约 10 倍、token 仅 1.14 倍，但也披露一天 61,435 次审批、过度流程化等反例。启示：Agent 产品的竞争点正从单 Agent 能力转向团队编排、任务可拆解性与审批/审计设计，拆解粒度决定并行收益。</div>
+    <div class="links"><a href="https://www.anthropic.com/institute/scaling-agents">Anthropic 官方</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">NVIDIA 暂停向中国出货四款合规 AI 芯片：L20、RTX Pro 5000/6000D/5500</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日 CNBC 援引消息人士：NVIDIA 通知中国客户暂停四款符合出口管制的 AI 芯片，包括 L20、RTX Pro 5000、RTX Pro 6000D，并取消 12 月小批量 RTX Pro 5500 交付，未给出恢复时间；此前字节、阿里、腾讯合计下单超 300 万张 RTX Pro 5500、金额超 350 亿美元。对国内大模型与 Agent 团队的推理算力规划、国产芯片适配与混合部署是直接变量；跨境业务还需同步考虑多区域算力与合规。</div>
+    <div class="links"><a href="https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html">CNBC</a><a href="https://www.straitstimes.com/world/united-states/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say">The Straits Times</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">OpenAI 表态不追求完全递归自我改进，RSI 团队更名为 Research Intelligence</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日由对齐负责人 Kai Chen 发布《Preserving human understanding in the age of superintelligence》，明确不追求「AI 自主设计并训练下一代、无需人类审查」的完全 RSI 闭环；将内部 RSI 团队改名 Research Intelligence，并承诺训练/部署前提交人工审查的安全案例。与 Anthropic 报告披露的 Agent 大规模参与研发形成对照：自动化研发的边界与人类监督接口，正成为头部实验室的核心叙事与竞争变量。</div>
+    <div class="links"><a href="https://openai.com/index/preserving-human-understanding/">OpenAI 官方</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">2 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Google 发布 Gemini Decision 2：256K 上下文、120–170ms，决策模型开始接管 Agent 里的「选择题」</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日发布，非生成式决策模型：输入共享上下文（文本/图像/音频/视频/PDF）加一组问题与选项，单次前向返回校准概率；256K 上下文，API 延迟 120–170ms，定价 $0.10/M 输入、输出 token 免费。Artificial Analysis Decision Index 79 分并列第一（较上代 +13），Decisions API 上线一个月已评分超 300 亿次，Google Shopping 一次评估 10+ 上架质量规则、YouTube 用于内容质量判定。启示：工具路由、安全校验、重排、质量打分这类封闭短选择题应下沉到廉价决策模型，把生成模型留给开放推理。</div>
+    <div class="links"><a href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/">Google DeepMind</a><a href="https://mlq.ai/news/google-deepmind-releases-gemini-decision-2-at-120-170ms-latency-scoring-79-on-artificial-analysis-index/">MLQ 解读</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">NVIDIA 开源 Nemotron 3.5 Decision：8.5B 参数、约 18ms 一次决策，可商用微调</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日发布，8.49B 稠密模型（基于 Ministral 3、双向注意力），128K 上下文，OpenMDW 1.1 许可、BF16/NVFP4 权重；一次前向输出选项概率，支持 fast/accurate 双模式，RTX PRO 6000 中位延迟约 18ms。早期伙伴数据：SAP 发票决策 4,062 题正确率 98.7%，Thoughtworks 隐藏提示注入检出 59/66、敏感数据 72/72，耗时 0.48s vs 14.2s；Docusign/Plurai/WRITER 用 LoRA 微调均有 10+ 点提升。启示：决策模型可私有化、可按业务规则微调，有望成为电商 Agent 的审核、分单与质检基础设施。</div>
+    <div class="links"><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">NVIDIA 开发者博客</a><a href="https://mlq.ai/news/nvidias-open-nemotron-35-decision-model-picks-answers-in-about-18-ms/">MLQ 解读</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">3 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">Gemini「电脑操作」在 Mac 免费开放，打通 Apple 邮件、日历、信息与备忘录</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日起，美国、印度、日本、韩国 18+ 英文个人账户可在 Mac 免费使用 Gemini computer use（此前需付费订阅），Mac 客户端接入 Apple Mail、Calendar、Messages、Notes、Reminders；Windows 版新增 Alt+G mini chat、窗口共享、本地文件夹访问。启示：computer-use Agent 从付费尝鲜进入免费分发战，桌面与本地应用被通用助手接管；垂直 Agent 需靠行业数据、权限治理与可验证结果建立壁垒，而不是单纯「会点鼠标」。</div>
+    <div class="links"><a href="https://thenextweb.com/news/google-gemini-mac-computer-use-free-four-countries">The Next Web</a><a href="https://9to5google.com/2026/12/15/gemini-mac-messages-mail/">9to5Google</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">Anthropic、OpenAI、Meta 首次联合披露：AI 被用于跨平台招聘诈骗，60+ 服务被「武器化」</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日三家联合点名莫斯科 Skala Technologies，称其利用 Codex、Claude、Grok、Gemma、Qwen、Cursor 等 60+ 平台服务，针对约 20 个国家（主要在非洲）经济弱势男性实施欺骗性招募；Anthropic 称仅 2026 年 9 月就有 190 人进入流程、61 人办签、至少 15 人抵达俄罗斯，OpenAI 称其技术复杂程度前所未见。启示：跨平台 Agent 滥用已规模化，模型方与产品方需要共享滥用模式、来源溯源与行为护栏；电商 Agent 同样要做反欺诈与身份核验。</div>
+    <div class="links"><a href="https://www.themoscowtimes.com/2026/12/15/russian-firm-used-ai-to-lure-foreign-men-to-fight-in-ukraine-ai-companies-say-a812536">The Moscow Times</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">两起「Agent 化」网络攻击：Citrix 设备被自主渗透 6 小时，DEUTZ 更新器供应链被攻破</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日两则安全消息：一是研究员称疑似 AI Agent 利用 Citrix NetScaler 9.4 分 CVE-2026-141110，轮换 3 个 IP、运行公开 PoC 后持续约 6 小时侦察、配置窃取、出网测试与植入 shell；二是微软披露 DEUTZ SerDia 更新器被投毒，攻击链带有 ARTEX 衍生「agentic offensive framework」特征——1 小时 43 分内推送 7 个脚本版本、路径含 intent ID、命名如 probe/beacon，超 1,000 台设备受影响。启示：攻防都在进入机器速度，Agent 产品必须内置最小权限、沙箱、出网白名单、审计与人工刹车。</div>
+    <div class="links"><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">The Hacker News</a><a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/">Microsoft Security Blog</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目 · GitHub 今日热榜<span class="count">4 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">BitterSecurity/Decepticon：面向红队的自主黑客 Agent（今日 +2,874★）</span><span class="arrow">▸</span></summary>
+    <div class="body">开源自主渗透/红队 Agent，Python 实现，今日新增 stars 居前、总 16k★。它把侦察—利用—验证流程自动化，既可用于授权渗透测试，也提醒 Agent 攻击工具正在平民化。启示：企业侧需要同等速度的自动化防御与 Agent 红线测试，不能只依赖季度人工审计。</div>
+    <div class="links"><a href="https://github.com/BitterSecurity/Decepticon">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">mksglu/context-mode：把工具输出挡在编码 Agent 上下文之外的本地插件（+968★）</span><span class="arrow">▸</span></summary>
+    <div class="body">本地插件，将工具输出放入沙箱 + SQLite FTS5 检索，只把必要片段送回上下文，号称减少 99% 上下文字节；兼容 Claude Code、Codex、Gemini CLI、Copilot CLI 等 10+ Agent，零遥测，41k★。启示：长时 Agent 的瓶颈是上下文预算，外置记忆 + 按需检索正成为标准组件；对电商 Agent 的海量商品/订单数据同样适用。</div>
+    <div class="links"><a href="https://github.com/mksglu/context-mode">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">obra/superpowers：给编码 Agent 的「技能框架 + 开发方法论」（338k★）</span><span class="arrow">▸</span></summary>
+    <div class="body">开源 Agentic skills 框架与软件开发方法论，把流程、检查清单和可复用技能封装成可加载能力，338k★、今日 +588★。与昨天 openai/skills 呼应：技能正在成为 Agent 时代的「包管理」。启示：垂直 Agent 可将选品、合规、询盘、投放等专家流程固化为可复用 skill，降低提示词漂移并方便评测。</div>
+    <div class="links"><a href="https://github.com/obra/superpowers">GitHub</a></div>
+  </details>
+
+  <details class="item" id="oss-4">
+    <summary><span class="num">4</span><span class="t">Fish Audio 开源 Realtime1-Mini：35B-A3B 全双工语音 Agent，3B 激活、开权重</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日开源，35B 总参/3B 激活混合 MoE + 262K 上下文，配 320ms 流式轮次检测 ATD；Artificial Analysis Speech-to-Speech v2.1 得分 84.9（23 系统中第 5），Big Bench Audio 99.7、τ-Voice 2.0 80.7 均为对比旗舰第一，托管 API $1.20/小时。启示：语音交互从 ASR→LLM→TTS 串联转向原生全双工，「何时说/何时停」的轮次检测才是体验关键；语音客服与询盘 Agent 可自托管降本。</div>
+    <div class="links"><a href="https://fish.audio/blog/fish-audio-realtime1-mini/">Fish Audio 官方</a><a href="https://github.com/fishaudio/fish-realtime">GitHub</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">9 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">Meta 开源程序验证 Agent 工具链：Lean 里证 C/CVE 补丁无洞，62k 行 C++ 找出高危 Bug</span><span class="arrow">▸</span></summary>
+      <div class="body">Meta Superintelligence Labs 12 月 14 日开源 Leanified Hoare Logic（LHL）、ProofCert 与 code-proof 三个仓库，提供 Cert（CompCert 语义证 C）、Flight（LLM 生成语义，覆盖 62k 行内部 C++ → 252k 行 Lean，发现多个高危 bug）、Breeze（把代码与规格直接翻译进 LHL，首轮找出数百 bug）三种路径，并验证 Apache CVE-2021-42013 补丁。启示：编码 Agent 从「写代码」走向「出形式化证明」，支付、库存、风控等安全关键逻辑可用 Lean 内核独立校验。</div>
+      <div class="links"><a href="https://alphasignal.ai/news/meta-opens-ai-toolkit-that-proves-production-code-can-t-be-hacked">AlphaSignal</a><a href="https://github.com/facebookresearch/leanified-hoare-logic">GitHub</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">Go 官方收紧 AI 代码贡献规则：LLM 生成 CL 三月翻倍，通过率跌至约 30%</span><span class="arrow">▸</span></summary>
+      <div class="body">Go 团队 12 月 15 日发布新规：LLM 生成的变更三个月翻倍、随手贡献成功率跌到约 30%；贡献者必须自查、符合 Go 风格与文档、逐行说明理由、手写 CL 描述，且不得把 AI 工具列为 co-author；维护者可关闭不合规提交，屡犯者封禁。启示：开源治理开始给 Agent 产出设「人类责任闸门」；编码 Agent 产品需要把自审、风格对齐、变更说明变成默认工作流。</div>
+      <div class="links"><a href="https://go.dev/blog/llm-era">Go 官方博客</a></div>
+    </details>
+
+    <details class="item" id="coding-3">
+      <summary><span class="num">3</span><span class="t">清华、北大等六校联合发布 Param3DBench：首个面向编程智能体的参数化 3D 资产评测</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 15 日报道，清华、北大、同济、UNSW、厦大、中科院自动化所等发布 Param3DBench：给定文字与参考图，要求 Coding Agent 写可运行代码生成可参数化的 3D 资产，并从多维度评测。启示：Coding Agent 的战场从网页/仓库扩展到设计工具与 3D 生成，评测走向「可执行产物」；电商 3D 商品展示是可预见落点。</div>
+      <div class="links"><a href="https://www.qbitai.com/2026/12/517293.html">量子位</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">Google 发布 Lyria 4：先出带时间戳歌曲大纲，再渲染 5 分钟 48kHz 分轨可编辑音乐</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 15 日上线，Lyria 4 先生成带时间戳的歌曲大纲，再渲染最长 5 分钟、48kHz 音频，支持段落级/分轨编辑、上传音频参考、曲风转换与多语言歌词翻译；接入 Flow Music、Gemini API、AI Studio、YouTube Dream Track、Gemini Ultra 订阅和 Gemini for business 私测。启示：多模态生成从「一次性抽卡」转向可编辑中间表示（大纲/分轨），与视频的 storyboard/时间轴控制同构，便于接入创作 Agent。</div>
+      <div class="links"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Google 官方</a><a href="https://deepmind.google/models/lyria/">DeepMind Lyria</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">可灵 4.5 Preview：单次 45 秒直出、16,000 token 提示词，动作与动画一致性再上台阶</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 14 日发布，单次最长 45 秒视频直出，提示词上限 16,000 tokens，新增 480p「样片模式」先验证创意再生成；主打大动态、复杂运镜与动画角色表演，官方称多项指标 SOTA。启示：国产视频模型把竞争点拉到「长镜头叙事 + 低成本试错工作流」；电商场景可先低清样片验证脚本，再高质量出片，降低素材生产成本。</div>
+      <div class="links"><a href="https://www.ithome.com/1/041/808.htm">IT之家</a><a href="https://www.jiemian.com/article/15446455.html">界面新闻</a></div>
+    </details>
+
+    <details class="item" id="video-3">
+      <summary><span class="num">3</span><span class="t">阿里发布实时世界模型 HappyOyster 1.5：文本指令控制剧情，画面响应快至 1 秒</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 15 日阿里 ATH 发布，支持文本、图像、语音输入，可持续实时生成 3 分钟以上 720p 视频；新增实时文本指令控制（如「从天上掉下一个贝果」），指令到画面响应快至 1 秒，并引入 3D 增强型时空记忆提升长程一致性。启示：世界模型从离线生成走向可交互实时环境，未来商品展示、试穿与场景化导购可做成「可走进的数字货架」。</div>
+      <div class="links"><a href="https://www.qbitai.com/2026/12/517377.html">量子位</a><a href="https://www.jiemian.com/article/15450257.html">界面新闻</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">Anthropic 报告里的 AI for Science 实验：100 Agent 抗体设计追平 10 Agent 一半时间，16 Agent 操控显微镜</span><span class="arrow">▸</span></summary>
+      <div class="body">同份 12 月 15 日报告披露多项科学场景实验：与生命科学伙伴的抗体设计测试中，100 Agent 团队以约一半时间追平 10 Agent 团队的最终设计分数（team scaling factor≈0.3）；显微镜操控实验 16 Agent 10 分钟完成 4 Agent 24 分钟观察量，两台显微镜再增 2/3；开放式科研项目 42 Agent 35 小时产出约 400 条结果，为 21 Agent 的两倍，边际收益几乎不降。启示：科研 Agent 的并行化在「探索型、可独立分片」任务收益最高，硬件/实验资源会成为新瓶颈；电商 Agent 的选品扫描、内容 A/B 测试同样适用此规律。</div>
+      <div class="links"><a href="https://www.anthropic.com/institute/scaling-agents">Anthropic</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">Google Cloud 年末晒 12 家零售 Agent 成绩单：Macy's 单次访问收入 4.75 倍、Ulta 转化 3 倍</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 15 日 Google Cloud 披露 12 家零售商使用 Gemini for customer experience 的购物 Agent：嵌入原生搜索与商品页而非独立聊天窗；Macy's「Ask Macy's」覆盖 250 万商品，使用 Agent 的访问者单次访问收入约 4.75 倍；Ulta 数字转化提升 3 倍；THG 黑五网一 30 种语言 190 万条消息、购买概率 3.3 倍、客单价 +7.3%；Allegro 覆盖 9,000 万商品。启示：电商 Agent 的关键不是客服机器人，而是嵌入搜索/详情页、连接实时库存与政策、直接促成加购转化的「导购层」；Accio 可将类似能力延伸到跨境 B2B 询盘与选品。</div>
+      <div class="links"><a href="https://www.googlecloudpresscorner.com/2026-12-15-12-Days-of-Agentic-Shopping-How-Global-Retailers-Use-Google-Clouds-Gemini-for-Customer-Experience-to-Reinvent-the-Holiday-Customer-Journey">Google Cloud 新闻稿</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">B2B Agentic Commerce 平台 AppDirect 收购 Harbr Data：给 AI Agent 可治理的数据市场</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 15 日宣布收购数据市场平台 Harbr Data（金额未披露），把「受治理的数据市场」并入其 B2B agentic commerce 平台，让 AI Agent 以与人类相同的访问控制使用商品、库存、价格等数据。启示：B2B 贸易 Agent 的胜负手是数据供给与权限治理——谁能把供应商目录、实时报价、履约数据以可控方式开放给 Agent，谁就掌握交易入口；对阿里国际站/Accio 的 B2B 数据层是直接参照。</div>
+      <div class="links"><a href="https://www.appdirect.com/about/press/releases/appdirect-adds-data-marketplace-platform-to-agentic-commerce-ecosystem-with-acquisition-of-harbr-data">AppDirect 官方</a><a href="https://dealroom.co/news/182060-appdirect-buys-harbr-data-to-bring-governed-data-to-ai-agents/">Dealroom</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">3 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">可解释性公司 Goodfire 完成 2 亿美元 C 轮、估值 21 亿美元，将花 1,000 万美元逆向 Qwen 开源模型</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日宣布，NEA 领投 2 亿美元 C 轮，投后估值 21 亿美元（2 月为 12.5 亿美元），Lightspeed、Menlo、Salesforce、Juniper 参投，累计融资超 4 亿美元；计划至少投入 1,000 万美元完整逆向阿里开源 Qwen 模型，称为 AI 的「人类基因组计划」。启示：开源模型的可解释性成为独立赛道，也说明中国开源模型的全球影响力；Agent 产品需要可解释、可审计的模型能力来支撑高风险决策。</div>
+    <div class="links"><a href="https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability">The Next Web</a><a href="https://www.goodfire.com/research">Goodfire</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">红队测试公司 Irregular 获 2 亿美元融资、估值 15 亿美元，客户含 OpenAI/Anthropic/Google/Meta</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日，Greenoaks 领投 2 亿美元，Thrive、Sequoia、Redpoint 参投，估值 15 亿美元；公司提供模拟网络攻击环境，供 OpenAI、Anthropic、Google、Meta 评估前沿模型安全与行为，团队约 60 人。启示：模型安全评测正在外包并资本化，Agent 产品的安全/红队测试也会走向专业服务与持续评测。</div>
+    <div class="links"><a href="https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html">CNBC</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">微软 Copilot 周活跃商业用户突破 8,000 万，一年翻倍</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日 Bloomberg 援引知情人士：Copilot 在付费与免费层合计周活跃商业用户超 8,000 万，较一年前翻倍，是 Copilot Chat 免费层推出以来的最大里程碑。启示：通用生产力 Agent 的入口已被微软、Google 等平台占住；垂直产品需在「行业工作流闭环 + 数据/交易」上建立差异，而非做通用聊天壳。</div>
+    <div class="links"><a href="https://www.bloomberg.com/news/articles/2026-12-15/microsofts-ai-copilot-passes-80-million-active-weekly-users">Bloomberg</a><a href="https://mlq.ai/news/microsoft-copilot-surpasses-80-million-weekly-commercial-users-bloomberg-reports/">MLQ</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">6 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 6 篇）</h4>
+    <ol>
+      <li><strong>Agent 规模化的两只手：上下文治理与团队编排</strong>（<a href="#papers-2">#2</a>，并对照今日头条 Anthropic 报告）：Anthropic 用 43,000 个 Agent 的实测回答「多 Agent 团队何时真能加速」，Endless-Harness 则给出「记忆交给独立子 Agent + 按需技能路由」的工程件；EarthArena（<a href="#papers-5">#5</a>）进一步证明 harness 选择会改变模型排名——三者合起来说明，规模化的瓶颈不在单模型，而在任务拆解、上下文与运行框架。</li>
+      <li><strong>AI for Science：从「预测得准」到「物理正确、约束可控」</strong>（<a href="#papers-1">#1</a>、<a href="#papers-3">#3</a>）：QET 把静电与电荷平衡做进线性复杂度的原子势函数，解决大规模材料模拟的物理约束；FLEX-Edit 把「骨架保留 / 可放宽 / 广泛探索」变成请求级约束模式。二者共同回答：科学 AI 的价值不止榜单拟合，而是把领域硬约束显式建模。</li>
+      <li><strong>Agent 评测的拐点：从「交了文件」到「做对判断 / 能执行」</strong>（<a href="#papers-4">#4</a>、<a href="#papers-5">#5</a>、<a href="#papers-6">#6</a>）：CMO-Bench 揭示 99.4% 文件交付通过率对应仅 0.13–0.23 的决策分，EarthArena 用执行证据与 rubric 评科学工作流，HiDream 则把视频推向可编程、可交互的「可执行世界」——评的是结果与环境一致性。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">QET（Nature Computational Science）</a>：线性复杂度 + 电荷感知的原子势函数，电池/催化/材料模拟的基础设施级工作，本期最值得精读。</li>
+      <li><a href="#papers-2">Endless-Harness（arXiv）</a>：上下文管家子 Agent + 技能路由，长程 Agent 可直接借鉴的架构，精读。</li>
+      <li><a href="#papers-4">CMO-Bench（arXiv）</a>：执行—判断鸿沟的硬数据，对电商/营销 Agent 评测设计最直接，精读。</li>
+      <li><a href="#papers-3">FLEX-Edit（AAAI 2027）</a>：约束自适应分子编辑，模式化约束的思路可迁移到多目标业务 Agent，选读。</li>
+      <li><a href="#papers-5">EarthArena（arXiv）</a>：长程科学 Agent 基准，记住「harness 改变排名」这一结论即可，选读。</li>
+      <li><a href="#papers-6">HiDream Video（arXiv）</a>：VBench 89.74 + 编码 Agent 驱动可编程视频世界，关注视频交互化的同学泛读。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>Anthropic 的 team scaling factor 在 0.38–0.91 之间，Accio 的哪些任务（选品扫描、询盘分类、合规检查、多语言 listing）适合拆成独立分片？哪些强顺序依赖、加 Agent 反而添乱？验收指标怎么定？</li>
+      <li>CMO-Bench 显示文件交付 99.4% 通过但决策分只有 0.13–0.23，我们目前的 Agent 评测是否也在奖励「交作业」？如何把「是否真的提升商家询盘转化/GMV」做成可核验的证据锚定 rubric？</li>
+      <li>Endless-Harness 把上下文管理交给子 Agent，会带来额外成本与摘要误差；在跨境 B2B 长会话中，报价、交期、合规条款如何做到「可摘要但原文可追溯」，并配合权限审计？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">Nature Computational Science｜QET：线性复杂度、电荷感知的原子模拟基础势函数，能重现离子液体与相变存储材料</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 11 日在线，UCSD/NUS 团队提出电荷平衡 TensorNet（QET），用可解析求解的电荷平衡方案实现随体系线性扩展，同时显式建模静电相互作用；在材料性质基准上追平 SOTA 势函数，但在静电主导体系中给出质的不同预测：正确重现 NaCl–CaCl2 离子液体结构与密度、Ge1Sb2Te4 相变材料结晶、Li–Li6PS5Cl 固态电解质界面反应并支持外加电位模拟。为什么值得读：扫清大规模原子模拟的静电约束，对电池、催化与材料发现是基础设施级进展；代码在 MatGL、权重与数据已开源。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s43588-026-01074-x">Nature Computational Science</a><a href="https://arxiv.org/abs/2511.07249">arXiv 预印本</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜Endless-Harness：给长程 Agent 配「终身上下文管家」子 Agent + 按需技能路由，四项基准平均 +11.8%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日提交（2612.22220）：把记忆管理交给一个长期存活的 Context Manager 子 Agent，它记录发现、绑定证据、标记推理错误，并在保留原文可查的前提下摘要压缩；Skill Router 让主 Agent 随任务演进按需加载专用流程。在数学/物理/理论计算机四个长程基准、DeepSeek-V4.1-Flash 底座上，Context Manager 平均 +11.6%、skills +8.9%、二者合用 +11.8%。为什么值得读：直接回应「观察在离开上下文后才显得重要」的痛点，上下文治理与技能路由正从 prompt 技巧变成独立 Agent 组件。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.22220">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">AAAI 2027｜FLEX-Edit：按「结构约束模式」自适应的分子编辑，严格性质成功率最高 90.93%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日公开（2612.22775），AAAI 2027 接收：把结构约束（严格保留骨架 / 可放宽骨架 / 广泛探索）作为请求级模式，微调分子语言模型并用模式感知 GRPO 优化，辅以 reward-guided rerank；构建 FLEX-EditBench。rerank@4 达 86.20–90.93% 严格性质成功、76.87–89.97% 完整编辑成功，较最强基线最多 +29.6/+14.4 个点，并能泛化到未见骨架与三目标组合。为什么值得读：AI4S 的药物设计从「单指标命中」走向显式约束管理；这种「约束模式」抽象同样适用于电商 Agent 的多目标选品与合规改写。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.22775">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜CMO-Bench：13 个前沿 Agent 交付文件通过率 99.4%，营销决策得分仅 0.13–0.23（专家 0.99）</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日提交（2612.22656）：联合资深营销从业者、依据 IAB 数字媒体购买认证构建 160 个任务、6 大领域、3 个活动阶段，配 3,352 条证据锚定二元评分标准，环境为离线工作区且隐藏事后结果。13 个前沿系统文件交付闸门通过率 99.4%，但平均得分仅 0.1272–0.2257，专家参考均值 0.9913——暴露「能产出文件」与「能做出商业上正确的判断」之间的鸿沟。为什么值得读：给所有做营销/电商 Agent 的团队一记警钟：评测应看决策质量而非交付物完整性；Accio 的选品、投放、询盘策略评测可直接借鉴其 evidence-anchored rubric 思路。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.22656">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜EarthArena：129 个可执行地球观测科研任务，最强 Agent 配置 Rubric 得分仅 43.92</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日提交（2612.22462）：从 36 篇同行评审论文提炼 129 个相互依赖的可执行任务，覆盖多源传感器、地理空间管线与物理建模，配参考结果和人工审核 rubric，评估答案、中间产物与执行证据，允许一次反馈后重试。6 个模型 × 3 种 Agent harness，最佳配置平均 Rubric 仅 43.92；视觉访问有帮助，性能随上下文管理、科学反馈和领域工具变化，模型排名也会随 harness 改变。为什么值得读：说明科学 Agent 的瓶颈常在 harness 与流程而非单模型，评测必须评完整系统；与 Anthropic 的「Agent 团队做科研」报告互为呼应。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.22462">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-6">
+    <summary><span class="num">6</span><span class="t">arXiv｜HiDream Video：O1-Video 登顶 VBench（89.74），A1 用编码 Agent 把视频变成可编程交互世界</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日提交（2612.22396）：HiDream-O1-Video 通过结构/分布/偏好多层因果绑定与原生音视频同步监督，支持 5–20 秒 1080p 生成，VBench 总分 89.74 排名第一；HiDream-A1 用编码 Agent 构建可执行环境、修改实体状态/物理参数/行为规则，配合持久世界状态与 World Memory，在新建 API World Bench（1,064 集、38 类任务）上 A1 达 82.7，O1-Video 为 62.4。为什么值得读：视频生成正从「像素预测」走向「可编程世界」；对电商，意味着可交互的商品演示与场景化内容，而不只是短视频素材。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.22396">arXiv</a><a href="https://huggingface.co/papers/2612.22396">Hugging Face</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-16
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
