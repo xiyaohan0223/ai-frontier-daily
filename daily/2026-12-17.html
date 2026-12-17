@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-17</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-17 · 星期四 · 共 30 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>Google 同日双发 Gemini Titanium 前沿网络安全模型与 Gemini Live Duplex 1 全双工语音模型，把「安全攻防」与「实时语音」两个 Agent 关键底座同时向前推进；美国四州联合起诉 OpenAI、Anthropic、Google、Meta、SpaceX/xAI 及阿里、DeepSeek、Moonshot、Z.ai 共 9 家公司，首次以「超危险活动」为由请求暂停前沿模型训练。Anthropic 联合 Arm 与 HHMI Janelia 把 Model Hardware Standard 扩到传感网、机器人与工厂设备；产业侧，Replit 收购 Cline、Cognition 再买两家安全公司，Exa 与 Cyera 分别以 70 亿、200 亿美元估值完成大额融资。论文侧聚焦 Agent 接口解耦（ScreenPlay）、轨迹精炼技能（SkillRefiner）、工具中断恢复（TRIAL）与多编排 RL，并附 Nature Comment 的 AI4S 方法论。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型<b>3</b></a>
+  <a href="#sec-agent">Agent 进展<b>4</b></a>
+  <a href="#sec-oss">开源项目<b>3</b></a>
+  <a href="#sec-vertical">垂直赛道<b>9</b></a>
+  <a href="#sec-funding">公司融资<b>3</b></a>
+  <a href="#sec-papers">论文<b>5</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">Google 发布 Gemini Titanium 前沿网络安全模型：48 小时给 5 位研究者挖出 100+ 零日，配套 Fairwind Beacon 准入层级</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Google DeepMind 发布 Gemini Titanium，称其在漏洞发现、利用、渗透测试、打补丁、恶意软件逆向、SecOps 与 AI 红队七类任务上达到前沿水平：SEC-bench Pro 92.2% pass@1，Chrome 安全团队用 CodeMender 测出 140 个此前未知漏洞、补丁质量在 97% 的用例中优于其他领先模型，Wiz Red Agent 单次 15 分钟完成此前 370+ Agent 小时未找到的绕过链；早期测试中 5 位安全研究者 48 小时内报告 100+ 个关键系统零日。模型通过 Fairwind 计划下新增的 Beacon 层级开放，面向关键基础设施运营商、盟国政府与授权红队/安全研究机构，需额外审查与更强管控，CrowdStrike、Palo Alto Networks、SentinelOne、Zscaler 等已参与测试。启示：攻击方已开始用 Agent 自动化攻防，防御方也必须用前沿模型抢速度；安全 Agent 的能力准入分级、身份审查与滥用围栏会像漏洞库一样成为基础设施。</div>
+    <div class="links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google 官方</a><a href="https://deepmind.google/fairwind-program/">Fairwind 计划</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">美四州联合起诉 OpenAI、Anthropic、Google 等 9 家公司：称前沿 AI 为「超危险活动」，请求暂停新模型训练</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日，新墨西哥、罗德岛、肯塔基、新罕布什尔四州向罗德岛联邦法院提交 110 页诉状，联合起诉 OpenAI、Anthropic、Google、Meta、SpaceX/xAI 以及阿里、DeepSeek、Moonshot、Z.ai 共 9 家公司，主张前沿 AI 属于「超危险活动」（ultrahazardous activity），并请求法院在完成安全验证前暂停新前沿模型训练；诉状还点名模型能力与产品发布节奏带来的风险。这是美国州层面首次以产品责任框架直接请求叫停训练。启示：合规叙事正从「自愿承诺」转向「法律责任」，模型与 Agent 产品需要留存安全案例、评测证据与版本变更审计；出海业务尤其要把可证明的安全流程前置，而不是事后公关。</div>
+    <div class="links"><a href="https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html">CNBC</a><a href="https://www.bbc.com/news/articles/c3pw4glkp202o">BBC</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">Anthropic 联合 Arm 与 HHMI Janelia 扩展 Model Hardware Standard：从单台仪器到传感网、机器人与工厂设备</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Anthropic 与 Arm、HHMI Janelia 扩展 Model Hardware Standard（MHS）：此前标准面向单台科研仪器，现在覆盖传感网络、机器人与工厂设备；Arm 贡献联网、设备发现与安全授权层，标准可在温度传感器级别的芯片上运行。Infineon、NXP、Universal Robots、AWS Strands Agents、Oracle 已接入，相关标准准备开源。启示：Agent 连接硬件的「USB 时刻」正在到来，统一的设备发现 + 权限模型让 Agent 从屏幕走进物理世界；电商仓储、冷链与供应链自动化是可预期的落点。</div>
+    <div class="links"><a href="https://www.anthropic.com/news/model-hardware-standard-arm">Anthropic 官方</a><a href="https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard">Arm Newsroom</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">3 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Google 发布 Gemini Live Duplex 1 与 Gemini Live 1：全双工边看边听边说，Tau-Bench Voice 88.0%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日发布，Gemini Live Duplex 1 可同时看、听、说，支持自然打断、倾听反应与主动插话，以英语为主；Gemini Live 1 面向全球规模语音 Agent，覆盖 70+ 语言、2,000+ 音色。Artificial Analysis Speech-to-Speech 榜 Duplex 1 第一、Live 1 第三；Full-Duplex-Bench v1.5 四任务均值 88.4%，Tau-Bench 3.0 Voice 88.0%（前代 79.2%）；配套 Live Interactions API、隐含上下文缓存（缓存输入 token 95% 折扣）、LiveAV-Bench 与 SynthID 水印。启示：语音交互从「回合制」转向全双工后，打断、轮次判断与实时视觉成为体验基线；客服、询盘与导购 Agent 应把语音通道当作一等接口，而不是 ASR→LLM→TTS 的串联外挂。</div>
+    <div class="links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google 官方</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">OpenAI 声称证明 Beal 猜想（百万美元 AMS 奖难题）：45 页手稿 + Lean 形式化，独立验证尚未完成</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 14 日 OpenAI 上传 45 页手稿并于 15 日合入 openai/math，声称证明 Beal 猜想并附 Lean 形式化，同时给出费马大定理新证明、Nagell–Ljunggren 与 signed Catalan 等伴随手稿（累计 752 篇手稿/380 结果族，约 42% 顶线结果已形式化，Lean 证明与论文证明不同）。截至 15 日晨尚无独立验证，OpenAI 称其为「原始研究数据」。启示：AI 数学产出的瓶颈已转向「可验证性基础设施」——形式化、同行评审与复现流程；Agent 产品对高风险结论需要可追溯的证明链，而不是文风可信的叙述。</div>
+    <div class="links"><a href="https://mlq.ai/news/openai-posts-a-claimed-proof-of-beals-conjecture-a-1m-prize-problem/">MLQ 解读</a><a href="https://github.com/openai/math">openai/math</a><a href="https://math.mit.edu/~drew/beal/">AMS Beal 奖说明</a></div>
+  </details>
+
+  <details class="item" id="llm-3">
+    <summary><span class="num">3</span><span class="t">Jina 开源 jina-decision-v1：Gemma 4 MoE 底座、答案来自 embedding 表而非生成，安全基准 82.3 分</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日新提交（arXiv 2612.23866），Jina 开源决策模型 jina-decision-v1：基于 Gemma 4 26B-A4B MoE（25.2B 总参/3.8B 激活），答案由独立 embedding 表 + 267 行分类头给出，而不逐 token 生成。14 项安全任务平均 82.3 分，比最佳外部系统高 7.9；公开 Text Decision Index 0.3 得 69.81，权重以 CC BY-NC 4.0 发布。启示：决策模型正从大厂专属走向开源与消费级显卡可部署，「一次前向选答案」可替代 Agent 中大量路由、审核与分类调用。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.23866">arXiv</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">4 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">OpenAI Skydive 上线不到 24 小时被开源复现：Freefall 逆向 30 分钟、Opensky 用 Codex 90 分钟做出</span><span class="arrow">▸</span></summary>
+    <div class="body">Skydive 上线不足一天即出现两个开源复现：Freefall（6.3k★）在 30 分钟内用 Skydive 自身逆向完成，可接 Ollama/DeepSeek、默认后台模式并内置 MCP Server；Opensky（MIT，支持 Mac/Windows/Linux、74 语言，2.5k★/363 forks）由 Codex + GPT-6.3 Astra 约 90 分钟做出。技术拆解显示语音直控短命令延迟 266ms、Qwen3-VL 2B 找按钮最准（1.14s）、Gemini Live 视频流被限 1 FPS、首动作 1.16–1.31s、云端实时流 $3.08/小时；盲测中 Skydive Fast 档推流 30 FPS 但有效感知 3–5 FPS、首击 502ms，订阅 $100/月每周 5 小时。启示：桌面操作 Agent 的护城河不在 demo，而在延迟、帧率与成本的三角；开源复现会迅速压低价格，垂直产品需靠权限治理与业务闭环取胜。</div>
+    <div class="links"><a href="https://www.qbitai.com/2026/12/517519.html">量子位</a><a href="https://github.com/saadkamal/opensky">Opensky</a><a href="https://github.com/walidboulanouar/freefall">Freefall</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">百度文心智能体平台 12 月 31 日停服：国内「智能体商店」收缩潮</span><span class="arrow">▸</span></summary>
+    <div class="body">百度宣布文心智能体平台 12 月 31 日停服。此前网易云音乐「妙时」7 月停运、阿里千问自建智能体下线并与千问办公合并、字节豆包自建智能体下线且扣子企业版调整、腾讯元器 11 月 9 日停服且 QClaw 12 月 24 日停运，百度 dodo 与文心快码并入百度搭子。原因指向 C 端需求分散、模型原生能力挤压低代码中间层、UGC 合规成本高。启示：平台级「智能体商店」若只做创作工具而缺分发与变现闭环，难以留存；Agent 产品应嵌入具体交易/工作流，用结果而非创建量证明价值。</div>
+    <div class="links"><a href="https://huacheng.gz-cmc.com/pages/2026/12/16/8324fb0362a34e37b5bb6244ac1e9a79.html">广州花城</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">Anthropic 同日推出官方 Rust SDK 公测与「用 Claude 账号登录」OAuth</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Claude API 上线第 8 个官方 SDK——Rust 版（cargo add anthropic），支持 typed 请求/响应、streaming、structured outputs、tool use、重试、分页与 OpenTelemetry，覆盖 Claude API、Bedrock、Claude Platform on AWS、Google Cloud、Microsoft Foundry，1.0 前 minor 版本可能破坏兼容。同日开放「用 Claude 账号登录」OAuth beta（插件 MCP server 或自有网站，Free/Pro/Max/Ultra/Team 可用，Airtable、Netlify、Supabase、Vercel、Zapier、Zoho 等 20+ 合作方，不含 Claude credits/用量）；同份 changelog 另有 MCP tunnels GA 与 Claude for PowerPoint 并行建页。启示：模型账号正在变成身份与支付入口，MCP 插件可以「一次登录」获得用户上下文；第三方 Agent 产品要提前设计授权范围与用量归属。</div>
+    <div class="links"><a href="https://claude.com/changelog/rust-sdk-for-claude-api">Rust SDK</a><a href="https://claude.com/resources/articles/connect-plugins-with-claude-account">Claude 账号登录</a></div>
+  </details>
+
+  <details class="item" id="agent-4">
+    <summary><span class="num">4</span><span class="t">Meta 把 Muse Agent 以 beta 推到美国智能眼镜：需手动切换，暂不支持通话与导航</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Meta 开始向美国智能眼镜用户推送 Muse agent beta，需在设置中手动切换启用；目前不支持通话、实时 AI 与导航场景，能力被限定在部分交互。启示：可穿戴是 Agent 的「常驻传感器 + 第一视角」入口，但能力分级与场景限制说明硬件端 Agent 仍在早期；电商的 AR 试戴、第一视角商品识别与导购值得跟踪。</div>
+    <div class="links"><a href="https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/">Engadget</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目 · GitHub 今日热榜<span class="count">3 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">openai/plugins：Codex 官方插件示例集，每个插件一个目录（今日 +620★，10k★）</span><span class="arrow">▸</span></summary>
+    <div class="body">OpenAI 开源 Codex 插件示例集：按 plugins/&lt;name&gt;/.codex-plugin/plugin 的目录约定组织，每个目录即一个插件，今日 +620★、总 10,093★。启示：插件清单 + 目录约定是最轻的 Agent 扩展标准，与 MCP、Skills 一起说明「能力以文件分发」正在成为共识；团队可据此把内部工具封装成可版本化的 Agent 能力包。</div>
+    <div class="links"><a href="https://github.com/openai/plugins">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">heygen-com/hyperframes：Agent 原生的开源视频编辑器，HTML/CSS 直接渲成 MP4（今日 +2,118★）</span><span class="arrow">▸</span></summary>
+    <div class="body">HeyGen 开源 agent-native 视频编辑器 HyperFrames：用 HTML/CSS 描述画面并渲染为 MP4，可经 Claude Code、Codex 或 Studio 操作，今日 +2,118★、总 108,575★。启示：视频生产正在代码化，Agent 可直接改版本、做 diff 与批量渲染；电商短视频与商品素材流水线可以把它当成可编程的渲染层。</div>
+    <div class="links"><a href="https://github.com/heygen-com/hyperframes">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">mattpocock/skills：「给真正工程师的 Skills」，直接从 .agents 目录加载可复用技能（今日 +1,313★，349k★）</span><span class="arrow">▸</span></summary>
+    <div class="body">TypeScript 社区知名作者 Matt Pocock 开源 Skills 集合，直接从 .agents 目录加载可复用技能，今日 +1,313★、总 349,608★。启示：头部开发者把个人工程方法论沉淀成 Agent 可加载技能，说明 Skills 生态正从框架走向内容与人；团队可以把代码规范、评测清单与发布流程做成内部 skill 库。</div>
+    <div class="links"><a href="https://github.com/mattpocock/skills">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">9 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">Replit 全股票收购 Cline：估值近 1.1 亿美元、17 人团队约 650 万美元/人</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 Replit 宣布全股票收购开源编码 Agent Cline，交易估值近 1.1 亿美元，17 人团队折合约 650 万美元/人，为 Replit 最大收购；Cline 保持 Apache-2.0 许可与可选任意模型后端，现有 1,500 万下载、10 万+ DAU、约 620 万 VS Code 安装。启示：开源客户端 + 模型无关是编码 Agent 的护城河之一，被 IDE/平台收编后能锁住工作流入口；对垂直 Agent 而言，开源分发与可替换模型同样是对抗平台捆绑的筹码。</div>
+      <div class="links"><a href="https://mlq.ai/news/replit-buys-open-source-coding-agent-cline-its-largest-acquisition/">MLQ 解读</a><a href="https://www.theinformation.com/newsletters/ai-agenda/replit-buys-small-coding-rival-paying-6-5-million-per-employee">The Information</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">Cognition 两个月内又收购 Zellic 与 V12，并推出多 Agent 编排的 Devin Red Teaming</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 Cognition 宣布收购 Zellic 与 V12，这是两个月内继 Corridor Security 之后的又两笔安全收购，同时上线 Devin Red Teaming——多 Agent 编排的红队测试产品。启示：编码 Agent 公司正在补安全能力，从「会写代码」走向「能审代码、能攻防」；企业采购编码 Agent 时，安全评测与红队能力会成为硬指标。</div>
+      <div class="links"><a href="https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/">TechCrunch</a><a href="https://devin.ai/blog/red-teaming">Devin Blog</a></div>
+    </details>
+
+    <details class="item" id="coding-3">
+      <summary><span class="num">3</span><span class="t">Requesty 129 个真实 Go 后端任务实测：DeepSeek V4.1-Flash-1214 以 87.6% 并列第 4，单任务仅 $0.13</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 Requesty 发布基准：在 129 个真实 Go 后端任务中，DeepSeek V4.1-Flash-1214 解决 113 个（87.6%），在 36 个模型中与 Claude Sonnet 5.5、GPT-6 Astra 并列第 4；单任务成本 $0.13，比次便宜的 GPT-6.1 Sol（$0.30）低一半以上，且 xhard/xtreme 档较 1017 版分别 +37/+28 分。启示：开源/低价模型在真实工程任务上已追平第一梯队，编码 Agent 的成本曲线会继续下探；按任务难度路由到不同价位模型是可直接落地的降本手段。</div>
+      <div class="links"><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark">Requesty Blog</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">Meta 发布 Muse Video 2 与 Muse Image 2：单片段 30 秒音画同步、自动多镜头拼接与 Content Seal 水印</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 Meta 推出 Muse Video 2 和 Muse Image 2：视频单片段最长 30 秒、音画同步，支持自动多镜头拼接、片段续写、参考图/视频与关键帧编辑，并内置 Content Seal 隐形水印；接入 Meta AI、Instagram、Edits、WhatsApp、Messenger，并通过 Meta Model API、Muse Code 及 Meta Advantage+ 与 Ads Creative Studio 面向广告主开放。启示：可编辑链路（关键帧、续写、参考）比单次生成更贴近商业素材生产；电商商品视频与广告 A/B 测试可以直接用多镜头拼接做快速迭代。</div>
+      <div class="links"><a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Meta 官方</a><a href="https://mlq.ai/news/metas-muse-video-2-makes-30-second-clips-with-synced-audio/">MLQ 解读</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">火山引擎 Force 大会：Seedance 2.6、豆包世界模型 Seed-World 1.0 Preview、豆包日均 tokens 400 万亿</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日上海 Force 原动力大会发布 Seedance 2.6、豆包世界模型 Seed-World 1.0 Preview（定向邀约、单次 1 分钟、支持自由探索与对话互动）、Seed 2.2 Turbo 与 Seed3D 3.0（本周发）。同日披露豆包日均 tokens 400 万亿（同比 +6 倍）、截至 11 月底字节大模型业务 ARR 超 500 亿元、火山引擎中国 MaaS 份额 45.1%，豆包工作上线 4 个月 DAU 1,200 万，豆包工作+飞书企业客户 ARR 合计超 65 亿元；梁汝波称视频生成仅占字节推理 tokens 的 1.4%。启示：世界模型与实时交互是下一阶段视频的主战场；对电商，可对话的商品场景展示和 3D 素材生成会先于通用「视频对话」落地。</div>
+      <div class="links"><a href="https://www.chinastarmarket.cn/detail/2564098">财联社</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">MIT Sutherland 页面更新：Alpöge–Anonymous–Claude 仓库另外 60 条定理全部通过 8 项独立内核检查</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 15:38 UTC，MIT 数学家 Andrew Sutherland 更新页面：Alpöge–Anonymous–Claude 仓库另外 60 条定理全部通过 8 项独立内核检查（合计 480 项全过，包括 Lean 默认内核 v4.36.0、paranoid kernel、nanoda、lake comparator 等），仅使用 propext、Classical.choice、Quot.sound 三个标准公理。其中含约 1,500 行定义的 Artin L 函数无条件形式，覆盖算术动力学、丢番图方程、椭圆曲线与超越数论；README 共列 62 条，其中 2 条为条件形式。启示：AI 数学正进入「多内核交叉验证」阶段，评审成本从人工阅读转向机器验证；AI 生成的科学结论要以可复现证明与独立检查作为发布门槛。</div>
+      <div class="links"><a href="https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html">MIT 页面</a><a href="https://aiweekly.co/alerts/sutherland-verifies-60-more-alpge-claude-theorems-in-lean">AI Weekly</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">Blacklight Science 用 Claude 筛查百万篇论文：约 500 篇数据疑似伪随机数生成器输出，含一篇 Nature</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 15 日费城媒体报道，Blacklight Science 用 Claude 筛查 100 万+ 论文，标记约 500 篇的测量数据疑似伪随机数发生器输出，其中包含 2024 年化学诺奖得主 David Baker 为共同作者的 2026 年 5 月 Nature 论文（其实验室正在重测）；Metascience Observatory 独立标记约 380 篇，两边重叠 147 篇。启示：AI 既在制造数据风险，也在成为科研审计工具，「数据可复现、可审计」会成为论文与商品数据的通用要求；电商平台的销量、评价与实验数据风控可以借鉴这种规模化异常检测。</div>
+      <div class="links"><a href="https://www.inquirer.com/news/nation-world/research-papers-errors-fraud-ai-20261215.html">The Philadelphia Inquirer</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">BrightEdge：ChatGPT 购物回答中 Amazon 引用份额从 61.7% 跌到 2.6%，Walmart 稳在 24.8%</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 BrightEdge 数据：Cyber Monday 周 ChatGPT 购物回答里 amazon.com 的引用份额从 2025 年 61.7% 降到 2026 年 2.6%（-96%），Walmart 从 24.1% 升至 24.8%；在购买阶段，ChatGPT 引用 Walmart 的频次约为 Amazon 的 3 倍（11.3% vs 3.5%）。背景是 Amazon 限制外部 Agent，而 Walmart 10 月上线 Agent Gateway，允许获批 Agent 直连实时商品、价格与库存；文本提及层面 Amazon 仍排年度 25.7%、Walmart 25.9%，Google AI Overviews 中 Amazon 以 22.0% 居第三。启示：Agent 可访问性正在重排电商流量分配——开放实时数据接口的商家会被 AI 更频繁引用，闭门策略可能丧失导购入口；这正是 Accio 与平台数据开放策略要抓住的窗口。</div>
+      <div class="links"><a href="https://www.brightedge.com/news/press-releases/amazon-walmart-ai-shopping-agents-chatgpt-citations">BrightEdge 新闻稿</a><a href="https://www.brightedge.com/resources/research-reports/amazon-walmart-ai-search">BrightEdge 报告</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">Adobe 推出 Commerce Business Agent：识别购物 Agent、定制报价并支持 Personal Agent Protocol</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 Adobe 发布 Commerce Business Agent 及 CX Enterprise 工具套件：商家可识别购物 Agent、为其生成定制报价并控制交易，支持 Meta Muse 所用的 Personal Agent Protocol（含 Agent 身份验证、帮助 Agent 避开 bot 结账障碍）。Adobe 称来自购物 Agent 的电商流量每 2–3 周翻倍，Cyber Monday 由 LLM 带来的流量同比 +91%。启示：商家侧开始出现「面向 Agent 的店铺前台」，Agent 身份、授权与报价协议会成为新接口；跨境 B2B 平台需要尽快定义谁代表买家、以什么权限询价与下单。</div>
+      <div class="links"><a href="https://m.economictimes.com/tech/artificial-intelligence/adobe-launches-ai-agent-to-help-brands-sell-via-personal-shopping-agents/articleshow/136797423.cms">Economic Times</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">3 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">Exa 完成 5 亿美元 D 轮、估值 70 亿美元：7 个月估值翻 3 倍，「为 Agent 造的搜索引擎」</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Exa 宣布完成 5 亿美元 D 轮融资，投后估值 70 亿美元（7 个月前为 22 亿美元，5 月 C 轮才 2.5 亿美元）；Exa 定位「为 Agent 打造的搜索引擎」，并预测 2027 年底 Agent 搜索量将超过人类搜索。启示：检索层是 Agent 的基础设施，专用搜索 API 的价值随 Agent 调用量指数增长；垂直赛道（如跨境贸易）同样值得构建领域专用的商品/供应链检索层。</div>
+    <div class="links"><a href="https://www.pymnts.com/news/investment-tracker/2026/exa-raises-500-million-for-agent-focused-search-engine/">PYMNTS</a><a href="https://exa.ai/blog/announcing-series-d">Exa 官方</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">Cyera 完成 10 亿美元 H 轮、估值 200 亿美元：用数据 + 身份上下文实时管控 Agent 访问</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Cyera 宣布 10 亿美元 H 轮，投后估值 200 亿美元（1 月 90 亿、6 月 120 亿），Cyberstarts 领投，Accel、Blackstone、Coatue、Goldman Sachs Alternatives、Morgan Stanley、Sequoia、Temasek 参投，累计融资 37 亿美元；其 Omni 平台按数据、身份与业务上下文实时决定 Agent 可访问的数据，Fortune 50 中 40% 已使用。公司援引 Gartner 预测：Fortune 500 平均 Agent 数将从 2025 年不足 15 个增至 2028 年超过 15 万个。启示：Agent 的安全边界正在从「人访问数据」变成「Agent 代表谁、在什么上下文访问什么数据」，数据权限治理是 Agent 落地的前置条件。</div>
+    <div class="links"><a href="https://techfundingnews.com/cyera-1b-series-h-20b-valuation-ai-agent-security/">TechFundingNews</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">Meta 自 1 月起给全职员工设月度 AI token 预算：按五类角色定额、超额共享部门池</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Reuters/The Information 报道，Meta 自 1 月起对全职员工实行月度 AI token 预算，按工程、产品设计、硬件、数据研究、通用业务五类角色定额，超额需动用共享部门池；约 1.2 万名员工（约 18%）先参与试点，由 CTO Bosworth 与 VP Pedro Canahuati 牵头，Meta 内部单月消耗已达 60–73.7 万亿 tokens。启示：大厂从「token 最大化」转向「token 管理」，Agent 产品的计费与配额设计（按角色、按任务、可共享池）会成为企业采购的硬需求；按结果计费与缓存/小模型路由的降本能力将更难被替代。</div>
+    <div class="links"><a href="https://www.theinformation.com/articles/tokenminimizing-meta-moves-curb-employee-ai-usage-ai-costs-reach-billions">The Information</a><a href="https://the-decoder.com/meta-shifts-from-tokenmaxxing-to-token-managing-as-internal-ai-costs-reportedly-hit-billions/">The Decoder</a><a href="https://www.islandpacket.com/news/business/article318593933.html">Reuters 转载</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">5 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 5 篇）</h4>
+    <ol>
+      <li><strong>AI for Science 的可验证性</strong>（<a href="#papers-1">#1</a>，并对照今日 AI for Science 两条：Sutherland 页面 60 条定理过 8 项内核检查、Blacklight 用 Claude 筛查百万篇论文）：Nature Comment 讨论 AI 怎样真正改变科学发现流程，而今日两条 AI4S 动态说明「机器可验证 + 可审计」正成为发布门槛——三者合起来回答 AI4S 从工具走向共同研究者时需要什么。</li>
+      <li><strong>Agent 的接口与编排是可学习的变量，不是脚手架</strong>（<a href="#papers-2">#2</a>、<a href="#papers-5">#5</a>）：ScreenPlay 用同一批任务对比 GUI 与结构化接口，证明换接口会改变模型排名；D-MORL 把编排本身当作策略、在多个编排间联合训练。两者说明 Agent 能力评测必须把接口和编排从模型能力里单独拆出来看。</li>
+      <li><strong>可靠性与自我改进：从轨迹沉淀技能、从失败中恢复</strong>（<a href="#papers-3">#3</a>、<a href="#papers-4">#4</a>）：SkillRefiner 把历史长轨迹离线聚类成定向 skill 编辑，TRIAL 给工具响应中断建立分类学并用 RL 训练恢复策略——正好对应 Agent 上线后最常遇到的两类工程问题。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">How I'm using AI to help biologists reinvent discovery（Nature Comment）</a>：顶刊对 AI4S 方法论定调，从「预测工具」转向「共同研究者」，本期最值得精读。</li>
+      <li><a href="#papers-2">ScreenPlay（arXiv）</a>：90 任务、GUI 与结构化接口对照，硬数据证明接口会改变赢家，精读。</li>
+      <li><a href="#papers-3">SkillRefiner（arXiv）</a>：从历史轨迹离线精炼 skills，refinement token 少 1.4–42 倍，选读。</li>
+      <li><a href="#papers-4">TRIAL（arXiv）</a>：工具响应中断分类学 + 中断感知 RL，对工具链可靠性最直接，选读。</li>
+      <li><a href="#papers-5">D-MORL（arXiv）</a>：多编排联合 RL，把编排当作策略空间，泛读。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>ScreenPlay 显示同一模型在 GUI 和结构化接口下排名会反转（GPT-6 Sol GUI 84.4% 但文本接口垫底、DeepSeek V4.1 Flash 75.6%→95.6%）。Accio 的商家后台、选品、询盘与合规流程应优先开放哪种接口？如何设计同一任务的接口 A/B 评测，避免把接口差异误当成模型能力差异？</li>
+      <li>SkillRefiner 能从历史轨迹自动精炼 skills：我们如何从 Accio 的询盘、上架、合规失败轨迹里沉淀可版本化技能，同时设置回归评测与人工审核，防止把偶发错误固化成长期规则？</li>
+      <li>TRIAL 把工具响应中断分为运行时执行、响应完整性与内容一致性。跨境支付、库存查询、物流 API 超时或返回不一致时，Agent 应如何选择重试、回滚或升级人工？除了恢复率，还应记录哪些成本与副作用指标？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">Nature Comment｜Mihaela van der Schaar：如何用 AI 帮助生物学家重新发明科学发现</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 15 日 Nature Comment 发表 Francis Crick Institute 首席 AI 科学家 Mihaela van der Schaar 的评论《How I'm using AI to help biologists reinvent discovery》，讨论 AI 应作为科学家的「共同研究者」介入假设生成、实验设计与数据分析，而不是只做预测工具；同周 Nature 另有《Is biology AI's biggest challenge?》呼应。为什么值得读：顶刊对 AI for Science 的方法论定调——价值在于改变发现流程与提问方式；对 Agent 产品，提示科学 Agent 的可信交付物应是可检验的假设与实验计划，而不是一个分数。</div>
+    <div class="links"><a href="https://www.nature.com/articles/d41586-026-04040-9">Nature Comment</a><a href="https://www.nature.com/articles/d41586-026-03979-z">Nature 报道</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜ScreenPlay：把 Agent「做什么」与「怎么看、怎么动」解耦——换接口会改变赢家</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日提交（2612.22981）：从 6 个开源游戏项目构造 90 个任务，其中 45 个同时提供 GUI 与「文本状态 + 符号动作」两种接口；GPT-6 Sol 在 GUI 上 84.4% 但文本接口 86.7% 垫底，DeepSeek V4.1 Flash 从 75.6% 升到 95.6% 文本第一。结果显示更换接口会改变模型排名（Fifteen 上 5 个模型中 4 个下降），Net 任务普遍提升。为什么值得读：GUI Agent 评测必须同时报告「能力」与「接口」，把观测/动作解耦才能看清模型真实水平；对电商 Agent 选 computer-use 还是结构化 API 有直接参考。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.22981">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜SkillRefiner：从历史 Agent 轨迹离线精炼 Skills，refinement tokens 少 1.4–42 倍</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日提交（2612.22969，Khatry、Smith、Greg Durrett、Isil Dillig、Graham Neubig）：离线总结长轨迹、聚类重复行为与失败模式，并生成定向编辑（针对失败簇补护栏与流程修正）；在表格操作、数学推理与生产环境 PR review 上优于 LLM/人写 skills，且精炼所需 tokens 少 1.4–42 倍。为什么值得读：Skills 正从「手写提示」变成「从轨迹自动演化」，是 Agent 自我改进的工具链级方案；电商 Agent 可把询盘、合规与上架的失败记录沉淀为可版本化技能。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.22969">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜TRIAL：教 LLM Agent 从工具响应中断中恢复——中断分类学 + 中断感知 RL</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日提交（2612.23508）：提出工具响应中断分类学（运行时执行、响应完整性、内容一致性），并用中断感知 RL 训练恢复策略；在 3 个模型规模、5 个基准上优于 base 与标准 GRPO，中断恢复率更高、额外交互成本更低，并在 7 个 OOD 基准上保持性能。为什么值得读：工具调用失败是 Agent 落地最常见的真实问题，恢复能力应作为一等评测指标；对电商 Agent 的支付、查询、下单超时重试与状态一致性直接相关。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.23508">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜Breaking the Orchestration Monoculture：多编排联合 RL（D-MORL），7 个 Search QA 基准超越单编排基线</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日提交（2612.24687）：指出主流做法把所有任务固定到单一编排（如 ReAct），提出多编排 RL——多个编排共享策略联合训练（每个编排独立 GRPO 组），并用 D-UCB 动态选择编排子集；在 7 个 Search QA 基准上优于 rollout-matched 单编排基线，并指出编排的价值会随策略能力漂移。为什么值得读：编排本身是值得学习的策略空间而非固定脚手架；Agent 产品可按任务动态选择编排，同时要警惕模型能力提升后旧编排变成负担。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.24687">arXiv</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-17
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
