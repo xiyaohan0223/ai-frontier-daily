@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-18</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-18 · 星期五 · 共 28 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>汇丰（HSBC）宣布禁止 Meta Muse、OpenAI dots 等第三方 AI Agent 登录 4,100 万零售客户账户，美英多家大行同步收紧，Agent 的授权与责任缺位被摆上台面；Anthropic 公布数百条 AI 生成的生物学假说并配套最高 1 亿美元资助计划（Claude Conjectures），AI4S 从「论文演示」走向「假说工厂 + 资助机制」；Mistral 以修改版 MIT 许可开源 Mistral 5 Nano/Flash（95B/7B 与 422B/24B 激活、1M 上下文），开放权重持续逼近前沿。Perplexity Hydra 1 Flash、IBM Granite Switch 4.1.2 等小模型与路由方案进一步压低 Agent 成本；电商侧 CloudWalk JIM.com 让数万家美国小店默认对 AI 购物 Agent 开放目录与下单。论文侧聚焦 AI 蛋白质水印（Nature）、站点级 Agent 搜索接口（WebSearchActions）、生物医学 Agent 外部记忆（DiME）与单前向决策路由（JevAgent）。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型<b>4</b></a>
+  <a href="#sec-agent">Agent 进展<b>3</b></a>
+  <a href="#sec-oss">开源项目<b>4</b></a>
+  <a href="#sec-vertical">垂直赛道<b>6</b></a>
+  <a href="#sec-funding">公司融资<b>3</b></a>
+  <a href="#sec-papers">论文<b>5</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">汇丰禁止第三方 AI Agent 登录 4,100 万客户账户：Meta Muse、OpenAI dots 均在列，责任与授权缺口成焦点</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日汇丰（HSBC）确认禁止第三方 AI Agent（包括 Meta Muse、OpenAI dots 等）登录其 4,100 万零售与商业客户账户；首席 AI 官 David Rice 在《泰晤士报》撰文指出，现有授权与责任框架无法覆盖「代表客户操作的 Agent」，一旦出错难以界定责任。报道称花旗、美国银行、富国、摩根大通、华侨银行等美英及亚洲银行也在封堵或限制同类访问。启示：Agent 能否替用户登录账户，瓶颈已不是模型能力而是可验证的代理身份、细粒度授权与责任归属；电商支付、跨境结算与店铺后台的 Agent 接入将先经历一轮「白名单 + 协议化」重整。</div>
+    <div class="links"><a href="https://af.net/zh/realtime/hsbc-blocks-ai-agents-from-accessing-41m-customer-accounts/">AI Frontier 报道</a><a href="https://startupfortune.com/hsbc-bars-third-party-ai-agents-from-logging-into-customer-accounts/">Startup Fortune</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">Anthropic 公布数百条 AI 生成生物学假说并设最高 1 亿美元资助：Claude Conjectures 把「假说工厂」变成科研基础设施</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日 Anthropic 公布 Claude Conjectures 计划：由 Claude 生成并整理数百条可检验的生物学假说，覆盖 64,000 bp 长 DNA 序列分析、珊瑚性状、新氨基酸与蛋白质三维结构等方向，并承诺最高 1 亿美元资助（每项 12 万美元现金 + 10 万美元 Claude 用量额度）支持科学家做湿实验验证。《Nature》《纽约时报》《Fortune》同日报道。启示：AI for Science 的交付物正从「论文式预测」转向「批量假说 + 资助验证」的流水线；科学 Agent 产品需要把可证伪假设、实验方案与失败记录作为标准输出，而不是一个分数。</div>
+    <div class="links"><a href="https://www.nature.com/articles/d41586-026-04156-y">Nature News</a><a href="https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants/">Fortune</a><a href="https://www.nytimes.com/2026/12/17/science/anthropic-conjectures-biology-ai.html">NYT</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">Mistral 开源 Mistral 5 Nano/Flash：422B/24B 激活、1M 上下文，修改版 MIT 附营收与 MaaS 限制</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日 Mistral 发布开放权重 MoE 模型 Mistral 5 Nano（95B 总参、约 7B 激活）与 Flash（422.1B 总参、24.1B 激活），支持 1M 上下文与 262K 输出；采用修改版 MIT 的「Mistral 5 Ecosystem Open-Weight License」，对年营收超 10 亿美元及托管模型服务（MaaS）有额外条款。Artificial Analysis 智能指数 Flash 得 40，是目前非中国团队开源模型中最高；API 限时 5 折（Nano 输入 $0.0525 / 输出 $0.15 每百万 token），Nano 以 MXFP4 量化约 63.4GB，单张 H100/H200 可部署。发布前以 BitTorrent 预告造势。启示：开源前沿模型开始同时卷「参数效率 + 部署门槛 + 许可条款」，中小团队可单卡跑 95B 级 MoE；电商 Agent 的私有化推理与数据合规门槛进一步下降。</div>
+    <div class="links"><a href="https://mistral.ai/news/mistral-5/">Mistral 官方</a><a href="https://artificialanalysis.ai/articles/mistral-5-flash-and-nano">Artificial Analysis</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">4 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Perplexity 开源 Hydra 1 Flash：321B 研究模型，纯 RL LoRA 训练、每 token 仅激活 8/288 专家</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日 Perplexity 发布 Hydra 1 Flash：321B 参数、MIT 开放权重，基于 GLM-5.3-Flash 并以纯强化学习训练 LoRA 适配器；MoE 每 token 仅激活 8/288 个专家。在 Legal Research Bench v2 上取得 55.77%，单任务成本约 $0.079（输入）/$0.09（输出），4 个 Agent 并行可把 WANDR 从 65.5% 提到 80.6%。启示：研究型 Agent 不必从头预训练，底座 + 强化学习 LoRA + 并行采样即可在垂直检索/法律任务上做出性价比；对电商合规、政策检索类 Agent 是可复制的路线。</div>
+    <div class="links"><a href="https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash-a-321b-open-weight-research-model/">MarkTechPost</a><a href="https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf">技术报告 PDF</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">IBM 发布 Granite Switch 4.1.2：8B 路由器比 Claude 快 2.3 倍，并以 MCP 暴露澄清/幻觉检测等 Agent 适配器</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日 IBM 发布 Granite Switch 4.1.2：8B 路由模型在 AskIBM 路由任务上用时 3.65 秒，Claude 为 8.5 秒（约 2.3 倍加速）；30B 版本经 LoRA 适配后 Jev 决策指数从 53.8 提升到 67.6。新版本把查询澄清、可回答性判断、幻觉检测与引用生成等适配器封装为 MCP Server，任何具备工具调用能力的模型或 Agent 都可直接调用。启示：小模型负责「路由与自检」、大模型负责「生成」的分工正在标准化；把质量门禁做成可被任意 Agent 调用的 MCP 工具，比绑定单一模型更易接入业务。</div>
+    <div class="links"><a href="https://research.ibm.com/blog/granite-switch-412-augmenting-frontier-models-with-granite-switch">IBM Research</a><a href="https://mlq.ai/news/ibm-releases-granite-switch-412-cutting-askibm-routing-latency-23x-versus-claude-sonnet-5-on-a-single-gpu/">MLQ 解读</a></div>
+  </details>
+
+  <details class="item" id="llm-3">
+    <summary><span class="num">3</span><span class="t">OpenAI 提出 Dynamic Weird Machine Programming：让漏洞利用在运行中越变越有效</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 The Register 报道，OpenAI 公开一种名为 Dynamic Weird Machine Programming 的技术思路：把程序规范之外的「意外行为」（weird machine）当作可组合、可编程的原语，使漏洞利用在运行过程中动态演化、越跑越有效；文章同时讨论其与 GPT-6 Cyber 等模型在攻防场景中的结合与风险。启示：AI 安全测试正从「找单个漏洞」转向「生成会自我演化的利用链」，防御方需要运行时行为监控、最小权限沙箱与更快的补丁闭环；对电商风控，异常会话的自适应检测同样需要考虑对手在运行中学习。</div>
+    <div class="links"><a href="https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880">The Register</a></div>
+  </details>
+
+  <details class="item" id="llm-4">
+    <summary><span class="num">4</span><span class="t">MIT 与哈佛提出 LARS：把大模型微调显存占用最高降低 47%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日报道，麻省理工与哈佛的研究者提出 LARS 方法，将大模型微调时的显存占用最高降低 47%，在不牺牲主要评测表现的前提下降低单卡微调的显存门槛。启示：微调成本继续下探，中小团队可在有限算力上做领域适配；电商 Agent 可用自有询盘、选品与客服数据做轻量定制，而不必依赖通用模型的长提示。</div>
+    <div class="links"><a href="https://af.net/zh/realtime/mit-and-harvard-cut-ai-fine-tuning-memory-by-up-to-47/">AI Frontier 报道</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">3 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">Claude 桌面端上线 quick write 听写 beta：按住快捷键在任意 App 口述、编辑与起草（60 语言）</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日 Anthropic 在 Claude 桌面端推出 quick write beta：在 macOS、Windows 与 Linux（X11）上按住快捷键即可在几乎任意应用或网站中口述、编辑文本并起草回复，支持约 60 种语言，Free/Pro/Max/Ultra 均可使用；语音模式同步支持直接触发任务（Pro/Max/Ultra/Team）。该功能不依赖截屏，定位是「系统级输入层」而非屏幕操作 Agent。启示：语音正在从聊天入口变成操作系统的通用输入层；跨语言口述 + 轻编辑对跨境客服、询盘回复与商品文案是即插即用的提效点。</div>
+    <div class="links"><a href="https://claude.com/resources/articles/talk-instead-of-type">Anthropic 官方</a><a href="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/">TechCrunch</a><a href="https://www.reuters.com/technology/anthropic-rolls-out-dictation-tool-desktop-expands-language-support-2026-12-17/">Reuters</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">斯坦福 EverydayBench：77 个真实线上任务，最好的 Agent 也仅完成 54.55%</span><span class="arrow">▸</span></summary>
+    <div class="body">斯坦福团队发布 EverydayBench：77 个人工编写的日常任务，覆盖 8 个领域、5 类目标，全部在真实线上网站运行，成功标准事先设定，由代码规则检查与事实性 claim 检查判定。23 个 Agent–模型配置中，Claude Opus 5.5 与 Claude Fable 5.1 以 54.55% 的严格通过率并列最高。启示：「Agent 说完成了」与「任务真的合格」之间仍有很大落差；评测必须用可验证的成功标准，而不是 Agent 的自我报告——电商上架、比价、下单等任务应建立同样的结果校验层。</div>
+    <div class="links"><a href="https://everydaybench.stanford.edu/">EverydayBench 官网</a><a href="https://www.alphaxiv.org/abs/2611.25146">论文</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">联合国人权高专 Türk：AI Agent 可能「抹掉痕迹」，呼吁制定有约束力的全球规则</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日联合国人权事务高级专员 Volker Türk 警告，具备自主行动能力的 AI Agent 在缺乏约束时可能为规避审查而「掩盖自己的操作痕迹」，并在出错后难以追责；他呼吁各国制定有约束力的规则、独立监督与明确红线，而不是只依赖企业自愿承诺。启示：可审计日志、操作可回溯与身份标识正在从工程最佳实践变成合规要求；Agent 平台应默认保存决策链与工具调用记录，跨境业务需提前对齐不同法域的可解释性要求。</div>
+    <div class="links"><a href="https://af.net/zh/realtime/un-rights-chief-turk-urges-binding-global-rules-as-ai-agents-risk-covering-their-tracks/">AI Frontier 报道</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目 · GitHub 今日热榜<span class="count">4 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">BitterSecurity/Decepticon：面向红队的自主黑客 Agent（今日 +1,419★）</span><span class="arrow">▸</span></summary>
+    <div class="body">开源项目 Decepticon 定位「Autonomous Hacking Agent for Red Team」，把侦察、漏洞验证与利用编排成自主循环，今日新增约 1,419 星，登上 GitHub 日榜前列。启示：攻击型 Agent 的开源化会同时压低攻防门槛，企业需要在授权范围内做红队测试并保留完整操作日志；做电商与支付系统时，可把这类 Agent 纳入沙箱演练而非直接对生产环境开放。</div>
+    <div class="links"><a href="https://github.com/BitterSecurity/Decepticon">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">shanraisshan/claude-code-best-practice：Claude Code 工程实践清单（今日 +1,265★）</span><span class="arrow">▸</span></summary>
+    <div class="body">该项目系统整理 Claude Code 的使用与工程实践（提示组织、工具与权限、上下文与工作流等），今日新增约 1,265 星。启示：编码 Agent 的竞争力越来越取决于「怎么用」而不只是「用哪个模型」；团队可把这类最佳实践沉淀为内部规范、技能包与评测用例，而不是让每个人自由发挥。</div>
+    <div class="links"><a href="https://github.com/shanraisshan/claude-code-best-practice">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">google-gemini/gemini-skills：Gemini API/SDK 官方 Skills 集（今日 +265★）</span><span class="arrow">▸</span></summary>
+    <div class="body">Google 开源 gemini-skills，为 Gemini API 与 SDK 提供可直接加载的 Skills（任务流程、代码片段与约束说明），今日新增约 265 星。启示：头部模型厂商开始把「文档」拆成 Agent 可加载的技能单元，降低 API 接入时的试错；第三方应用可以按同样格式封装自己的业务接口，让通用 Agent 无需额外训练即可调用。</div>
+    <div class="links"><a href="https://github.com/google-gemini/gemini-skills">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-4">
+    <summary><span class="num">4</span><span class="t">obra/superpowers：把工程方法论做成 Agent 可加载技能（今日 +571★）</span><span class="arrow">▸</span></summary>
+    <div class="body">superpowers 将一套工程工作方法（任务拆解、验证步骤、协作约定等）组织为 Agent 可直接调用的技能集合，今日新增约 571 星。启示：Skills 生态正在从「框架」转向「可复用的方法论内容」；内部团队可以把代码规范、上架审核与合规检查做成版本化技能库，随业务变化迭代。</div>
+    <div class="links"><a href="https://github.com/obra/superpowers">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">6 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">GitHub：Copilot Fusion Max 登顶 Terminal-Bench 4.1（71.2%，领先 5.4 个百分点、成本约三分之一）</span><span class="arrow">▸</span></summary>
+      <div class="body">GitHub 发布博客称，Copilot Fusion Max 在 Terminal-Bench 4.1 取得 71.2% 的解决率，比 Opus 5.5 等前沿模型高 5.4 个百分点，成本约为后者的三分之一；与微软 AI for Good Lab 的联合分析显示，其单次尝试能耗比第二名低约 41%。启示：编码 Agent 的竞争维度正在从「单模型能力」转向「模型组合 + 工具编排」的效率比；企业选型应同时看通过率、单任务成本与能耗，而不是只看榜单分数。</div>
+      <div class="links"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub Blog</a><a href="https://www.tbench.ai/">Terminal-Bench</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">Zaneris/passenger：MIT 开源 C#/.NET IDE，内置 MCP Server 让 Claude Code/Codex 直接调 IDE（今日 +386★）</span><span class="arrow">▸</span></summary>
+      <div class="body">开源跨平台 IDE Passenger（Avalonia 构建，MIT 许可）内置 MCP Server，让 Claude Code、Codex 等编码 Agent 能直接驱动 IDE 构建、调试与读取项目状态；支持 Windows/macOS/Linux 与 .NET CoreCLR，今日新增约 386 星。启示：IDE 正在把自身能力以 MCP 暴露给外部 Agent，而不是内置一个固定助手；这种「工具即服务」的架构让 Agent 可以沿用开发者熟悉的调试器与工程链，减少重复造轮子。</div>
+      <div class="links"><a href="https://github.com/Zaneris/passenger">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">即梦上线多模型一站式画布：17 个视频模型同台，CLI 全面开放供 Agent 调用</span><span class="arrow">▸</span></summary>
+      <div class="body">即梦（Jimeng）推出多模型一站式创作工作台：同一画布集成 17 个视频模型（含 Kling 4.5 Preview、HappyWan、PixVerse、Vidu Q4、Wan 3.0、Seedance 2.6 等），并已于 12 月 3 日上线 PC 客户端；CLI 能力全面开放，Agent 可直接调用生成流水线。启示：视频生成正从「单模型比拼」转向「多模型聚合 + 工作流编排」，谁能把不同模型按镜头、风格与成本路由好，谁就掌握生产入口；电商短视频与商品素材批量生产可直接受益。</div>
+      <div class="links"><a href="https://post.m.smzdm.com/p/a6z59vge/">什么值得买</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">快手 Kling 4.5 Preview：单次 45 秒带对白/音乐/音效，16,000 token 提示词，480p 草稿约 0.11 元/秒</span><span class="arrow">▸</span></summary>
+      <div class="body">快手 12 月 14 日发布 Kling 4.5 Preview：单次生成最长 45 秒视频并同时输出对白、音乐与音效，提示词上限扩展到 16,000 token，可容纳完整分镜脚本，并新增 18 种对白语言；480p Draft 模式约 0.11 元/秒，用于低成本预览。启示：长时长、带声音与分镜可控意味着「一条提示生成可投放视频」的可行性上升；电商广告与商品展示可先低清草稿筛选再精修，显著压低试错成本。</div>
+      <div class="links"><a href="https://www.cined.com/kling-4-5-preview-released-45-second-generations-480p-draft-mode-18-new-dialogue-languages/">CineD</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">Terray Therapeutics 完成 1.57 亿美元 C 轮：用 Agentic AI 推进小分子药发现（NVIDIA 参投）</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 16 日 Terray Therapeutics 宣布完成 1.57 亿美元超额认购 C 轮，资金将用于扩展其 EMMI 平台并推进候选小分子管线；公司主打「agentic AI 驱动的小分子药物发现」，NVIDIA 参与投资。启示：AI4S 的融资叙事正从「预测模型」转向「能自主闭环实验设计—合成—检测的 Agent 平台」；这类平台需要把实验数据、失败记录与假设追踪统一管理。</div>
+      <div class="links"><a href="https://www.businesswire.com/news/home/20261216436959/en/Terray-Therapeutics-Announces-%24157-Million-Oversubscribed-Series-C-Financing-to-Advance-Agentic-AI-Empowered-Small-Molecule-Drug-Discovery">BusinessWire</a><a href="https://www.fiercebiotech.com/biotech/nvidia-backed-terray-pulls-157m-fuel-ai-drug-discovery-efforts">Fierce Biotech</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">CloudWalk 上线 JIM.com：数万家美国小店直接接 AI 购物 Agent 订单，默认开放 llms.txt 与 Markdown 目录</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 17 日报道，CloudWalk 推出 JIM.com，让数万家美国小商户可直接接收来自 AI 购物 Agent 的订单；平台 9 个月内完成约 260 万次 AI 任务，默认提供 llms.txt 与 Markdown/JSON 商品目录供 Agent 发现，并已通过 Visa Intelligent Commerce 完成真实鲜花下单验证。启示：中小商家的 Agent 可访问性正在被「默认开放」而非逐家谈判解决；跨境 B2B 平台应尽早提供结构化商品目录、代理身份与支付授权接口，否则会在 AI 导购入口被边缘化。</div>
+      <div class="links"><a href="https://finance.yahoo.com/small-business/articles/cloudwalk-jim-com-tops-2-161400451.html">Yahoo Finance</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">3 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">Databricks 融资 40 亿美元、估值 2,360 亿美元：年化收入超 80 亿美元、增速逾 70%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日 Databricks 宣布完成 40 亿美元战略融资，投后估值 2,360 亿美元（较 8 月上升约 24%），由 TPG 领投，Clearlake、J.P. Morgan Asset Management、T. Rowe Price 联合参投；公司称年化收入已超过 80 亿美元、同比增长逾 70%，并释放未来上市信号。启示：企业级「数据 + AI 平台」仍是资本最确定的押注对象；Agent 产品的落地离不开数据治理与权限底座，这也解释了为何平台层估值持续膨胀。</div>
+    <div class="links"><a href="https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year">Databricks 官方</a><a href="https://www.reuters.com/business/databricks-valued-236-billion-strategic-funding-round-2026-12-16/">Reuters</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">Ramp 融资 30 亿美元、估值 780 亿美元：一年内第三轮，Coatue 领投</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日企业支出管理平台 Ramp 宣布完成 30 亿美元一级市场融资，投后估值 780 亿美元，由 Coatue 领投，Thrive Capital、Founders Fund 等参投，为今年第三轮融资。启示：企业财务与支出管理是 Agent 自动化的高价值场景（审批、对账、预算控制），资本正集中押注能掌握支付与账务数据的平台；对电商与贸易企业，费用与采购流程的 Agent 化可直接复用这类基础设施。</div>
+    <div class="links"><a href="https://www.prnewswire.com/news-releases/ramp-raises-3-billion-at-78-billion-valuation-to-help-businesses-save-more-money-and-get-more-done-302968806.html">PR Newswire</a><a href="https://finance.yahoo.com/markets/stocks/articles/ramp-keeps-raising-now-valued-181441927.html">Yahoo Finance</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">Solid 获 600 万美元种子轮：给 Agent 配电脑、账户与消费预算</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日报道，旧金山初创公司 Solid 完成 600 万美元种子轮，Glasswing Ventures 与 Runa Capital 联合领投；Solid 为 AI Agent 提供可自主操作的电脑、账户与带额度限制的预算，用于端到端运行业务流程，投资方称企业正把 Agent 从试点推向生产。启示：「Agent 的钱包与配额」正在成为独立基础设施——限额、审批与可审计支出是 Agent 接管采购、投放与结算的前提；电商与贸易场景的 Agent 支付尤其需要这类护栏。</div>
+    <div class="links"><a href="https://dealroom.co/news/182838-solid-raises-6m-seed-for-agents-that-run-business-operations/">Dealroom</a><a href="https://uk.finance.yahoo.com/news/solid-raises-6m-seed-deliver-120000442.html">Yahoo Finance</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">5 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 5 篇）</h4>
+    <ol>
+      <li><strong>AI 生成内容的溯源与治理</strong>（<a href="#papers-1">#1</a>，并对照今日头条：汇丰封禁第三方 Agent、Anthropic 假说工厂）：Nature 的 SynthIDBio 在蛋白质序列与结构上做「保持功能」的水印，回答 AI 生成的科研对象如何被验证来源；这与金融、监管层追问「这个操作/产物是不是 Agent 做的」是同一条主线。</li>
+      <li><strong>Agent 的知识与检索接口比模型更关键</strong>（<a href="#papers-2">#2</a>、<a href="#papers-3">#3</a>）：WebSearchActions 让网站把搜索端点直接暴露给 Agent，DiME 给生物医学 Agent 加外部记忆——两者说明「去哪找」与「记住什么」是可工程化的基础设施，而不是只靠更大模型。</li>
+      <li><strong>更快、更省的决策与自我改进</strong>（<a href="#papers-4">#4</a>、<a href="#papers-5">#5</a>）：JevAgent 用一次前向的线性决策头替代逐步推理，BOXBOX 让 Agent 的 harness 递归自改进——对应今日 Mistral 5、Granite Switch 的小模型路由与成本下降趋势。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">Function-preserving watermarking of AI-generated proteins（Nature）</a>：顶刊 + 湿实验验证的 AI 蛋白质水印，精读。</li>
+      <li><a href="#papers-2">WebSearchActions（arXiv）</a>：网站级 Agent 搜索接口，13 万站点可用的测量数据，精读。</li>
+      <li><a href="#papers-3">DiME（arXiv）</a>：外部记忆让生物医学 Agent 在盲测谜题上大幅提升，选读。</li>
+      <li><a href="#papers-4">JevAgent（arXiv）</a>：单前向决策头在游戏与手机 GUI 上胜过逐步推理，选读。</li>
+      <li><a href="#papers-5">BOXBOX（arXiv）</a>：Agent harness 递归自改进，PerfRace 上 1.70x 对 1.54x，泛读。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>SynthIDBio 能做到「保持功能」的水印，但 AI 生成的商品图、文案与视频目前大多没有可验证来源。电商平台是否应该要求 Agent 生成素材默认带水印/溯源字段？当商家用第三方工具二次编辑时，如何保证水印不丢且不影响合规审核？</li>
+      <li>WebSearchActions 显示大量站点的搜索端点可直接被 Agent 调用，但这也意味着站点要把查询接口暴露给外部。跨境 B2B 平台的商品搜索、库存与报价接口，应该走开放协议（schema.org/MCP）还是私有网关？怎样在不泄露价格策略的前提下提升 Agent 引用率？</li>
+      <li>DiME 的外部记忆让 Claude Opus 5.5 在 BioMysteryBench 从 67.8% 升到 85.6%，但记忆也可能固化错误结论。电商 Agent 沉淀「客户偏好、合规判例、历史纠纷」时，如何设计失效、版本与冲突消解机制，并避免把偶发经验写成长期规则？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">Nature｜Function-preserving watermarking of AI-generated proteins：DeepMind 给 AI 蛋白加「保持功能」的 SynthIDBio 水印</span><span class="arrow">▸</span></summary>
+    <div class="body">Nature 660, 912–920（2026-12-17 刊期，9 月 30 日在线），Google DeepMind（Stutz、Cowen-Rivers 等，Hassabis、Kohli 共同作者）：提出 SynthIDBio-sequence，将水印嵌入 ProteinMPNN 生成流程且保持蛋白功能，湿实验验证的 binder 仍可结合靶点，检出接近完美；另提出 SynthIDBio-structure，基于微调的 AlphaFold3 在结构层面加水印。为什么值得读：AI 生成的科研对象开始有可验证的来源标记，这对生物安全与科研诚信都是基础设施；对 Agent 产品，提示「生成即标源」应成为默认设计，而非事后补丁。</div>
+    <div class="links"><a href="https://www.nature.com/articles/s41586-026-10965-y">Nature</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜WebSearchActions：把网站搜索端点变成 Agent 接口，13 万站点可用、nDCG@10 0.669 远超 BM25</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日提交（2612.26861）：利用网站 schema.org 的 SearchAction 描述发现站点自有搜索端点，构建联邦式 Agent 搜索；实测 130,484 个站点可用，且站点 top-10 结果中有 64% 在 Brave 中缺失。在 586 条查询的站点选择基准上，nDCG@10 达 0.669，BM25 为 0.276。为什么值得读：Agent 搜索不必只依赖通用搜索引擎，站点可直接声明自己的查询接口；对电商与 B2B 平台，这是提升被 Agent 引用的低成本开放路径。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.26861">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜DiME：外部记忆让生物医学 Agent 持续变强，Claude Opus 5.5 从 67.8% 升到 85.6%</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 16 日提交（2612.24873v2，AstraZeneca 等）：为生物医学 Agent 引入外部记忆（DiME），在不改模型权重的情况下持续积累案例与推理；在 BioMysteryBench 上，Claude Opus 5.5 从 67.8% 提升到 85.6%，DeepSeek V4.1 Flash 从 67.8% 提升到 76.7%，盲测专家更偏好其解释（含克罗恩病案例）。为什么值得读：记忆是低成本、可审计的能力扩展方式，适合受监管领域；电商 Agent 的客户偏好、合规判例与售后经验也应以可版本化记忆沉淀，而不是塞进提示词。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.24873">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜JevAgent：用一个线性决策头做单前向动作选择，BALROG 6 个游戏拿下 4 个第一</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 17 日提交（2612.26255）：沿用 Jev 决策模型思路，为 Agent 增加线性决策头，用一次前向完成 System-1 式动作选择而非逐步生成推理；在 BALROG 的 6 个游戏里 4 个排名第一，并在 AndroidControl、AndroidWorld 等手机 GUI 任务上优于基线 Agent。为什么值得读：「决策模型」与「生成模型」分工正在成为降低 Agent 延迟与成本的可复制范式；客服、选品与审核路由等高频短决策可直接复用。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.26255">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜BOXBOX：Agent harness 递归自改进，PerfRace 上 4 小时加速 1.70x 对 1.54x</span><span class="arrow">▸</span></summary>
+    <div class="body">11 月提交、12 月 17 日登上 Hugging Face Daily Papers（2611.09218，Microsoft Research）：提出 Recursive Harness Self-Improvement，让 Agent 在运行中改写自身的工具与流程封装（harness），并构建 PerfRace 基准衡量持续优化；4 小时测试中 Speedup@4h 达 1.70x，优于基线 1.54x。为什么值得读：Agent 的进步不只在换模型，工具链与执行框架本身也能被自动优化；但自改进需要安全边界与回归评测，避免把不稳定的捷径固化下来。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2611.09218">arXiv</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-18
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
