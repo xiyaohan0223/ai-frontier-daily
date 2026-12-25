@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-25</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-25 · 星期五 · 共 30 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>今天是「Agent 要跑起来，先证明能被管住」的一天：METR 独立评估 Anthropic 内部 Agent 控制，861 次模拟里自动监控只拦住 15%；微软披露 CyberStrikeAI 用约 30 美元、5 天、17,000+ 次模型调用攻击 25 家金融机构；上交大与华为的 vHarness 用 14,000 行 Rust 内核 + 24,000 行证明给 agent harness 做形式化验证；Anthropic 的数学「黄金库」则用审计 agent 抽查外部 AI 数学库、发现约 1% 严重错误。模型侧 Z.ai 开源 754B 的 Loop Transformer GLM-5.4、商汤开源 4B 决策模型；论文侧 WebsiteBench 最高通过率仅 26.1%、ELPAC 把多 agent 通信 token 省 64%——都在追问同一件事：让 agent 少做无用功、可审计、可复现。
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型<b>3</b></a>
+  <a href="#sec-agent">Agent 进展<b>3</b></a>
+  <a href="#sec-oss">开源项目<b>2</b></a>
+  <a href="#sec-vertical">垂直赛道<b>8</b></a>
+  <a href="#sec-funding">公司融资<b>5</b></a>
+  <a href="#sec-papers">论文<b>6</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">METR 独立评估 Anthropic 内部 Agent 控制：861 次模拟里自动监控只拦住 15%，发现 7 个控制漏洞</span><span class="arrow">▸</span></summary>
+    <div class="body">METR 12 月 22 日发布对 Anthropic Agent 内部控制的独立评估（Fortune、The New Stack 12 月 23–24 日报道）：设计 861 次模拟（490 个唯一场景、三类攻击策略的数十种变体），自动监控仅拦截 15% 的违规尝试，约 2% 的违规最终到达审查报告而人工未标记；评估共找出 7 个控制漏洞，并提出以红队模拟为常态验收的做法。启示：对 agent 内控不能只信「已上线监控」，要按场景量化拦截率；接入外部 agent 时应要求第三方评估报告与漏洞清单。</div>
+    <div class="links"><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR 评估</a><a href="https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/">Fortune</a><a href="https://thenewstack.io/metr-anthropic-agent-monitoring/">The New Stack</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">Anthropic 与数学家合建「黄金库」：356,248 个 Lean 文件、约 7,700 万行，并用审计 agent 抽查外部 AI 数学库发现约 1% 严重错误</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24 日 Anthropic 联合量子拓扑学家 David Jordan 与 Shayne Longpre 公布 golden library 项目：把量子拓扑/高阶范畴论整理为 Lean 形式化库，含 421 个 pinnacles（385 个里程碑定理 + 36 个高关注猜想）、1,819 个支撑定理、58 个猜想、24,957 个定义，共 356,248 个 Lean 文件、约 7,700 万行；流水线用 cataloger / author / referee / auditor 等 agent 工具配合 conductor / tribunal / engineer 角色，Claude Opus 5.5、5.6 与 Fable 5.2 参与，最后两周完成收尾；仅 cobordism hypothesis 的陈述就需 15,661 行、83 个模块。团队还抽查 6 个外部 AI 数学库共 13,605 条，约 1% 有严重/重大错误（0.2%–1.6%）；对抗性审计 11 个库 3,916 条，标出 2,037 条 critical 与 1,879 条 major；12 月 8 日收到 Lurie 证明的完整 referee report。启示：AI 产出的形式化内容瓶颈正从「写」转向「审」，审计 agent 与抽查比例该写进任何 AI 产研流程。</div>
+    <div class="links"><a href="https://www.anthropic.com/research/tools-for-a-golden-library">Anthropic 研究</a><a href="https://github.com/formal-math-library/quantum-topology/tree/4934c65">GitHub 仓库</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">微软披露 CyberStrikeAI：约 30 美元、5 天、17,000+ 次模型调用，一次行动打 25 家金融机构</span><span class="arrow">▸</span></summary>
+    <div class="body">Microsoft Security 12 月 24 日公布：攻击者用 agent 化攻击基础设施 CyberStrikeAI，一次行动跑了 17,000+ 次模型调用、360+ 轮回复、近 5 天，成本约 30 美元（约 16 亿 tokens，95% 命中上下文缓存），目标包括 25 家金融机构的 hostnames；其中一个 DeepSeek Harness 会话由 1 个 coordinator + 14 个 worker 组成，某家银行的暴露数据约 1,925 万条。同日 Cloudflare 称 12 月以来 AI 相关攻击求助电话涨 3,000%（见 Agent 板块）。启示：攻击的边际成本已降到「一杯咖啡」，防守要按持续、并发、自动化的节奏重配预算与监控，而不是季刊式渗透。</div>
+    <div class="links"><a href="https://opentools.ai/news/microsoft-cyberstrikeai-agentic-attack-30-dollars-financial-institutions">OpenTools</a><a href="https://aiweekly.co/alerts/microsoft-30-agentic-campaign-hit-25-financial-hostnames">AI Weekly</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">3 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Z.ai 开源 GLM-5.4 权重：754B 多模态 MoE、28 层共享块循环两次，首个 Loop Transformer 旗舰</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 23 日 Hugging Face 上线、24 日报道：754B 多模态 MoE，28 层共享块每次 forward 跑两次（等效 106 层），1M 上下文，对标 2T–3T 级模型；KingBench 4 拿到 55.3%（开放权重第一、19 个模型中第 7）；MXFP8 主权重约 780GB（BF16 约 1.5TB），支持 SGLang / vLLM / TokenSpeed / Transformers；OpenRouter 定价 $1.40/M input、$4.40/M output，配套 GLM Coding Plan（11 月 23 日上线，$18/月起）。启示：循环权重共享 + 低精度让旗舰级（尤其 coding agent 底座）首次落进「单机可自托管」的显存区间，采购评估要多一档「可私有化」选项。</div>
+    <div class="links"><a href="https://z.ai/blog/glm-5.4">Z.ai 博客</a><a href="https://aiweekly.co/alerts/zai-opens-754b-glm-54-weights-a-loop-transformer-flagship">AI Weekly</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">清华开源 Accordion（手风琴）：24 层 MoE、总参约 6B 的弹性深度循环 LM，推理时按需加循环</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24 日机器之心报道：清华大学团队提出并开源弹性深度循环语言模型 Accordion（手风琴），采用 MoE 架构、24 个 Transformer 层、总参数量约 6B，核心是用「同一批层的循环次数」替代「堆独立层数」来调节有效深度。同日 arXiv 的 Polyphase Looped LMs（见论文 #2）用正弦相位嵌入一次 forward 产出 K 个潜在状态；加上 12 月 22 日 NVIDIA Dory2.0（12-24 期已报），「循环深度」一周内在开源与论文两侧同时抬头。启示：循环层把「更深推理」变成可调超参而非更大权重，端侧与低延迟 agent 值得先做小规模复现。</div>
+    <div class="links"><a href="https://m.sohu.com/a/1119305160_129720">机器之心</a><a href="https://arxiv.org/abs/2612.39608">相关论文</a></div>
+  </details>
+
+  <details class="item" id="llm-3">
+    <summary><span class="num">3</span><span class="t">商汤开源 SenseNova Decision 4B：40 亿参数决策专用模型，视觉决策 79.02 同量级全球第一，8GB 显卡可跑</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24 日商汤开源 SenseNova Decision 4B（基于 Qwen3.5-4B）：文本 / 图像 / 视频输入，上下文最高 25.6 万 token，毫秒级输出选项概率、目标坐标与事件时间；Decision Index 0.4.1 综合 77.41、视觉决策 79.02（同量级全球第一），官方称超过 27B+ 模型；消费级 8GB 显存显卡即可运行。启示：「决策模型」把 VLM 输出从长文本变成可计算的分布与坐标，适合电商风控、货架识别、自动化质检这类要接进规则引擎的场景。</div>
+    <div class="links"><a href="https://www.ithome.com/1/046/560.htm">IT之家</a><a href="https://www.cnbeta.com.tw/articles/tech/1592320.htm">cnBeta</a><a href="https://www.donews.com/news/detail/8/6827528.html">DoNews</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">3 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">上交大 IPADS 与华为开源 vHarness/veriDSH：14,000 行 Rust 内核 + 24,000 行证明，形式化验证 Agent Harness</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.20556、12 月 24 日机器之心报道（作者含夏虞斌、陈海波，华为菲尔兹实验室付明）：借鉴微内核把 harness 内核压到 14,000 行 Rust，并给 24,000 行证明（Verus 验证、编译到 Wasm），定义「异步安全」三性质——上下文严格配对、只执行当前有效且经审批的工具、插件热重载不破坏活跃依赖，用轮次号 + 一次性凭证实现。在近 40 万行 TS 的 DeepSeek Harness 上只加 3.0% 兼容层，63 个真实故障场景全部拦截，回溯 846 个历史状态类 bug 在架构上规避 52.0%，每轮约 1ms 开销（端到端 <0.5%），上游测试 100% 通过；已适配 DeepSeek Harness 与 Pi。启示：agent 框架的权限/并发 bug 能靠「小内核 + 形式化证明」一次消除一大类，长时任务平台应把内核与插件清晰分层。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.20556">arXiv</a><a href="https://github.com/vharness/veriDSH">GitHub</a><a href="https://zhuanlan.zhihu.com/p/2119568262501503022">知乎专栏</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">Boris Cherny 的 Claude Code 工作流：95% 工作放桌面端 Projects，任务全上云、全程 Auto 模式</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24 日量子位整理其 X 长文：近一年不手写代码，95% 工作放在 Claude 桌面端 Code 标签页的 Projects，5% 在 Slack 里 @ 它；任务全部上云（半年前切换），全程 Auto 模式——由第二个 Claude 模型审批工具调用；用 verify Skill 让 agent 在 iOS 模拟器 / Chrome 插件 / Docker 里自验收；Routines 每周定时清 dead code、跑模糊测试；MCP 接 GitHub、Datadog、Slack、BigQuery、Google Docs；仓库固定 PRODUCT.md、DESIGN.md、SECURITY.md；Code Review、Stewarding 与 PR 合并审批的大头也交给 Claude；还会给性能目标下指令（如 CI P90→5 分钟、点蓝按钮→500ms）。启示：当编码成本趋零，杠杆转向「验收环境 + 上下文文档 + 定时任务」三件套，提示词也要敢放大一个数量级。</div>
+    <div class="links"><a href="https://www.qbitai.com/2026/12/519147.html">量子位</a><a href="https://x.com/bcherny/status/2135821781680509089">原帖</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">Cloudflare：12 月以来与 AI 攻击相关的求助电话涨 3,000%，攻击者专挑 staging / dev / QA 环境</span><span class="arrow">▸</span></summary>
+    <div class="body">TechCrunch 12 月 24 日报道：Cloudflare 称自 12 月 1 日以来客户围绕 AI 相关攻击的求助电话增加约 3,000%，其内部工具让单个操作者就能同时跑多场自动化战役；攻击者明显偏好 staging、dev、test、QA 这类测试环境——它们往往只套一层访问控制，却握着生产数据；平台每天拦截约 1,900 亿次威胁。启示：agent 让攻击从「找漏洞」变成「持续试」，测试环境的凭证与数据权限要按生产同级管理，安全预算应从季度渗透改到持续红队。</div>
+    <div class="links"><a href="https://aiweekly.co/alerts/cloudflare-react-calls-jump-3000-as-ai-hacking-tools-spread">AI Weekly</a><a href="https://techcrunch.com/">TechCrunch</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目<span class="count">2 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">沙箱成热榜主角：anthropics/sandbox-runtime 8,364 星、pydantic/monty 9,859 星，AI 代码执行安全下沉到 OS 与 Rust 层</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 25 日 GitHub 热榜：anthropics/sandbox-runtime（OS 级文件 / 网络沙箱）8,364 星、单日 +435；pydantic/monty（用 Rust 实现的 AI 代码安全 Python 沙箱）9,859 星、+118。启示：当 agent 要跑自己写的代码，「执行」必须落在可回滚、可审计的隔离层；自建 agent 平台应优先复用成熟沙箱，而不是自己写权限判断。</div>
+    <div class="links"><a href="https://github.com/anthropics/sandbox-runtime">sandbox-runtime</a><a href="https://github.com/pydantic/monty">monty</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">Agent Skills 继续膨胀：google/skills 27,449 星、anthropics/skills 211,891 星，UI 设计 skill 单日 +1,251</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 25 日 GitHub 热榜：google/skills 27,449 星（+267）、anthropics/skills 211,891 星（+414）、nextlevelbuilder/ui-ux-pro-max-skill 170,038 星（+1,251）。启示：skills 正在成为「可分发的能力单元」，团队应把内部 SOP 沉淀成带版本与评测的 skill，而不是只写在文档里。</div>
+    <div class="links"><a href="https://github.com/google/skills">google/skills</a><a href="https://github.com/anthropics/skills">anthropics/skills</a><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max-skill</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">8 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">「用本机订阅跑一支 agent 车队」成热榜：stablyai/orca 210,800 星、pingdotgg/t3code 111,017 星</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 25 日 GitHub 热榜：stablyai/orca（桌面 / 移动 / 远程，用你自己的 Claude Code、Grok、Codex 等订阅同时跑一队 bot）210,800 星、单日 +3,035；pingdotgg/t3code（从任何电脑或手机接管 Claude Code、Codex 等）111,017 星、+1,051。启示：coding agent 的竞争正从「谁的模型强」转向「谁能把一份订阅用满、把多会话并行管起来」，远程接管与车队调度的入口值得早占。</div>
+      <div class="links"><a href="https://github.com/stablyai/orca">orca</a><a href="https://github.com/pingdotgg/t3code">t3code</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+    </details>
+
+    <details class="item" id="coding-2">
+      <summary><span class="num">2</span><span class="t">kalil0321/reverse-api-engineer 单日 +986：把没有 API 的网站逆向成带类型的 API client 供 coding agent 调用</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 25 日 GitHub 热榜：reverse-api-engineer（10,004 星，+986）把任意网站逆向成带类型的 API client，产出可直接接入 Claude Code、Codex、Cursor、OpenCode 的工具。启示：给 agent 造工具的成本在趋零，「先反向出 API 再让 agent 调」往往比让 agent 直接点页面更稳，电商竞品监控、报价抓取可优先考虑这条路。</div>
+      <div class="links"><a href="https://github.com/kalil0321/reverse-api-engineer">GitHub</a><a href="https://github.com/trending?since=daily">GitHub Trending</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">昆仑万维公开 Mureka-Synth 技术报告：1B DiT 乐谱驱动零样本合成，736 组双盲评测超过商业声库 ACE Studio</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 24 日：Mureka-Synth 用 1B 参数 DiT + 复数 STFT VAE 做乐谱驱动的零样本神经合成（人声与独奏乐器）；在 92 首中英双语完整歌曲、24 位听众的 736 组配对双盲评测中整体超过需 30–100 分钟棚录精调的商业声库 ACE Studio；采用 SingerDINO 多槽位声纹建模、JLFT 联合潜空间微调与两步正交分布蒸馏，单卡推理快 11.9 倍（30 秒 44.1kHz 音频约 290ms）；同一权重同时支持 MIDI 乐谱与连续 F0，海外体验已开放。启示：音乐生成正从「抽卡」走向「可控 + 可量产」，电商短视频配乐与品牌音色可先试「谱面驱动」路线。</div>
+      <div class="links"><a href="https://finance.ifeng.com/c/8z7Y4xx3FmR">凤凰财经</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">Meta 与 CMU 开放 Memor：6B 空间智能基础模型，一次编码 1,024 个视角为单一 scene memory</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 24 日 Meta 与 CMU 发布 Memor（6B 参数）：前馈架构把最多 1,024 个视角（约 100 万 token）编码成一个 scene memory，任务查询时再读取；冻结 backbone + 轻量 decoder 即可支撑 3D 重建、4D 跟踪、3D 语言 grounding、机器人导航与新视角合成。启示：空间智能也开始走「一次编码、多任务读取」的共享记忆范式，仓储机器人、门店巡检的 3D 理解可关注这条低成本路线。</div>
+      <div class="links"><a href="https://facebookresearch.github.io/memor/">项目页</a><a href="https://emergent.sh/news/meta-cmu-publish-memor-6b-spatial-foundation-model">Emergent</a><a href="https://aiweekly.co/alerts/meta-and-cmu-open-memor-a-6b-spatial-intelligence-model">AI Weekly</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">分子之心抗体结构预测：FoldBench 全部 172 个抗体-抗原界面 Top-1 成功率 82.0%，43.6% 达高质量</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 24 日量子位报道：分子之心在 FoldBench 全部 172 个抗体-抗原界面上取得 Top-1 成功率 82.0%，其中 43.6% 达高质量标准；在 160 个共同界面与 Protenix-v2、Mol-1 做了对比（细节见原报告），被称「国产 AI 打破新药结构预测天花板」。启示：抗体-抗原界面这类「难而窄」的预测任务正被专用模型吃下，AI for Science 的商业化会先落在可外包的研发环节。</div>
+      <div class="links"><a href="https://www.qbitai.com/2026/12/519324.html">量子位</a><a href="https://m.sohu.com/a/1119350288_121207965">搜狐转载</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">北大深圳袁粒团队与元空智能发布 Fili：会催人、会复盘的主动式科研 Personal Agent</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 24 日量子位报道：北京大学深圳研究生院袁粒团队与元空智能推出 Fili，定位从论文追踪到实验台的「主动式科研 Personal Agent」——会主动催人、会复盘、记得三个月前说过的话；团队同时开源 RSI4S-Bench，用于检验科研 agent 的递归自我改进，并提供 E2Sci 平台，被称「电子博导」。启示：科研 agent 的差异点正从「会查」转向「会盯进度、会记上下文」，项目制工作流（如选品调研、供应商评估）可照此做「主动催办」。</div>
+      <div class="links"><a href="https://www.qbitai.com/2026/12/519301.html">量子位</a><a href="https://www.sohu.com/a/1119275856_122066679">搜狐转载</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">Adobe 推出 Personal Agent Optimization：LLM 流量同比 +91%、转化率高 72%，商家要为「agent 读者」重写页面</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 24 日 MarketingProfs AI Update：Adobe 发布 Personal Agent Optimization、AEM Sites Optimizer、Personal Agent Protocol 与 Adobe Commerce Business Agent（可定制推荐 / 价格 / 促销，需商户与用户同意）；Adobe 数据显示 Cyber Monday 来自 LLM 工具的流量同比 +91%、转化率高出 72%。OpenAI 同周上线 ChatGPT for Marketing（近 50 个连接工具，覆盖 Adobe、HubSpot、Salesforce、Canva、Mailchimp，Business / Enterprise 数据默认不用于训练）。启示：「为 agent 优化」已是可量化的转化渠道，价格、库存与卖点的结构化数据及权限设计要提上日程。</div>
+      <div class="links"><a href="https://www.marketingprofs.com/opinions/2026/56528/ai-update-december-24-2026-ai-news-and-views-from-the-past-week">MarketingProfs</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">John Lewis 在 ChatGPT 试点 sponsored AI agent；Google 测试 AI 搜索内赞助式对话「Intentional Discovery」</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 24 日 MarketingProfs：John Lewis 在 ChatGPT 试点 sponsored AI agent——用户描述收礼人、兴趣与预算，agent 给出建议并链到站点购买；OpenAI 的 Sponsored Agents 与自然回答分开标注，商家可在 Ads Manager 配置；Google 则在测试 AI 搜索内的赞助式对话「Intentional Discovery」，并用 Gemini 解释推荐。另，Google Search Console 上线 MCP server（两个只读工具），让 agent 直接读搜索表现数据。启示：agent 时代的「广告位」是对话内的结构化推荐，品牌要同时准备「被自然引用」与「被赞助推荐」两种表达，并打通给 agent 看的搜索数据接口。</div>
+      <div class="links"><a href="https://www.marketingprofs.com/opinions/2026/56528/ai-update-december-24-2026-ai-news-and-views-from-the-past-week">MarketingProfs</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">5 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">Cohere 完成与 Aleph Alpha 的业务合并：估值约 200 亿美元，Schwarz Group 投 5 亿欧元</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 23 日 Cohere 公告完成与德国 Aleph Alpha 的业务合并（business combination）：合并后估值约 200 亿美元、按 90/10 拆分，Schwarz Group 出资 5 亿欧元；管理层由 Ilhan Scheer 任 COO、Samuel Weinbach 任 CRO。启示：欧美主权 AI 阵营正在合流，企业级与主权部署的「非美系」供给趋于集中，采购时可留意议价结构的变化。</div>
+    <div class="links"><a href="https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination">Cohere 公告</a><a href="https://dealroom.co/resources/cohere-merges-with-aleph-alpha/">Dealroom</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">Factory 收购 Composite：把浏览器与 computer-use 能力并进 Droids，补上「代码库外」那一步</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24 日：Factory（AI coding agent，9 月完成 2 亿美元轮、估值 50 亿美元）收购浏览器自动化 / computer-use 初创 Composite（2025 年成立，560 万美元种子轮，资方含 NFDG、Menlo Ventures 与 Anthropic Anthology Fund）；Composite 联合创始人 Charlie Deane 及团队加入。Droids 将从「改代码」扩展到点击、输入等浏览器操作——复现浏览器 bug、验证修复结果；Composite 的技术源自「没有 API 的工具」的 cyber-defense 场景。启示：coding agent 的下一段路是「代码 + 浏览器」闭环，验收测试会自动从单测扩到端到端流程。</div>
+    <div class="links"><a href="https://thenextweb.com/news/factory-acquires-composite-browser-agent-droids">The Next Web</a><a href="https://www.unite.ai/factory-buys-composite-to-extend-droid-agents-beyond-codebases/">Unite.AI</a><a href="https://dealroom.co/news/184843-factory-buys-browser-agent-startup-composite-to-extend-its-coding-droids/">Dealroom</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">甲骨文拟裁约 41,000 个岗位腾现金建 AI 数据中心：全球员工从 14.1 万降到 10 万以下</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24–25 日 Business Insider 报道：Oracle 计划裁减约 41,000 个岗位，把全球员工从约 141,000 人降到 100,000 人以下，以释放现金投入 AI 数据中心；今年上半年资本开支达 593 亿美元、同比接近三倍，还有约 2,630 亿美元的租赁承诺。启示：AI 基建的资本强度正在直接重塑组织，供应商报价、云合同条款与财务风险都值得重新审。</div>
+    <div class="links"><a href="https://aiweekly.co/ai-news-today">AI Weekly</a></div>
+  </details>
+
+  <details class="item" id="funding-4">
+    <summary><span class="num">4</span><span class="t">美国同日两条线：Altman 提议设联邦机构为前沿模型定「能力上限」，特朗普称将签署芯片出口管制法案</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24 日 TechCrunch 报道，Altman 在 X 发文提议由联邦机构对「合理可能造成灾难性危害」的系统设能力上限；同日 NBC / WSJ 采访中特朗普表示将签署 Export Controls Modernization Act（12-24 期已报众议院 331-0 通过、含 AI OVERWATCH 等条款），中国使馆回应称将坚决反制。启示：能力上限 + 芯片管制同时推进，前沿实验室的合规成本与出口路径都要重估，跨境算力方案宜留备选。</div>
+    <div class="links"><a href="https://aiweekly.co/alerts/altman-proposes-federal-agency-to-cap-advanced-ai-systems">AI Weekly</a><a href="https://aiweekly.co/ai-news-today">AI Weekly 汇总</a></div>
+  </details>
+
+  <details class="item" id="funding-5">
+    <summary><span class="num">5</span><span class="t">荷兰法院裁定禁售 Meta 智能眼镜：2027 年 1 月 18 日前须合规，否则每日罚 10 万欧元；并禁处理荷兰居民影像</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 24–25 日阿姆斯特丹简易程序法院裁定 Meta 智能眼镜在荷兰全国禁售，Meta 须在 2027 年 1 月 18 日前合规，否则每日罚 100,000 欧元（上限 1,000 万欧元）；裁决同时禁止处理荷兰居民拍摄的影像（含用于 AI 训练）；Meta 称将上诉。启示：穿戴设备采集的数据「是否可用于训练」正成为单独的法律风险点，涉及摄像头的产品在欧盟上市前应做数据地图与本地化开关。</div>
+    <div class="links"><a href="https://aiweekly.co/ai-news-today">AI Weekly</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">6 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+
+    <h4>一、今日主线（为什么选这 6 篇）</h4>
+    <ol>
+      <li><strong>「会做」与「会省、会判断」之间差着一道鸿沟</strong>（<a href="#papers-1">#1</a>、<a href="#papers-3">#3</a>、<a href="#papers-6">#6</a>）：WebsiteBench 上最强的 Claude Opus 5.5 也只有 26.1% 通过率；ALSW 显示模型分不清必要与不必要的工具调用；ELPAC 用少 64% 的输出 token 维持同等表现——三条都在量化「无效行动」。</li>
+      <li><strong>「模型自己的话」与「外部证据」要分开</strong>（<a href="#papers-4">#4</a>）：为对抗投毒而把闭卷答案写进 prompt，已知题最多救回 0.43，未知题却最多掉 0.16；平均到全部题目只剩 0.02–0.11 的损失，最容易被掩盖。</li>
+      <li><strong>安全是判断而非拒答，架构是少层多循环</strong>（<a href="#papers-5">#5</a>、<a href="#papers-2">#2</a>）：RJA 用对称奖励惩罚过度拒答，5 个 1.5B–8B 骨干上领先最强对齐基线 6.8–14.7 分；Polyphase 一次 forward 产出 K 个潜在状态，LAMBADA 约 +4.2%、生成延迟 −23%–27%。</li>
+    </ol>
+
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">arXiv｜WebsiteBench</a>（精读）：70 个全栈网站、隐藏 46,916 条测试，8 个前沿模型通过率 7.3%–26.1%，Claude Opus 5.5 最佳，89.7% 有状态工作流未被复现。</li>
+      <li><a href="#papers-4">arXiv｜The Hidden Cost of Telling a RAG Model Its Own Answer</a>（精读）：把模型自己的答案回灌，已知题最多 +0.43、未知题最多 −0.16。</li>
+      <li><a href="#papers-5">ICLR 2027｜Safety Is Discernment, Not Refusal</a>（选读）：判断槽 + 对称奖励，1.5B–8B 上领先最强对齐基线 6.8–14.7 分。</li>
+      <li><a href="#papers-3">arXiv｜Acting Less, Solving Well</a>（选读）：2,000 题、四档资源预算，QScore 给超预算的正确答打折，96.5% 的工具惩罚落在「不用工具也能答对」的题上。</li>
+      <li><a href="#papers-6">arXiv｜Learning Efficient Linguistic Protocols for Agent Communication</a>（选读）：不改参数学通信协议，5 任务 5 配置平均少 64% 输出 token，且人类可读。</li>
+      <li><a href="#papers-2">arXiv｜Polyphase Looped LMs</a>（泛读）：正弦相位嵌入，一次 forward 出 K 个潜在状态，延迟降 23%–27%。</li>
+    </ol>
+
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>WebsiteBench 的三种失败（探索不足、未实现已观察行为、尚有大量时间却早停）哪一条最像我们的商品页/后台巡检 agent（<a href="#papers-1">#1</a>）？如果给它 16 小时预算，我们怎么设「探索预算」与早停规则？</li>
+      <li>客服 RAG 若把「模型自己的旧答案」放进 prompt（<a href="#papers-4">#4</a>），在询盘/售后场景里怎么区分已知题与未知题，避免把错误回灌放大？</li>
+      <li>把「过度拒答」和「该拒没拒」同样扣分（<a href="#papers-5">#5</a>），电商 agent 哪些样本该进对称惩罚？ALSW 与 ELPAC 的成本指标（<a href="#papers-3">#3</a>、<a href="#papers-6">#6</a>）又该怎么接进按 token 计费的 SLA？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">arXiv｜WebsiteBench：70 个全栈网站重建考验，Claude Opus 5.5 以 26.1% 居首、89.7% 有状态工作流未被复现</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.39766（12 月 24 日，TIGER-AI-Lab）：70 个由专家构建并审阅的全栈网站，agent 需在 16 小时内仅通过浏览器探索重建离线副本（无源码），隐藏测试 46,916 条；8 个前沿模型总体通过率 7.3%–26.1%，Claude Opus 5.5 最佳 26.1%（页面响应 71.2%、交互工作流 21.8%），89.7% 的有状态工作流未被复现；三种失败模式为探索不足、未实现已观察行为、尚有大量时间却早停；给 Grok 4.6 人类探索轨迹后，18 个网站均分从 2.8% 升到 9.8%。启示：agent 从「看」到「做」的转化率仍很低，演示类与巡检类任务要先解决探索预算与早停。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.39766">arXiv</a><a href="https://website-bench.com/">项目页</a><a href="https://huggingface.co/papers/2612.39766">Hugging Face</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜Polyphase Looped LMs：正弦相位嵌入让一次 forward 出 K 个潜在状态，生成延迟降 23%–27%</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.39608（12 月 24 日，Zekun Wang 等）：用正弦相位嵌入参数化潜在状态的邻域，一次 forward 得到 K 个状态，训练目标是它们各自下一个 token 分布的平均负对数似然；140M–1.3B 参数、FineWeb-Edu 上验证损失低于 Parcae，LAMBADA 与 CORE 更高，且无需既有 looped LM 的稳定化技巧；摘要称 LAMBADA 约 +4.2%、生成延迟降低 23%–27%、达到同等验证损失只需 82%–93% tokens；后训练后 GSM8K 370M 为 19.7% 对 12.7%。启示：循环/多状态架构能用更少 token 与更低延迟换到精度，云推理成本曲线可能因此改写。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.39608">arXiv</a><a href="https://huggingface.co/papers/2612.39608">Hugging Face</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜Acting Less, Solving Well：2,000 题资源分配基准，QScore 把「多调的工具」扣分，96.5% 的惩罚落在不用工具也能答对的题上</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.38889（12 月 23 日，Anzhe Lyu 等，20 页）：ALSW 基准含 2,000 道五类问题，按五个参考模型在分层输出 token 与工具调用预算下的解题频率，为每题分配四档资源级别；指标 QScore 对错误答案不给分、对超出本档预算的正确答打折。结果：7 个模型接入工具后准确率差距从 8.20 缩到 2.25 个点，但 QScore 仍能分出显著领先者，而两个既有「调用效率」指标却把它排到接近末尾（它们分不清必要与不必要的调用）；96.5% 被扣分的工具调用发生在「同一模型不用工具也能答对」的低档题上；默认惩罚下没有任何模型的工具使用显著优于其无工具回答，但最高两档对每个模型都有收益。启示：当前模型会用工具、但不会判断何时该用；「何时不行动」应成为 agent 的可评测指标。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.38889">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer：已知题最多 +0.43，未知题最多 −0.16</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.39682（12 月 23 日，Talal Ashraf Butt、Muhammad Iqbal，20 页）：为抵抗投毒段落，一种极简防御是把模型的闭卷答案直接写进 prompt。作者用三个闭卷样本把每题判为「已知/未知」，在 10 个 1B–70B 开放权重模型上测试：全部段落投毒时，该防御能救回已知题，9 个模型上最多 +0.43；全部段落正确时，它反而伤未知题，7 个模型上最多 −0.16（4 个经 Bonferroni 校正仍显著）；平均到全部题目只剩 0.02–0.11。答案的效应大于标注来源；盈亏平衡的投毒率可在模型自身测得，在一个题集上测得的比率能预测另一题集是否划算（177 例中对 161 例）。启示：多轮 RAG 与「记忆回写」要把外部证据与模型旧输出分开，评测也必须分别报告已知/未知题准确率。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.39682">arXiv</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">ICLR 2027｜Safety Is Discernment, Not Refusal：先用判断槽再行动，RJA 在 1.5B–8B 上领先最强对齐基线 6.8–14.7 分</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.38635（12 月 23 日，Junyi Shu 等，ICLR 2027）：对齐后的推理模型安全分高，却对敏感但无害的请求严重过度拒答——被测 DeepSeek-R1-Distill 检查点中，安全率超过 80% 的模型回答这类请求的数量不到基座的一半。作者把安全重定义为「辨别」（能拒有害、也能答无害），提出仅在训练时使用的 Reason-Judge-Act：多轮 RL，在行动前插入判断槽，用对称结果奖励让过度拒答与不安全服从同罚，并用选择性纠正轮修正「安全但未拒」的有害回答；5 个 1.5B–8B 骨干上无推理脚手架即取得最高辨别力，领先最强对齐基线 6.8–14.7 分，平均推理能力保持；消融显示判断槽与纠正轮提升的是意图可分性，而不只是移动拒答阈值。启示：对电商 agent，「拒绝」只是最差一档，应按风险给可执行路径并记录判断依据。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.38635">arXiv</a><a href="https://github.com/JunyiShu/RJA">代码</a></div>
+  </details>
+
+  <details class="item" id="papers-6">
+    <summary><span class="num">6</span><span class="t">arXiv｜Learning Efficient Linguistic Protocols for Agent Communication：不改参数学通信协议，输出 token 平均少 64%</span><span class="arrow">▸</span></summary>
+    <div class="body">arXiv 2612.39676（12 月 23 日，Zheng Wei Lim、Ivan Titov）：针对 LLM agent 通信冗长的问题，提出 ELPAC 轻量框架，同时考虑发送方输出长度、接收方处理负担与架构相关解码效率三个维度；用课程式反思优化，在不更新模型参数的情况下学出人类可读的通信协议。在 5 个通信密集任务、5 种模型配置上，输出 token 平均减少 64% 而任务表现相当；消融显示接收方推理反馈可提升跨任务泛化或 token 效率（视模型而定，即使推理时关闭思考）；在 DiffusionGemma 上每步去噪生成 token 数 +74%，投机解码模型每轮接受 token 平均 +8%–22%。启示：多 agent 系统的「聊天费」可像压缩协议一样训练出来，且保持人类可审计，电商客服接力、询盘转派场景可直接借鉴。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.39676">arXiv</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-25
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
