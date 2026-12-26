@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-26</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-26 · 星期六 · 共 23 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>亚马逊被曝与 OpenAI、Meta 洽谈购物助手接入，交易权限与归因仍待明确；Sakana AI 获选研发面向 Agent 的语言模型与物理世界模型，并计划让 Agent 参与实验流程。<br><small>采编窗口：北京时间 12 月 25 日 09:00 至 12 月 26 日 09:00；按首次公开、实质性新报道或 arXiv 公告批次计，GitHub 日榜为采集快照。</small>
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>2</b></a>
+  <a href="#sec-llm">大模型动态<b>2</b></a>
+  <a href="#sec-agent">Agent 进展<b>2</b></a>
+  <a href="#sec-oss">开源项目<b>4</b></a>
+  <a href="#sec-vertical">垂直赛道<b>7</b></a>
+  <a href="#sec-funding">公司与融资<b>1</b></a>
+  <a href="#sec-papers">论文精选<b>5</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">2 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">亚马逊被曝洽谈接入外部购物 Agent</span><span class="arrow">▸</span></summary>
+    <div class="body">《金融时报》报道，亚马逊正与 OpenAI 和 Meta 讨论购物助手接入；谈判不等于已达成协议或已开放结算。对 Accio，更值得优先验证的是第三方能否获准读取实时商品和报价，以及跳转、订单与转化如何归因，而非先做自动下单。</div>
+    <div class="links"><a href="https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191">《金融时报》</a><a href="https://www.thenews.com.pk/latest/1429025-amazon-reportedly-in-talks-with-meta-and-openai-over-ai-agent-partnerships">The News 交叉核对</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">Sakana AI 入选日本物理 AI 研发项目</span><span class="arrow">▸</span></summary>
+    <div class="body">Sakana AI 12 月 25 日宣布入选日本经产省与 NEDO 项目，拟分别从头训练面向 Agent 的语言模型和学习物理行为的世界模型；这是立项，不是模型发布。对 Accio，值得借鉴的是用低成本、小范围的复盘实验筛选工具和评测，再扩大到整条业务流程。</div>
+    <div class="links"><a href="https://sakana.ai/nedo-sawara/">Sakana AI 公告</a><a href="https://www.techedt.com/japan-selects-sakana-ai-to-develop-models-for-physical-ai">Tech Edition</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">2 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">蚂蚁 Ling-3.3-flash 开放模型权重</span><span class="arrow">▸</span></summary>
+    <div class="body">模型卡披露其原生支持文本、图像和视频，拥有 100 万词元上下文，560B 总参数中每词元激活 25B；模型卡报告 GDP.pdf 全要求满足率从 24.8% 升至 38.0%。Accio 可用真实报价单、产品手册与视频混合任务比较准确率和每次成功提取的成本，不宜把长窗口等同于完整读取。</div>
+    <div class="links"><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Hugging Face 官方模型卡</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">HyLin 研究长上下文的混合注意力</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 25 日 arXiv 公告批次中的 HyLin 将模态感知的混合注意力用于长上下文视觉语言模型；这是架构研究，不是生产 API 更新。建议分别评估视频、图片和文本在同一长会话里的证据召回和首字延迟，避免平均吞吐掩盖某种模态的漏读。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.41283">arXiv 原文</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">2 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">印度就 Agent 支付与数据授权征询意见</span><span class="arrow">▸</span></summary>
+    <div class="body">12 月 25 日公开报道梳理了印度电子与信息技术部此前一天发布的咨询文件，核心问题是 Agent 代付、共享个人数据或超出授权时如何控权和归责；这不是生效法规。跨境采购可据此评审授权的对象、金额、有效期和撤回界面，并把最终确认与执行回执放进同一审计链。</div>
+    <div class="links"><a href="https://www.techtimes.com/articles/332985/20261225/ai-agent-liability-india-opens-consultation-who-pays-when-agents-exceed-user-authority.htm">Tech Times</a><a href="https://inc42.com/buzz/meity-proposes-rules-for-ai-agents-making-payments-sharing-data/">Inc42</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">DuplexOne 让用户打断正在操作的 Agent</span><span class="arrow">▸</span></summary>
+    <div class="body">DuplexOne 预印本将连续语音、屏幕观察、工具调用和界面操作放到同一实时序列，并用 834 个双语桌面场景测试中途打断等行为。对语音询盘有用的指标不是单看对话延迟，而是用户说“停一下”后系统能否暂停待执行动作，并说明哪些动作已经提交。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.40869">arXiv 原文</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目<span class="count">4 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">OpenUI 上榜：模型输出可渲染界面</span><span class="arrow">▸</span></summary>
+    <div class="body">OpenUI 出现在 GitHub 日榜，提供将生成结果映射到应用自有组件的规范。Accio 可先把供应商对比和询盘确认做成确定性的组件，把按钮权限与价格校验留在应用层，而不是交给模型生成。</div>
+    <div class="links"><a href="https://github.com/thesysdev/openui">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">Horizon 上榜：自动生成双语简报</span><span class="arrow">▸</span></summary>
+    <div class="body">Horizon 出现在 GitHub 日榜，定位为可自建的 AI 新闻雷达，输出中文和英文简报。供应链监测可以借鉴其定期扫描与双语呈现的产品形态，同时让每条提醒保留首次发现时间和原文证据。</div>
+    <div class="links"><a href="https://github.com/Thysrael/Horizon">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">Gemini DemoLab 上榜：把模型演示做成复现包</span><span class="arrow">▸</span></summary>
+    <div class="body">Google Gemini 的 DemoLab 出现在 GitHub 日榜，集中公开演示所用的技能、提示和脚本。对于多模态检索或商品理解，值得把演示原始输入、模型版本和通过条件一起打包，让下次换模型时能复跑而不是重录一段视频。</div>
+    <div class="links"><a href="https://github.com/google-gemini/demolab">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-4">
+    <summary><span class="num">4</span><span class="t">MLflow 上榜：评估与追踪放在同一工作流</span><span class="arrow">▸</span></summary>
+    <div class="body">MLflow 出现在 GitHub 日榜，其开源工程平台覆盖 Agent 追踪、评估和监控；上榜不代表新版本发布。Accio 可用同一个任务标识关联多轮搜索、字段抽取和人工更正，以区分模型、工具以及原始数据的错误。</div>
+    <div class="links"><a href="https://github.com/mlflow/mlflow">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">7 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">阿里代码审查工具登上 GitHub 日榜</span><span class="arrow">▸</span></summary>
+      <div class="body">alibaba/open-code-review 将确定性检查流水线与 LLM 审查结合，输出可定位到代码行的评论；本条记录的是日榜热度。对 Accio 的工程团队，可让规则先处理可明确判定的问题，再让模型补充上下文判断，并跟踪真实采纳率和误报率。</div>
+      <div class="links"><a href="https://github.com/alibaba/open-code-review">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">阿里快乐虾米 2.0 开放音乐生成 API</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 25 日阿里发布 HappyShrimp 2.0，单次曲目最长 10 分钟，同时开放 API；IT之家还报道了对旋律和音色等元素的精细化编辑。商品素材 Agent 可按镜头节奏生成配乐，允许用户只改指定段落，并在导出前校验商业授权。</div>
+      <div class="links"><a href="https://www.stcn.com/article/detail/4396475.html">证券时报·人民财讯</a><a href="https://www.ithome.com/1/047/576.htm">IT之家</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">OneCritic 用可回查证据评估生成视频</span><span class="arrow">▸</span></summary>
+      <div class="body">OneCritic 预印本把多镜头视频的缺陷判断拆为上下文提取、工具验证和基于证据的裁决，并把证据记录与评分规则分开。商品视频审核可要求每条不通过结论给出对应帧或时间段，分别检查产品一致性与文案合规，而非只展示总分。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40984">arXiv 原文</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">日本 NII 与 Sakana 合作开发科研模型路由</span><span class="arrow">▸</span></summary>
+      <div class="body">双方 12 月 25 日签署协议，拟把开放的 LLM-jp 接入 Sakana Fugu，由后者路由任务并验证、合并结果，计划 2027 年面向研究人员试提供。对处理敏感报价的 Agent，定向路由的价值在于让受限数据只在指定环境处理，而不只是按平均成本挑模型。</div>
+      <div class="links"><a href="https://sakana.ai/nii-press-release/">双方联合公告</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">Digital Tycho 让 Agent 自主选择天文观测</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 25 日 arXiv 公告批次收录该预印本：Agent 要在模拟太阳系中决定观测位置和时间，再推断物理规律；随机化评测中 19 套配置仅 3 套在识别力的函数形式上得分。对采购 Agent，这比“给定全部证据再回答”更贴近现实：应测试它能否主动索要足以区分候选方案的新证据。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40894">arXiv 原文</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">古茗用 AI 搭采购台，瑞幸招聘点单 Agent 岗</span><span class="arrow">▸</span></summary>
+      <div class="body">12 月 25 日的报道披露，古茗采购人员用千问办公搭建工作台，串起报价、样品杯测和入仓跟进；同篇核对了瑞幸此前发布的点单 Agent 招聘，后者不是当天产品发布。对 Accio，更有参考价值的是把报价版本、样品状态和后续动作做成持久工作区，而非将采购过程留在聊天记录里。</div>
+      <div class="links"><a href="https://www.thepaper.cn/newsDetail_forward_34785616">未来科技界／澎湃号</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">LLM 谈判评测：会还价不等于会主动开价</span><span class="arrow">▸</span></summary>
+      <div class="body">一项 12 月 25 日公告的预印本复现三组真人谈判实验，发现模型在明确要求先报价时往往更激进，但在自由对话中又经常回避给出价格。询盘 Agent 应分别测试开价、还价、让步与退出，并由采购员设置可外发价格边界。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40817">arXiv 原文</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">1 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">日本五年增长投资计划纳入物理 AI</span><span class="arrow">▸</span></summary>
+    <div class="body">《首尔经济日报》报道，日本内阁 12 月 25 日批准覆盖 17 个领域的五年公私投资规划，物理 AI 相关投入计划为 4.6 万亿日元；这是整体规划口径，不是面向某家公司的融资。做工业品采购的团队可关注机器人集成商和关键零部件供应商的新增需求，避免把规划金额直接换算成订单。</div>
+    <div class="links"><a href="https://en.sedaily.com/world/2026/12/25/japan-to-invest-1320-trillion-won-in-chips-physical-ai-over">Seoul Economic Daily</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">5 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+    <h4>一、今日主线（为什么选这 5 篇）</h4>
+    <ol>
+      <li><strong>长程工作需要可复查的中间状态</strong>（<a href="#papers-1">#1</a>、<a href="#papers-2">#2</a>）：Ramulus 让不同 Agent 接力验证数学主张，FINO 则说明代理模型应对准下游反演目标。当执行步骤越来越长，哪些中间产物值得保留，又该用什么指标验证它们确实有用？</li>
+      <li><strong>部署前要知道评分漏掉什么</strong>（<a href="#papers-3">#3</a>、<a href="#papers-4">#4</a>、<a href="#papers-5">#5</a>）：审计均值掩盖稀有违规，文本成绩掩盖读图失误，授权缓存掩盖权限过期。Agent 正从给答案走向对外执行，这三种漏检需要单独设指标。</li>
+    </ol>
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">精读｜Ramulus</a>：用可核验的主张树组织跨轮次研究，让下一轮可以从已确认的证据继续。</li>
+      <li><a href="#papers-2">精读｜FINO</a>：前向预测的误差小，并不保证反推关键参数时也准确。</li>
+      <li><a href="#papers-3">精读｜Audit Starvation</a>：总召回率提高时，某个违规类别的召回仍可能下降。</li>
+      <li><a href="#papers-4">选读｜MurdokuBench</a>：同题异模态对照能把视觉读取错误和后续推理错误拆开。</li>
+      <li><a href="#papers-5">泛读｜Policy Leases</a>：离线可以继续规划，但过期授权不应自动转成执行许可。</li>
+    </ol>
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>供应商资质核验跨多个会话时，哪些主张可由程序验证，哪些必须由采购员签字？证据失效后应撤回哪些下游推荐？</li>
+      <li>只有 1% 的询盘可人工抽检时，如何在总体召回率和错发报价、越权承诺等少见但高代价的错误之间分配审计预算？</li>
+      <li>当目录截图和供应商结构化报价冲突，Agent 应先重取哪一项证据？缓存报价或预算权限过期时，哪些只读步骤仍可继续？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">arXiv｜Ramulus：用论证树延续数学研究</span><span class="arrow">▸</span></summary>
+    <div class="body">作者提出用程序维护可跨轮次接力的主张树，并报告求得平面 Delaunay 三角剖分最坏伸展因子的精确值，数值步骤用区间算术核验；这是作者报告的预印本结果。值得精读的是如何持久保存待证、已证与反例，让长任务在换 Agent 后仍有明确的校验目标。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.41435">arXiv 原文</a><a href="https://github.com/MoGuanlin/Ramulus">作者代码与证明</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">arXiv｜FINO：按反演目标训练科学代理模型</span><span class="arrow">▸</span></summary>
+    <div class="body">FINO 让神经算子学习对参数反演最重要的梯度方向；在论文一个 Navier–Stokes 设置中，参数估计 RMSE 比只按前向误差训练的基线低 42.8%。值得读的是它展示了“代理预测准确”不等于“下游决策可靠”，类似地，读懂商品资料也不等于能据此正确筛选供应商。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.41307">arXiv 原文</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜Audit Starvation：总召回高也会漏审</span><span class="arrow">▸</span></summary>
+    <div class="body">作者在三个 Agent 环境、两种执行模型和 10,800 个标注决策中发现，按风险分数集中抽审可能让某类违规的召回低于随机抽样。值得读的是它把最低类别召回当成独立指标：人工审核预算不变时，仍可为关键但稀有的风险设分层抽样配额。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.41276">arXiv 原文</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜MurdokuBench：截图与文本推理落差</span><span class="arrow">▸</span></summary>
+    <div class="body">同一批逻辑题，三个被测模型在文本界面的通过率为 98.1%–98.7%，截图界面为 47.3%–71.0%；补充准确的文字描述会提高分数，模型自转写则没有稳定收益。值得读的是这一对照设计，可直接借来拆分商品规格表的读图错误和后续推理错误。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.41301">arXiv 原文</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">arXiv｜Policy Leases：状态过期时如何授权</span><span class="arrow">▸</span></summary>
+    <div class="body">作者以短效、由权限方强制执行的承诺代替缓存授权结论，在脚本模拟中控制过期授权造成的误放行。值得读的是它把“是否可执行”和“任务能否继续”分开，但没有验证生产 Agent；跨境采购可先把查资料与发送询盘设置为不同的离线权限。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.41317">arXiv 原文</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-26
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
