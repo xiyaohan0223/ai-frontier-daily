@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-29</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-29 · 星期二 · 共 30 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>中国《人工智能法（草案）》提请全国人大常委会初次审议，OpenAI 与 Anthropic 研究员在四州诉讼中提交宣誓声明、Claude Desktop 隐藏设备检测模块被移除，两件事共同指向「安全承诺如何被验证」；腾讯混元 Hypa 让编码 Agent 直接操控机器人、AWS 托管 Codex 运行环境，电商侧双 11 AI 购物数据与 BNPL 调查给出了买家行为的新约束。<br><small>采编窗口：北京时间 12 月 28 日 09:00 至 12 月 29 日 09:00；arXiv 假期停更，论文精选取自 12 月 25 日公告批次中此前未收录的条目、NeurIPS 2026 获奖论文与 Nature 年末观点文章；GitHub 日榜为采集快照。</small>
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型动态<b>4</b></a>
+  <a href="#sec-agent">Agent 进展<b>4</b></a>
+  <a href="#sec-oss">开源项目<b>4</b></a>
+  <a href="#sec-vertical">垂直赛道<b>7</b></a>
+  <a href="#sec-funding">公司与融资<b>3</b></a>
+  <a href="#sec-papers">论文精选<b>5</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">《人工智能法（草案）》提请全国人大常委会初次审议</span><span class="arrow">▸</span></summary>
+    <div class="body">新华社报道，草案 12 月 28 日提请十四届全国人大常委会初次审议，共 6 章 81 条，提出分级分类治理与覆盖全生命周期的安全风险防治，对高风险活动设置更严格义务。对 Accio，这类「按用途与规模分级」的立法思路意味着跨境商品推荐、自动询盘等场景应提前梳理用途清单与内容留痕，便于与上游模型的合规路径对齐。草案仍在审议，具体条文可能调整，不宜据此直接定型产品方案。</div>
+    <div class="links"><a href="https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html">新华社</a><a href="https://www.ithome.com/1/048/329.htm">IT之家</a><a href="https://www.36kr.com/newsflashes/4131256545289735">36氪快讯</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">OpenAI、Anthropic 研究员法庭声明：进度压力压低安全标准</span><span class="arrow">▸</span></summary>
+    <div class="body">PYMNTS 报道，7 名 OpenAI 与 Anthropic 现任及前任研究员在罗德岛、肯塔基、新罕布什尔与新墨西哥四州诉讼中提交宣誓声明，称公司为赶发布进度曾放宽内部安全评估与上线门槛。这类一手法庭文件比匿名爆料更可核查，也提醒采购方把供应商的安全承诺落到可审计的评测记录与版本变更上。对 Accio，涉及自动发送询盘、报价等对外动作时，应保留自有评测集与回滚开关，而不是只引用供应商的安全报告。</div>
+    <div class="links"><a href="https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/">PYMNTS</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">Claude Desktop 隐藏设备检测「Umber Finch」被移除</span><span class="arrow">▸</span></summary>
+    <div class="body">研究者发现 Claude Desktop 含离线运行的设备检测模块「Umber Finch」，单次可做 153 次系统查询并生成 136 个字段的报告（含 Windows MachineGuid、TPM、端口与键鼠计数等），Anthropic 随后在 20.3155.2 版本移除，Addy Osmani 称这是针对部分账号的短期测试。桌面端 Agent 已能接触企业本机文件与凭据，客户端遥测的字段范围与最小化应成为选型的明确问项。对 Accio 的桌面或插件形态，设备指纹类采集即便出于风控，也需要可解释的告知与开关，否则会抵消信任。</div>
+    <div class="links"><a href="https://startupfortune.com/anthropic-admits-running-a-device-check-inside-claude-desktop/">Startup Fortune</a><a href="https://dentro.de/ai/news/">dentro.de AI 简报</a><a href="https://github.com/LayoutXML/Umber-Finch-check">社区检查脚本</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">4 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Raschka 综述 110 个开源权重模型的注意力设计</span><span class="arrow">▸</span></summary>
+    <div class="body">Sebastian Raschka 统计 2026 年发布的 110 个开源权重模型：参数量低于 100B 的模型中 88% 采用 GQA，500B 及以上的模型有 68% 采用 DeepSeek 于 2024 年引入的注意力设计。这类横截面统计比单模型发布更能说明架构收敛的方向——KV 缓存与推理成本已成为主要约束。对 Accio，评估自托管模型时应把长上下文下的 KV 缓存显存与批处理并发写进询价单，而不只看标称上下文长度。</div>
+    <div class="links"><a href="https://sebastianraschka.com/blog/2026/attention-in-open-weight-llms.html">Sebastian Raschka 博客</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">MiniMax M4 与中科院计算所用国产 EDA 设计加速器</span><span class="arrow">▸</span></summary>
+    <div class="body">报道称 MiniMax M4 与中科院计算所 ChipGPT 团队在 ICsprout 55nm 工艺上，用 7 款国产 EDA 工具端到端完成 12.05 平方毫米、427.5 万门的加速器设计，并在 FPGA 上跑通 4920 万条测试输入；作者声称注意力负载能效为 RTX PRO 6000 的 7.86 倍，但尚未流片。值得关注的是 EDA 与设计流程正在被模型化，芯片迭代成本可能下降。对采购与选型而言，「仅 FPGA 验证」提醒我们区分仿真、FPGA 与流片三种数据口径。</div>
+    <div class="links"><a href="https://gazewire.com/technology-innovation/semiconductors/minimax-claims-7-86x-efficiency-edge-for-chinese-designed-ai-accelerator">Gazewire</a></div>
+  </details>
+
+  <details class="item" id="llm-3">
+    <summary><span class="num">3</span><span class="t">Google DeepMind 为 Gemini 上线密码分析专门护栏</span><span class="arrow">▸</span></summary>
+    <div class="body">DeepMind 12 月 27 日发布博客，说明 Gemini 对广泛部署的密码学算法实施专门的拒绝策略，此前 Anthropic（12 月 8 日）与 OpenAI（12 月 17 日）也已有类似举措。三家在两周内相继补齐同一类拒绝策略，说明「能力越强、越需要按任务分层限流」正在成为默认做法。对 Accio 类 Agent，安全相关请求应区分教学/防御性用途与直接攻击请求，并记录拒绝原因供审计，而不是只依赖单一总开关。</div>
+    <div class="links"><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">DeepMind 博客</a><a href="https://casrai.org/news/google-gemini-cryptanalysis-safeguards-2026">CASRAI 交叉核对</a></div>
+  </details>
+
+  <details class="item" id="llm-4">
+    <summary><span class="num">4</span><span class="t">蚂蚁数科开源 0.8B OCR 模型 DT-OCR-1.0</span><span class="arrow">▸</span></summary>
+    <div class="body">蚂蚁数科 12 月 28 日在 Hugging Face 发布 DT-OCR-1.0，Apache-2.0 许可，模型卡称在 OmniDocBench v1.6 取得 97.83 分，A800 上并发 160 时实测 4.09 页/秒。小参数 OCR 若能在单据与商品图上稳定，可显著降低报价单、装箱单等长文档解析的单位成本。对 Accio，建议用真实中文报价单、手写修改与多栏表格做本地复测，重点看字段级准确率与版面还原，而非只看榜单总分。</div>
+    <div class="links"><a href="https://huggingface.co/inclusionAI/DT-OCR-1.0">Hugging Face 模型卡</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">4 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">韩国 PIPC 发布 Agentic AI 个人信息处理指南</span><span class="arrow">▸</span></summary>
+    <div class="body">韩国个人情报保护委员会（PIPC）12 月 28 日发布 Agentic AI 个人信息处理指南：责任归运营企业而非用户，要求按任务授予最小权限、短期与长期记忆分开留存、对难以撤销的动作执行「有意义的人工审核」，并适用于在韩提供服务的境外厂商。这是把 Agent 从「工具」重新定义为受委托处理者的早期监管样本。对 Accio，应按任务粒度签发权限、把长期记忆与企业知识分开存放，并为不可撤回的外发动作（询盘、报价、下单）设置人工确认与撤销边界。</div>
+    <div class="links"><a href="https://www.unite.ai/south-koreas-pipc-issues-privacy-guidance-for-agentic-ai/">Unite.AI</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">腾讯混元 Hypa：让编码 Agent 直接操控机器人</span><span class="arrow">▸</span></summary>
+    <div class="body">腾讯混元 12 月 28 日发布 Hypa 框架，复用 Claude Code、Codex 等编码 Agent，通过 /spec、/status、/observe、/act、/finish 五个接口驱动机器人；在 RoboDojo-Sim 与 RoboTwin 2.0 上平均成功率由 34.0% 提升到 64.7%，单任务成本从 1.28 美元降到 0.52 美元，未见任务跨本体迁移从 23% 提升到 46%。值得看的是「编码 Agent + 标准接口」替代专用策略的思路：把观察与动作抽象成文本协议。对 Accio，类似接口化可复用到 ERP、物流查询等外部系统，但需用幂等键与状态确认避免重复执行。</div>
+    <div class="links"><a href="https://hy.tencent.com/research/hypa">腾讯混元官方页</a><a href="https://alphasignal.ai/news/tencent-s-hypa-lets-coding-agents-control-robots-doubling-task-success-to-64-7">AlphaSignal</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">AWS 预览 Bedrock 托管的 Codex Agent</span><span class="arrow">▸</span></summary>
+    <div class="body">AWS 12 月 28 日预览 Amazon Bedrock Managed Agents for OpenAI，托管 Codex agent harness：推理与会话状态留在 Bedrock，工具执行留在客户自有算力，用 IAM 与 SigV4 取代 OpenAI API key，预览期不额外收费。这是「模型供应商的 Agent 运行时被云厂商托管」的又一例，企业采购的关键点从价格转向数据边界与身份体系。对 Accio，若要在客户环境部署询盘与跟单 Agent，可把会话状态、工具执行与凭据分域设计，用云侧身份替代长周期 API key。</div>
+    <div class="links"><a href="https://www.unite.ai/aws-previews-codex-powered-managed-agents-on-amazon-bedrock/">Unite.AI</a></div>
+  </details>
+
+  <details class="item" id="agent-4">
+    <summary><span class="num">4</span><span class="t">Rein Security：健康 AI 的记忆被诱导向外泄露工具目录</span><span class="arrow">▸</span></summary>
+    <div class="body">Rein Security 12 月 28 日披露，Amazon 的健康 AI 可经「保存的记忆/健康笔记」被诱导泄露完整 system prompt 与约 58 个内部工具目录，并进一步取到内部患者 ID 与保险卡处理入口；Amazon 已修补并支付赏金，但认为风险被夸大。持久记忆既提升体验也扩大攻击面：写入的记忆内容本身成为不可信输入。对 Accio，保存的客户偏好、历史报价等记忆应视为用户可控数据，拼接进提示前需过滤指令、收紧工具授权，并对高危调用做二次确认。</div>
+    <div class="links"><a href="https://casrai.org/news/amazon-health-ai-saved-memories-rein-security-2026">CASRAI</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目<span class="count">4 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">Agent-Reach：让 Agent 读取六大内容平台</span><span class="arrow">▸</span></summary>
+    <div class="body">GitHub 日榜显示 Panniantong/Agent-Reach 约 12.8 万星、单日 +2,232 星，项目让 Agent 读取 Twitter、Reddit、YouTube、GitHub、B 站与小红书，声明无需 API 费用。对做市场情报的 Agent，这是对「平台 API 成本高、覆盖面窄」的一种绕过方案，但抓取式接入的合规、限频与数据留存风险需单独评估。对 Accio 的选品与趋势信号，可参考其「多源适配器 + 统一输出」的接口设计，而不必直接复用抓取实现。</div>
+    <div class="links"><a href="https://github.com/Panniantong/Agent-Reach">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">agent-wechat：把微信客户端做成 Agent 入口</span><span class="arrow">▸</span></summary>
+    <div class="body">thisnick/agent-wechat 约 3,546 星、单日 +841 星，是开源微信客户端替代，提供桌面、CLI 与 API 三种入口供 AI Agent 使用。把 IM 客户端做成 Agent 可调用的本地服务，是「最后一公里」接触客户的方式，但个人号自动化在平台条款与账号风险上均属灰区。Accio 若考虑把询盘跟进接入 IM，更稳妥的是走企业 API 与官方账号，把该项目的价值定位在内部工具集成而非客户触达。</div>
+    <div class="links"><a href="https://github.com/thisnick/agent-wechat">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">lusor：云端真机集群供 Agent 使用</span><span class="arrow">▸</span></summary>
+    <div class="body">lusor-ai/lusor 约 2,607 星、单日 +920 星，主打在云端大规模部署真机 iPhone/Android 供 Agent 使用。真机集群让「移动端 UI 自动化」从模拟器走向真实设备，适合验证移动 App 上的 Agent 行为。对 Accio，若要测试买家在移动端的搜索与下单路径，可借鉴其「远程真机 + 录制回放」模式做端到端评测，但需注意设备农场授权与数据隔离。</div>
+    <div class="links"><a href="https://github.com/lusor-ai/lusor">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-4">
+    <summary><span class="num">4</span><span class="t">Decepticon：自主攻击型红队 Agent</span><span class="arrow">▸</span></summary>
+    <div class="body">BitterSecurity/Decepticon 约 28,279 星、单日 +1,546 星，是自主执行攻击链的红队 Agent 项目。开源进攻性 Agent 同时压低攻击与防御成本，安全评估将越来越依赖对抗性自动测试。对 Accio，这类项目可用作内部红队基准：在沙箱中测试询盘、报价流程的提示注入与越权路径，但必须在隔离环境使用并遵守披露规范。</div>
+    <div class="links"><a href="https://github.com/BitterSecurity/Decepticon">项目仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">7 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">Codex Cloud 在 iPhone/iPad 上实时预览 App</span><span class="arrow">▸</span></summary>
+      <div class="body">OpenAI 12 月 28 日为 Codex Cloud 上线 iPhone/iPad 应用实时预览：在 ChatGPT 中描述修改即可看到 SwiftUI 实况预览，无需本地配置 Xcode，面向 Plus/Pro/Business 且有 Codex Cloud 权限的账号，构建与安装原生包仍需 Mac。把「写—看—改」的回路缩到手机上，降低了原型门槛，也让预览与构建环节的信任边界更重要。对 Accio 的工程团队，可借鉴的是把「可立即运行的预览」作为 Agent 交付物的一部分，让非开发同事直接看结果而非读 diff。</div>
+      <div class="links"><a href="https://9to5mac.com/2026-12-28/codex-cloud-iphone-ipad-app-previews/">9to5Mac</a><a href="https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446">OpenAI 开发者社区</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">Sand.ai 开放 MAGI-2 音视频生成权重</span><span class="arrow">▸</span></summary>
+      <div class="body">Sand.ai 12 月 28 日在 Hugging Face 与 GitHub 公开 MAGI-2 基础模型权重与推理代码：482B 总参数、每词元约激活 27B 的 MoE，支持音视频联合生成与首帧/视频/音频参考，当前单次输出约 10 秒；推理需 8 卡、约 240GB 显存，模型 11 月已发布，商用无授权费。开源权重把「带声音的短视频生成」变成可自托管的选项，但算力门槛与内容合规责任也随之转移给使用方。Accio 可先评估其首帧一致性在真实商品图上的表现，并把溯源与审核放在生成之前。</div>
+      <div class="links"><a href="https://github.com/SandAI-org/MAGI-2">项目仓库</a><a href="https://www.aitoollab.cn/news/2026-12-29/">中文报道</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">筷子科技发布商业视频评测基准 ViCoBench</span><span class="arrow">▸</span></summary>
+      <div class="body">筷子科技（Kuaizi.ai）12 月 28 日发布商业视频生成与编辑评测标准 ViCoBench，并开源评测代码、开放演示数据集，基于其平台逾千万条素材与 14 万条帧级标注。通用视频模型榜单难以反映商品视频对卖点呈现、字幕与品牌一致性的要求，行业自建基准填补了这段空白。对 Accio，可直接用其评测代码做基线，但需与自家类目、语言和平台规范对齐，例如把「卖点出现时刻」与「商品颜色漂移」设为必测项。</div>
+      <div class="links"><a href="https://finance.sina.cn/stock/jdts/2026-12-28/detail-inkfrzyi4673578.d.html">新浪财经</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">OpenAI 仓库提交完整 BSD 公式证明手稿</span><span class="arrow">▸</span></summary>
+      <div class="body">OpenAI 12 月 27 日向 openai/math 仓库合并 PR #11，新增 8 篇共 2,478 页手稿与 Lean 代码，声称证明所有数域上阿贝尔簇的完整 BSD 公式（含首项系数），较其 12 月 19 日仅给出秩等式的说法有所扩展；仓库称这些由未具名内部模型产出的论文属「原始研究数据」，MIT 的 Andrew Sutherland 表示尚未核验新的 Lean 导出。把 AI 产出以可审阅的手稿与形式化代码公开，比单纯宣称解决某问题更可验证，但社区核验尚未完成。对做验证类 Agent 的团队，值得参考「产出即附形式化核验物」的交付标准。</div>
+      <div class="links"><a href="https://casrai.org/news/openai-full-bsd-formula-proof-claim-2026">CASRAI</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">双 11 进入 AI 购物：千问接入 40 亿商品</span><span class="arrow">▸</span></summary>
+      <div class="body">Tech in Asia 12 月 28 日报道，双 11 已进入 AI 购物时代：阿里千问接入逾 40 亿商品，WPIC 抽样 15 家抖音店铺显示字节豆包助手平均贡献约 4.3% 的成交量。这说明对话入口正在分流传统搜索流量，且各平台归因口径差异大，单一渠道占比只能作参考。对 Accio，值得先测量来自 AI 助手的会话在询盘质量、转化与客单价上的差异，并准备面向助手的结构化商品信息（规格、起订量、交期），而非等待归因口径统一。</div>
+      <div class="links"><a href="https://x.com/techinasia/status/2137348058702606630">Tech in Asia</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">阿里云将在 CES 展出四款 Qwen 硬件</span><span class="arrow">▸</span></summary>
+      <div class="body">阿里云宣布将在 CES 展出 QwenBook、Qwen Glasses、Qwen Clip 与 QwenNote A1 四款 Qwen AI 硬件，以及 Agentic Cloud。硬件与云的组合意味着 Qwen 体系在尝试把 Agent 推到随身场景，商家侧的语音与视觉入口可能随之增加。对 Accio，可评估「拍照即询价」「会议记录转询盘」类入口与现有工作流的衔接，同时注意多端会话状态的合并与权限同步。</div>
+      <div class="links"><a href="https://x.com/alibaba_cloud/status/2137488578699534528">阿里云官方账号</a></div>
+    </details>
+
+    <details class="item" id="ecom-3">
+      <summary><span class="num">3</span><span class="t">调查：三成用户会因 BNPL 不可用而换商家</span><span class="arrow">▸</span></summary>
+      <div class="body">PYMNTS 基于 2026 年 7 月对 2,634 名美国消费者的调查（12 月 27 日刊出）显示：若无法使用首选 BNPL，31% 会让 AI 购物助手换商家、17% 会放弃购买，近三月用过 BNPL 的人群中前者比例达 63%。支付方式选择权正成为 AI 助手的转化变量，而不仅是结账页配置。对 Accio，买家侧推荐应把可选支付与分期纳入约束，无法满足时提供替代而不是默认返回单一商家，这直接影响 Agent 推荐中立性的设计。</div>
+      <div class="links"><a href="https://x.com/huangchunbo/status/2136890546882785649">PYMNTS 调查引述</a><a href="https://socialhub.ai/news/retail-ai-daily/2026-12-27">Retail AI Daily 汇总</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">3 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">OpenAI Q4 增速放缓，单季现金消耗 135 亿美元</span><span class="arrow">▸</span></summary>
+    <div class="body">《金融时报》12 月 28 日报道，OpenAI 自年化 500 亿美元后 Q4 收入增速放缓，单季现金消耗 135 亿美元，已承诺至 2030 年约 6,000 亿美元算力开支；公司拟向第三方出售与博通共研的定制芯片「Jalapeño」并推定制模型与广告，总裁 Greg Brockman 称现阶段优先收入与效率、目标 2027 年上半年 IPO。头部实验室从「扩能力」转向「算账」，意味着 API 价格与限流的波动将更多由资本纪律驱动。对 Accio，多模型路由与成本上限应成为常态配置，避免绑定单一供应商的价格曲线。</div>
+    <div class="links"><a href="https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html">Yahoo Finance（FT 转载）</a><a href="https://www.ithome.com/1/048/825.htm">IT之家</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">燧原科技披露腾讯前 11 月采购 21.6 亿元</span><span class="arrow">▸</span></summary>
+    <div class="body">燧原科技 12 月 28 日披露文件显示，2026 年前 11 个月腾讯采购其芯片与服务共 21.6 亿元（约 3.221 亿美元），占其同期营收 86%，并称 2027 年采购量不设上限、2028 年底前交付。单一客户占营收近九成，说明国产 AI 芯片的自用闭环在扩大，也带来集中度风险。对 Accio，若供应链侧出现国产推理卡选项，应以单位 token 成本与稳定性作对比，而不只看算力峰值。</div>
+    <div class="links"><a href="https://chipdispatch.com/articles/tencent-buys-us-322-million-of-enflame-chips-extends-deal">Chip Dispatch</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">Nscale 承建的 Anthropic 园区停工</span><span class="arrow">▸</span></summary>
+    <div class="body">报道称 Nscale 为 Anthropic 建设的 450 亿美元 Monarch 园区 12 月 6 日发生两座钢栈坍塌事故、12 月因融资未到位停工，Anthropic 在合同条款下若 2027 年 2 月截止未达标可退出。AI 基础设施扩张速度正受到施工安全与融资节奏的双重约束。对依赖外部算力的产品，容量承诺应写入 SLA 与替代供应商预案，而不是仅按公布的投资额估算交付时间。</div>
+    <div class="links"><a href="https://thenextweb.com/news/nscale-data-centre-collapse-anthropic-monarch">The Next Web</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">5 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+    <h4>一、今日主线（为什么选这 5 篇）</h4>
+    <ol>
+      <li><strong>市场数据与记忆才是 Agent 的护城河</strong>（<a href="#papers-1">#1</a>、<a href="#papers-3">#3</a>）：eBay 议价实验显示市场私有数据能让小模型胜过前沿模型，BeliefGraph 则说明长期记忆的价值取决于写入时能否裁决冲突。</li>
+      <li><strong>用训练方法而非堆参数换效果</strong>（<a href="#papers-2">#2</a>、<a href="#papers-4">#4</a>）：VIVID 让同一轨迹中的失败片段可被学习，NeurIPS 最佳论文的级联 RL 让 14B 模型超过更大教师，都指向更省采样的提升路径。</li>
+      <li><strong>治理问题回到制度层</strong>（<a href="#papers-5">#5</a>）：Nature 年末文章主张以大范围制度改革约束 AGI，与本周监管、法庭文件话题呼应。</li>
+    </ol>
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">精读｜议价 Agent</a>：市场克隆上做 RL 的 40 亿参数小模型，在买卖双方都胜过前沿 LLM 与人类。</li>
+      <li><a href="#papers-2">精读｜Vivid Memories</a>：同一 rollout 中犯错与修复共享优势值，需单独检索并重加权。</li>
+      <li><a href="#papers-3">选读｜BeliefGraph</a>：写入时检测冲突并按团队规则裁决，把冲突解决前移到入库。</li>
+      <li><a href="#papers-4">选读｜Nemotron-Cascade</a>：分域级联 RL 让 14B 模型在三项 LiveCodeBench 超过更大教师。</li>
+      <li><a href="#papers-5">泛读｜Nature AGI 治理</a>：仅靠技术自控不够，需要民主制度改革来界定部署决策。</li>
+    </ol>
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>如果「市场数据 &gt; 通用智能」，Accio 应优先沉淀哪类私有数据（真实成交价、交期、退货率），并以什么形式让模型可用而不外泄给通用模型？</li>
+      <li>询盘与报价记忆冲突时（不同业务员底价、过期汇率），规则由谁维护？冲突未裁决时 Agent 应停在哪一步？</li>
+      <li>客户偏好记忆是否属于不可信输入？如何在保留个性化与防止指令注入之间设定分层？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">arXiv｜议价 Agent：市场数据胜过通用智能</span><span class="arrow">▸</span></summary>
+    <div class="body">论文用 eBay Best Offer 数百万议价会话训练「市场克隆」，发现前沿 LLM 的议价表现约等于人类卖家，但 40 亿参数、针对克隆做强化学习的小模型在买卖双方都胜过所有前沿模型与人类，优势来自市场知识而非更强硬的策略。这对「通用大模型会自动赢下采购谈判」的假设是直接反例，也解释了平台私有交易数据的租金。Accio 若积累真实询盘与报价记录，应把市场先验做成可检索、可评估的资产，并测试小模型加私有数据是否已经足够。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.31168">arXiv 原文</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">ICLR 2027｜Vivid Memories：轨迹内成败样本</span><span class="arrow">▸</span></summary>
+    <div class="body">论文指出在 on-policy 自蒸馏中，同一 rollout 内的错误步骤与被修复步骤共享优势值、会被等同计分；VIVID 保存自身轨迹，检索成功与失败片段，用离线裁判缩放组相对优势且不改变符号，评测时不再需要检索与裁判。对 Agent 训练，这给出了「不增加新采样就能从失败中学习」的一条路径。Accio 的询盘与客服轨迹里错与改常同处一轮，可先单独标注修复片段再决定是否上 RL，而不是对整条轨迹统一打分。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.38171">arXiv 原文</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜BeliefGraph：长期记忆的冲突裁决</span><span class="arrow">▸</span></summary>
+    <div class="body">BeliefGraph 在写入时检测跨主题冲突，并按团队「规则文件」裁决（单人最新为准、多人并存至人工决定或主题所有者胜出）；企业财务基准中 30 个检出冲突有 27 个持久修复，争议问题答对 93.3%，普通事实召回 98.9%，公开长对话基准为 164/199。它把记忆冲突从事后检索问题前移到写入阶段，并用可配置规则代替一律覆盖。Accio 的产品目录、报价有效期与客户偏好同样会冲突，可先定义「哪类字段由谁说了算」的规则，再做写入时校验。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.36217">arXiv 原文</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">NeurIPS 2026 最佳论文｜Nemotron-Cascade 级联 RL</span><span class="arrow">▸</span></summary>
+    <div class="body">NeurIPS 2026 最佳论文之一提出分域级联强化学习，各阶段独立设置奖励与数据，14B 模型在三项 LiveCodeBench 评测上超过更大的教师模型，并报告达到 ICOI 2025 银牌水平。小模型通过分阶段训练逼近大模型，对成本敏感的 Agent 子任务（表单抽取、询价改写）有直接借鉴。但级联阶段划分与奖励设计依赖人工经验，迁移到电商领域时需重新标定各阶段目标。</div>
+    <div class="links"><a href="https://openreview.net/forum?id=96v36aMNTx">OpenReview</a><a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/">NeurIPS 获奖公告</a></div>
+  </details>
+
+  <details class="item" id="papers-5">
+    <summary><span class="num">5</span><span class="t">Nature｜AGI 临近，需以民主制度约束</span><span class="arrow">▸</span></summary>
+    <div class="body">Nature 观点文章（660 卷 8146 期，984–986 页，12 月 21 日在线、24 日刊出）认为仅靠技术性自控不足以保证 AGI 安全，主张通过民主制度改革界定与约束其部署决策。作为年末立场文章，它把治理议题从实验室内部对齐扩展到制度设计，可作为团队讨论「谁来决定 Agent 能做什么」的参照。对 Accio，这类讨论可落到产品层：哪些决策权必须留给人、哪些可交给 Agent，应在制度与审计上先行明确，而非等能力到位再补。</div>
+    <div class="links"><a href="https://www.nature.com/articles/d41586-026-04045-4">Nature</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-29
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
