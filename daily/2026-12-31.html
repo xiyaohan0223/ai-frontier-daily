@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 前沿日报 · 2026-12-31</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="brand">AI FRONTIER DAILY · 新技术学习搭子</div>
+  <h1>AI 前沿日报</h1>
+  <span class="date-badge">2026-12-31 · 星期四 · 共 27 条</span>
+</header>
+
+<div class="overview">
+  <strong>今日总览：</strong>《纽约时报》12 月 30 日独家报道 SpaceX 工程师逾一年违规用 Anthropic 模型蒸馏训练 Grok，被断供并永久切断访问；同日路透社称 Anthropic 也检测并阻断与 Gemini 4 代码被窃手法相似的未遂入侵——同一周两起事件把「模型资产与蒸馏边界」推到台面。产品侧阿里一天连发 Qwen-Image-3.5 与 Qwen-Audio-4 两条模型线，小米发布即将开源的 Xiaomi-Robotics-2 具身基座，腾讯「小元」把个人智能体做成调用美团、微信小程序并代打电话的入口；论文精选集中讨论 Agent 记忆残留与「声明安全、执行不安全」的落差。<br><small>采编窗口：北京时间 12 月 30 日 09:00 至 12 月 31 日 09:00；论文精选取自 arXiv 12 月 30 日公告批次（12 月 29 日提交）；GitHub 日榜为北京时间 12 月 31 日 09:00 快照。</small>
+</div>
+
+<nav class="chips">
+  <a href="#sec-headline">头条<b>3</b></a>
+  <a href="#sec-llm">大模型动态<b>2</b></a>
+  <a href="#sec-agent">Agent 进展<b>4</b></a>
+  <a href="#sec-oss">开源项目<b>3</b></a>
+  <a href="#sec-vertical">垂直赛道<b>7</b></a>
+  <a href="#sec-funding">公司与融资<b>4</b></a>
+  <a href="#sec-papers">论文精选<b>4</b></a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="setAll(true)">全部展开</button>
+  <button onclick="setAll(false)">全部收起</button>
+</div>
+
+<section class="section" id="sec-headline">
+  <h2>头条<span class="count">3 条</span></h2>
+
+  <details class="item" id="headline-1" open>
+    <summary><span class="num">1</span><span class="t">NYT：SpaceX 工程师用 Claude 蒸馏训练 Grok，被永久断供</span><span class="arrow">▸</span></summary>
+    <div class="body">《纽约时报》12 月 30 日报道，十余名 SpaceX 在职与前任工程师称公司一年多来持续用 Anthropic 的模型优化 Grok，每次被 Anthropic 封禁就寻找新的规避办法；SpaceX 曾计划收集 100 万个 Claude 完成编程任务的逐步示例，在约 10 万条时停止。Anthropic 发现后向 SpaceX 管理层交涉，数百名参与数据标注与模型训练的员工被切断访问、项目叫停；特斯拉部分工程师随后恢复 Claude 权限，参与 Grok 训练的 SpaceX 员工被永久切断。蒸馏是当前最直接的「模型资产白嫖」路径，也是供应商最可能动真资格断供的条款。对 Accio，用第三方模型生成的结构化样本训练自有模型前，应按条款确认是否构成蒸馏或竞品训练，并把用途与调用日志留痕，避免供应商突然断供打断数据链路。</div>
+    <div class="links"><a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">The New York Times</a><a href="https://www.ithome.com/1/050/061.htm">IT之家</a></div>
+  </details>
+
+  <details class="item" id="headline-2" open>
+    <summary><span class="num">2</span><span class="t">路透社：Anthropic 也遭「类似手法」未遂入侵并已阻断</span><span class="arrow">▸</span></summary>
+    <div class="body">路透社 12 月 30 日引述一名知情人士称，Anthropic 已检测并阻断针对自身系统的入侵尝试，手法与 Google 12 月 29 日披露的 Gemini 4 测试环境代码被窃相似；报道称未发现其模型、客户与员工数据或源码受影响，Anthropic 未公开披露细节，信源单一需谨慎看待。与前一天 Google 承认测试环境代码外泄连读，两起事件的攻击面都指向「测试/评估环境 + 员工凭据」，而不是模型本身。对 Accio，模型与 Agent 供应商的账号、评测集、测试环境应纳入同一套最小权限与访问审计，并在合同里写明泄露通报时限与取证配合义务。</div>
+    <div class="links"><a href="https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/">SiliconANGLE</a><a href="https://www.cls.cn/detail/2577907">科创板日报</a><a href="https://fourweekmba.com/anthropic-hacking-attempts-failed-reuters-google-gemini-4-comparison/">FourWeekMBA</a></div>
+  </details>
+
+  <details class="item" id="headline-3" open>
+    <summary><span class="num">3</span><span class="t">阿里 Qwen-Image-3.5：生图编辑一体，百轮编辑不漂移</span><span class="arrow">▸</span></summary>
+    <div class="body">千问大模型 12 月 30 日发布 Qwen-Image-3.5，一个模型覆盖文生图、图生图与多轮连续编辑：官方称连续编辑上百轮仍能保留早先写下的字迹、人物面貌与背景细节，单次最多输入 10 张参考图，可直接输出 RGBA 透明图，原生渲染数十种语言并支持多语混排，智能体模式还能结合联网搜索补世界知识；Arena 单图编辑榜以 1481 分列国产第一、全球第二。编辑一致性（改十次不崩）与透明通道是商详图、Logo 与多语言海报最实际的痛点，Agent 联网检索也把「先查资料再出图」接进了创作流程。对 Accio，值得用同一条商品 brief 测其 10 图融合与五轮以上迭代的漂移率，再决定能否替代现有修图与本地化素材链路（同日发布的音频模型见大模型动态第 1 条）。</div>
+    <div class="links"><a href="https://qwen.ai/blog?id=qwen-image-3.5">千问官方博客</a><a href="https://www.ithome.com/1/049/815.htm">IT之家</a><a href="https://www.qianwenai.com/models/qwen-image-3.5">千问 AI 平台</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-llm">
+  <h2>大模型动态<span class="count">2 条</span></h2>
+
+  <details class="item" id="llm-1">
+    <summary><span class="num">1</span><span class="t">Qwen-Audio-4 三件套：全双工 Live、登顶 TTS、153 语种 ASR</span><span class="arrow">▸</span></summary>
+    <div class="body">阿里 12 月 30 日发布 Qwen-Audio-4 系列三款模型：Live 为原生全双工实时语音，可结合上下文、语气与停顿自主判断何时倾听或接话，FDB 六项指标中五项第一，前后台协同支持「言出码随」式语音编程；TTS 登顶 Artificial Analysis 语音合成与声音复刻榜，支持 138 种语言、24 种方言并新增 7 种中英口音，DRAMA-Eval 中文 CER 2.16%、英文 WER 3.69%，可控时长、情绪与重音；ASR 扩至 153 个语种，16 个重点语种平均错误率较上代下降 42.2%，支持原生实时分角色转写并引入视觉上下文辅助识别术语、缩写与型号；部分后训练在平头哥真武 810 上完成。三款均经千问 AI 平台提供 API，Live 低至 0.18 元/分钟，能力已在千问办公与钉钉上线。全双工加低单价把语音做成可规模化调用的组件，跨境场景里多语种与方言覆盖比榜单名次更值钱。对 Accio，可先用 ASR 的视觉上下文与分角色转写评估展会录音与客服通话，再按 0.18 元/分钟算 Live 在询盘外呼上的单位成本。</div>
+    <div class="links"><a href="https://www.qbitai.com/2026/12/520085.html">量子位</a><a href="https://www.ithome.com/1/049/656.htm">IT之家</a><a href="https://finance.sina.cn/stock/jdts/2026-12-30/detail-inkfwunk5240743.d.html">新浪财经</a></div>
+  </details>
+
+  <details class="item" id="llm-2">
+    <summary><span class="num">2</span><span class="t">小米 Xiaomi-Robotics-2：开放场景「开箱即用」的具身基座</span><span class="arrow">▸</span></summary>
+    <div class="body">小米 12 月 30 日发布新一代通用机器人基座模型 Xiaomi-Robotics-2，定位国内首个在开放场景「开箱即用」的具身模型：同一模型、同一套权重无需针对具体环境微调，凭自然语言可完成 200 余种开放任务，并在汽车工厂连续作业 20 小时；雷军宣布计划近期全面开源，并将提供 API。具身基座正从「一场景一模型」转向「一套权重跨场景」，意味着数据配方与评测方式的重要性会再次超过模型结构。对 Accio，可关注其开源后的视频-动作数据配比与评测协议，以及视觉能力在货架识别、包装质检上的外溢，API 开放后也可作为具身演示的备选。</div>
+    <div class="links"><a href="https://www.ithome.com/1/049/986.htm">IT之家</a><a href="https://tech.sina.cn/2026-12-30/detail-inkfxrse1345644.d.html">新浪科技</a><a href="https://feng.ifeng.com/c/8zHphhkyDka">凤凰网</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-agent">
+  <h2>Agent 进展<span class="count">4 条</span></h2>
+
+  <details class="item" id="agent-1">
+    <summary><span class="num">1</span><span class="t">腾讯「小元」实测：点外卖、订机票、代打电话，靠小程序生态</span><span class="arrow">▸</span></summary>
+    <div class="body">腾讯个人 AI 助手「小元」12 月 25 日上架 App Store、29 日上架安卓商店后，12 月 30 日仍以邀请码开放（闲鱼已炒至 80–100 元）：定位「专属 AI 个人助手」，已接入微信小程序及美团、京东、腾讯出行、猫眼、企业微信、腾讯会议、微信读书、QQ 音乐等服务，也能调用短信、日历、相册、邮箱等系统能力，可代点外卖、订机票、餐厅排号，甚至用自己的号码替用户拨打运营商客服并在通话后回传录音与转写；记忆与元宝打通。中金证券测算 2030 年中国 Personal Agent 市场规模有望超 5100 亿元（订阅 838 亿、交易抽佣 3918 亿、广告 386 亿）。小元的护城河不在模型，而在微信小程序与手机系统权限这两层入口，短板也明显：外卖只接了美团，淘宝闪购与京东外卖未打通。对 Accio，值得研究它「申请授权 → 出点单卡片 → 用户核对 → 执行 → 事后回传凭证」的确认节奏，这正是询盘到下单链路里权限分层的参考样本。</div>
+    <div class="links"><a href="https://www.chinastarmarket.cn/detail/2577704">科创板日报</a><a href="https://m.sfccn.com/2026/12-30/3OMDE0MDdfMjM1NTQ3OQ.html">21 世纪经济报道</a></div>
+  </details>
+
+  <details class="item" id="agent-2">
+    <summary><span class="num">2</span><span class="t">Hindsight AI 开源 Flywheel：让 Agent 团队对业务 KPI 长期负责</span><span class="arrow">▸</span></summary>
+    <div class="body">Hindsight AI 发布并开源 Flywheel（MIT 许可）：给一组持久化的 Agent 团队定义业务 KPI，配以长期上下文让它们跨会话协调、连续推进数月的目标，本地运行在 Claude Code、Codex CLI 等编码 Agent 运行时上（需 Node 22.19+）。把「KPI 归属 + 长期记忆 + 可换运行时」打包，是 Agent 从一次性工具走向「岗位」的一种工程化答案，开源也便于审计其调度与记忆实现。对 Accio，可借鉴其「目标—记忆—周期复盘」的骨架，先给选品或询盘跟进这类可量化任务设一个常驻 Agent，观察一个月内的目标漂移与记忆增长。</div>
+    <div class="links"><a href="https://hindsight.ai/">Hindsight AI</a><a href="https://aiagentstore.ai/ai-agent-news/daily/2026-12-30">AI Agent Store 日报</a></div>
+  </details>
+
+  <details class="item" id="agent-3">
+    <summary><span class="num">3</span><span class="t">三星向 DX 部门全员部署自研职场 Agent「SPICA」</span><span class="arrow">▸</span></summary>
+    <div class="body">三星电子 12 月 30 日起在设备体验（DX）部门全面部署自研职场 AI Agent「SPICA」：这是三星首款内部职场 Agent，先向该部门员工分发，用于处理日常办公事务。大厂把职场 Agent 先做「员工面」而非对外产品，说明权限、数据与责任在组织内部更容易闭环，也更容易积累真实任务日志来验证可靠性。对 Accio，内部试用再走向商家侧产品的路径可参考：先用自家客服与运营团队的低风险事务跑通工具权限、审批与审计，再开放给外部商家。</div>
+    <div class="links"><a href="https://emergent.sh/news/samsung-spica-workplace-ai-agent-dx-division">Emergent News</a><a href="https://aicommission.org/2026/12/samsung-deploys-spica-workplace-ai-agent-to-dx-division/">AI Commission</a></div>
+  </details>
+
+  <details class="item" id="agent-4">
+    <summary><span class="num">4</span><span class="t">英伟达 Robota-PD：把机器人 VLM 的思考链压掉 2.7 倍</span><span class="arrow">▸</span></summary>
+    <div class="body">英伟达发布 Robota-PD（Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation），用带特权信息的教师压缩机器人类 Agent 中 VLM 的思考链并加速训练；仿真基准上 Robota-PD-Fast 把「低努力」模式的 LIBERO 成功率从 13.3% 提到 46.3%，同时每轮思考 token 减少 2.5–2.7 倍。机器人 Agent 的瓶颈已从「能不能想对」变成「每一步要想多久」，思考长度成了可直接压缩的成本项。对 Accio，Agent 编排同样可以对简单步骤禁思、对关键步骤保留推理，前提是先把任务按「难度—思考预算」打标。</div>
+    <div class="links"><a href="https://emergent.sh/news/nvidia-robota-pd-cuts-robot-vlm-thinking-tokens">Emergent News</a><a href="https://huggingface.co/nvidia/papers">NVIDIA Papers</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-oss">
+  <h2>开源项目<span class="count">3 条</span></h2>
+
+  <details class="item" id="oss-1">
+    <summary><span class="num">1</span><span class="t">agent-sprite-forge：用 Agent skills 产出 2D 美术与可玩游戏</span><span class="arrow">▸</span></summary>
+    <div class="body">0x0funky/agent-sprite-forge 在 12 月 31 日 GitHub 日榜约 1.48 万星、单日新增约 2,326 星：以 Agent skills 的方式让编码 Agent 产出 2D 游戏美术，并直接生成可玩的游戏原型。热度说明「让 Agent 做可运行的资产」比继续堆聊天能力更能吸引开发者，也提示技能包正在成为分发 Agent 能力的基本单位。对 Accio，可照此思路把商品图风格、尺寸与合规规则写成一个带验收标准的技能包，让 Agent 产出可直接入库的素材，而不是只交对话结果。</div>
+    <div class="links"><a href="https://github.com/0x0funky/agent-sprite-forge">GitHub 仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-2">
+    <summary><span class="num">2</span><span class="t">Decepticon：面向红队的自主黑客 Agent</span><span class="arrow">▸</span></summary>
+    <div class="body">BitterSecurity/Decepticon 在 12 月 31 日 GitHub 日榜约 3.21 万星、单日 +2,052，定位面向红队的自主黑客 Agent：把侦察、利用与报告串成可自主循环的工作流，用于获得授权的安全测试。攻防两侧的 Agent 能力在同步增长，防御方更需要知道「攻击 Agent 一小时能扫多少面」，这直接决定自家渗透测试的频次与范围设计。对 Accio，可在授权范围内用此类开源红队 Agent 周期性自测自家 Agent 工具链与 MCP 服务，并对照前一期已收录的 UI-TARS 类漏洞清单做回归。</div>
+    <div class="links"><a href="https://github.com/BitterSecurity/Decepticon">GitHub 仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+
+  <details class="item" id="oss-3">
+    <summary><span class="num">3</span><span class="t">Moltskin-Browser：为 Agent 做的反检测指纹浏览器</span><span class="arrow">▸</span></summary>
+    <div class="body">yushui2022/Moltskin-Browser 12 月 31 日日榜约 2,813 星、单日 +520，是面向 AI Agent 的开源反检测指纹浏览器：基于打过补丁的 Chromium，支持 Claude、Codex 等 Agent 与 MCP 接入，按 Agent 维度隔离指纹与配置。指纹伪装一面服务多区域测试与数据采集，一面也踩在平台风控与合规边界上，仓库热度本身就说明「Agent 与人机验证/反爬的对抗」已进入工具层。对 Accio，不建议在商家或平台侧使用规避检测的能力，但其浏览器沙箱与指纹隔离实现可参考，用于多区域站点的自有环境测试。</div>
+    <div class="links"><a href="https://github.com/yushui2022/Moltskin-Browser">GitHub 仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-vertical">
+  <h2>垂直赛道<span class="count">7 条</span></h2>
+
+  <div class="subsec" id="subsec-coding">
+    <h3>AI 编程</h3>
+
+    <details class="item" id="coding-1">
+      <summary><span class="num">1</span><span class="t">cursor/plugins：官方插件规范开源，日榜 +2,574 星</span><span class="arrow">▸</span></summary>
+      <div class="body">cursor/plugins 在 12 月 31 日 GitHub 日榜约 3.27 万星、单日新增约 2,574，是 Cursor 的官方插件规范与官方插件集合（TypeScript）。把插件协议写成公开规范，意味着 IDE 侧的 Agent 能力开始有外部可扩展的稳定接口，第三方可以为自己的工具、数据源做面板与动作。对 Accio，若团队以 Cursor 类工具做日常开发，可基于这套规范把商家后台的调试动作（查订单、看物流、重放请求）封装成插件，减少在 IDE 与后台之间反复切换。</div>
+      <div class="links"><a href="https://github.com/cursor/plugins">GitHub 仓库</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-video">
+    <h3>AI 视频与多模态</h3>
+
+    <details class="item" id="video-1">
+      <summary><span class="num">1</span><span class="t">Sand.ai 发布 MAGI-2.5：单次参考素材由 20 个增至 70 个</span><span class="arrow">▸</span></summary>
+      <div class="body">三呆科技（Sand.ai）12 月 30 日凌晨发布 MAGI-2.5，京东云灵境 AIGC 同步首发：支持图片、视频与音频混合输入，「全能参考」模式下单次可用参考素材由 20 个增至 70 个（图片最多 50 张、参考视频与音频各最多 10 段），价格与 MAGI-2 保持一致。参考素材从 20 到 70 是一次量变到质变——一次给足商品多角度图、场景与配乐，长广告片的分镜一致性才变得可操作。对 Accio，可拿同一款商品的十张多角度图做一条 30 秒短片，重点测商品细节保真与镜头切换处的一致性。</div>
+      <div class="links"><a href="https://m.36kr.com/p/4134330493494793">36氪</a><a href="https://news.cnfol.com/chanyejingji/20261230/32457475.shtml">中金在线</a><a href="https://www.itsdw.cn/news/66586.html">IT时代网</a></div>
+    </details>
+
+    <details class="item" id="video-2">
+      <summary><span class="num">2</span><span class="t">VoxCPM2：2B 无 tokenizer TTS，30 语种 48kHz 开源</span><span class="arrow">▸</span></summary>
+      <div class="body">OpenBMB 的 VoxCPM 12 月 31 日日榜约 4.67 万星、单日 +495，新版 VoxCPM2 是 2B 参数的无 tokenizer TTS：扩散自回归直接生成连续语音表示，以 MiniCPM-4 为骨干、AudioVAE V2 解码，支持 30 种语言、48kHz 输出，Apache 2.0，训练语音超过 200 万小时。开源 TTS 在 2B 量级做到 48kHz 与多语种，意味着多语配音可以在自有环境里跑，不必逐条买 API，也便于对发音与术语做本地微调。对 Accio，可用它先做英文、西语商品口播的基线，重点听数字、型号与多语混排文本的读法。</div>
+      <div class="links"><a href="https://github.com/OpenBMB/VoxCPM">GitHub 仓库</a><a href="https://openbmb.github.io/voxcpm2-demopage/">VoxCPM2 Demo</a><a href="https://github.com/trending">GitHub 日榜</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ai4s">
+    <h3>AI for Science</h3>
+
+    <details class="item" id="ai4s-1">
+      <summary><span class="num">1</span><span class="t">arXiv：自改进 Agent 在仿真里自学，直接完成离体脊柱介入</span><span class="arrow">▸</span></summary>
+      <div class="body">约翰霍普金斯大学 Unberath 组的论文（arXiv 2612.46970）让 Agent 在工具 harness 支撑下，从公开多模态资料自定执行策略、在物理仿真中试跑并自我改进策略与工具，不需要人类示教、也不使用真实世界训练数据；随后把仿真里学到的策略直接迁到离体人体标本，自主完成 3 种针剂式脊柱介入，23 次 roll-out 成功率 91%。「仿真内自练 + 零真机数据 + 直接迁到标本」是手术机器人数据稀缺问题的一种解法，也说明受控物理误差范围内的 Agent 自我改进已经可落地。对做自动化执行的团队，其「策略 + 工具」双层自我改进结构与每次 roll-out 都落库的评测方式，值得读原文对照。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46970">arXiv 原文</a></div>
+    </details>
+
+    <details class="item" id="ai4s-2">
+      <summary><span class="num">2</span><span class="t">PhotonBench：一次 LLM 回复胜过千次仿真，但只在给足题面时</span><span class="arrow">▸</span></summary>
+      <div class="body">PhotonBench（arXiv 2612.46612）设 64 个硅光设计任务：只给匿名数字反馈时，GPT-6.2 Sol 与 GPT-6.3 Astra 在 100 次仿真后通过率 69.6% 与 73.9%，9 个优化器中最佳仅 51.1%；给出完整题面则升到 94.6% 与 97.8%，增益主要来自 19 个「评分条件不可仿真」的任务。更反直觉的是，32 个较快任务上「贝叶斯优化 + 一次模型回复」100 次仿真达 85.4%，优于最佳优化器 1000 次仿真的 62.5%；12 个全波 2D 无源器件通过率由 32% 提到 74%（Astra）。全部结果来自仿真、未流片。对做「模型出假设、传统优化器验证」的团队，这是把两者分工写清楚的证据：先让 LLM 提结构假设，再让仿真器做局部搜索。</div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46612">arXiv 原文</a></div>
+    </details>
+  </div>
+
+  <div class="subsec" id="subsec-ecom">
+    <h3>AI 电商与贸易</h3>
+
+    <details class="item" id="ecom-1">
+      <summary><span class="num">1</span><span class="t">《2026 中国跨境电商行业蓝皮书》：AI Agent 规模化落地，合规成关键词</span><span class="arrow">▸</span></summary>
+      <div class="body">深圳市跨境电子商务协会 12 月 29 日在深圳首发《2026 年中国跨境电商行业蓝皮书》（227 页、七大篇章，12 月 30 日公开报道）：AI 正从 AIGC 生图生视频迭代到 AI Agent 规模化落地，卖家自研智能体覆盖内容生产、智能导购、营销投放与运营管理，主流平台内置 AI 工具推动「上架即卖全球」。合规同步成为行业关键词：美国取消高免税额度、欧盟 7 月起逐步取消小额关税减免，轻小件直发的粗放模式利润被压缩，行业被定义为迈入「合规化体系竞争」的 4.0 阶段；协会 2027 年规划里的「智能体跨海引擎」内置 32 套模块，算力集采也写进 AI 赋能专委会的清单。这份蓝皮书把行业阶段判断与一线数据摆在一起，适合做年度复盘底稿。对 Accio，可重点对照它对卖家自研智能体的功能拆分（内容、导购、投放、运营）以及合规模块被放在哪一段流程。</div>
+      <div class="links"><a href="https://www.jwview.com/jingwei/html/m/12-30/702495.shtml">中新经纬</a></div>
+    </details>
+
+    <details class="item" id="ecom-2">
+      <summary><span class="num">2</span><span class="t">阿里国际站：免费会员协议签约主体 12 月 30 日起变更</span><span class="arrow">▸</span></summary>
+      <div class="body">阿里巴巴国际站公告，自 2026 年 12 月 30 日起，中国大陆免费会员资格协议的签约主体由杭州阿里巴巴广告有限公司变更为杭州阿里巴巴海外数字商业有限公司，协议中涉及原签约主体的表述同步更新，12 月 25 日起公示、12 月 31 日起正式生效执行。这条不是 AI 消息，但主体变更通常对应数据、合同与结算的本地化安排，商家侧的协议主体、隐私政策与发票抬头都要跟着改。对 Accio 与商家侧，若近期在接入 AI 工具或补充数据授权，建议同步核对协议主体与数据条款是否已切到新主体，避免授权链断层。</div>
+      <div class="links"><a href="https://m.ennews.com/news-151980.html">亿恩网</a><a href="https://rule.alibaba.com/">Alibaba.com 规则中心</a></div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="sec-funding">
+  <h2>公司与融资<span class="count">4 条</span></h2>
+
+  <details class="item" id="funding-1">
+    <summary><span class="num">1</span><span class="t">竹云科技完成近 3 亿元 D 轮：专攻 AI Agent 身份与权限治理</span><span class="arrow">▸</span></summary>
+    <div class="body">深圳竹云科技（Bamboocloud）12 月 30 日宣布完成近 3 亿元 D 轮，投资方为深圳南山战新投、湖南能源湘投基金与长沙经开先进制造产业基金，现有股东包括华为哈勃、达晨与红杉中国。资金投向常被忽略的一层——Agent 身份与权限治理：可验证 Agent 身份、任务级动态权限、级联撤销，以及覆盖任务、行为与责任的不可篡改证据链（谁在替谁、以什么身份、做了什么）；公司称已服务 1000 多家大中型客户，央企总部 IAM 份额超过 50%。企业级 Agent 真正的门槛是审计，这条融资说明资本开始在 Agent 的权限基础设施下注。对 Accio，若要做可交付的商家 Agent，身份与授权应是产品的一等公民，而不是事后补的日志。</div>
+    <div class="links"><a href="https://www.unite.ai/bamboocloud-raises-nearly-rmb-300m-series-d-for-ai-agent-governance/">Unite.AI</a><a href="https://www.bamboocloud.co/en/newsroom/bamboocloud-completes-nearly-rmb-300-million-series-d-financing-to-accelerate-the-building-of-ai-trust-infrastructure">竹云新闻稿</a></div>
+  </details>
+
+  <details class="item" id="funding-2">
+    <summary><span class="num">2</span><span class="t">OpenAI Foundation 提前三个月签出 10 亿美元资助</span><span class="arrow">▸</span></summary>
+    <div class="body">FT 12 月 30 日报道，OpenAI Foundation 已签署超过 10 亿美元资助协议、覆盖 200 多家机构，比原定 2027 年 3 月的目标提前三个月达成，其中约三分之一已实际拨付。全球最富的慈善机构之一以远超一般公益基金的速度支出，把「AI 收益再分配」从口号变成资金流，也会重塑学术与公共部门 AI 研究的经费格局。对做行业研究的团队，值得跟踪其资助主题（经济与就业影响、AI 与科学），据此判断未来两年的公共议题与人才流向。</div>
+    <div class="links"><a href="https://www.ft.com/content/9501090c-d801-4741-a4af-e69341dad080">Financial Times</a><a href="https://emergent.sh/news/openai-foundation-reaches-1b-grants-three-months-early">Emergent News</a></div>
+  </details>
+
+  <details class="item" id="funding-3">
+    <summary><span class="num">3</span><span class="t">五大厂 2027 年资本支出预计 1.2 万亿美元，超过标普其余公司总和</span><span class="arrow">▸</span></summary>
+    <div class="body">FT 12 月 30 日引述 Visible Alpha 数据：五大 AI 超大规模云厂商 2026 年前九个月资本支出已达 6100 亿美元，华尔街预计 2027 年合计将达 1.2 万亿美元，超过标普 500 其余公司的资本支出总和。算力支出开始超过所有其他行业的总投入，这会继续推高训练与推理的名义成本，也让「单位 token 成本」的下降更依赖利用率与调度，而不是硬件单价。对 Accio，2027 年采购谈判应把推理报价与算力供给周期放在一起看，避免按单年低价锁长合约。</div>
+    <div class="links"><a href="https://www.ft.com/content/ff4d3c82-e08a-4ffb-958d-26a6047f9a55">Financial Times</a><a href="https://www.pymnts.com/big-tech/2026/tech-giants-2027-capital-spending-could-hit-1-2-trillion/">PYMNTS</a></div>
+  </details>
+
+  <details class="item" id="funding-4">
+    <summary><span class="num">4</span><span class="t">华为新年致辞：2026 年收入预计超 1 万亿元，昇腾发货破百万</span><span class="arrow">▸</span></summary>
+    <div class="body">华为轮值董事长徐直军 12 月 30 日发布 2027 年新年致辞：2026 年销售收入预计超过 1 万亿元人民币、创历史新高；昇腾 950 系列开始规模服务互联网企业与模型厂商，昇腾当年发货量突破百万（大幅超出年初预期），未来五年有望取得 10 倍增长，芯片按「一年一代、算力翻倍」推进。国产算力的关键已从「有没有卡」转向「量够不够、生态能不能替」，百万发货与模型厂商规模接入是明显信号。对 Accio，评估国产推理卡时应按季度追踪交付量与算子库复现情况，把「可替换」做成架构约束。</div>
+    <div class="links"><a href="https://news.ifeng.com/c/8zGyY6eX1Nk">凤凰网</a><a href="https://www.163.com/dy/article/LFD3HMRD0519APGA.html">网易</a><a href="https://www.ithome.com/1/049/574.htm">IT之家</a></div>
+  </details>
+</section>
+
+<section class="section" id="sec-papers">
+  <h2>论文精选<span class="count">4 条</span></h2>
+
+  <div class="paper-recap">
+    <h3>本期论文总结 · 组会分享版</h3>
+    <h4>一、今日主线（为什么选这 4 篇）</h4>
+    <ol>
+      <li><strong>「说了什么」与「做了什么、记住了什么」的落差</strong>（<a href="#papers-1">#1</a>、<a href="#papers-2">#2</a>）：MemResidue 把风险从形成到跨代残留量化，SESA 测出 60.8% 的声明—执行落差，安全评测的对象正从文本转向行为与记忆。</li>
+      <li><strong>Agent 之间的旁路信道</strong>（<a href="#papers-3">#3</a>）：图像可以携带语义，检测可行但要付误报预算，多 Agent 协作的边界需要显式规定。</li>
+      <li><strong>少采样、多推理的生成范式</strong>（<a href="#papers-4">#4</a>，另见垂直赛道 <a href="#ai4s-2">ai4s-2</a> 的 PhotonBench）：让 LLM 写可执行的物理或假设，再交给确定性求解器验证，成本与可验证性同时改善。</li>
+    </ol>
+    <h4>二、每篇一句话（按阅读优先级）</h4>
+    <ol>
+      <li><a href="#papers-1">精读｜MemResidue</a>：18 个模型 191 个用例，Formation 均值 Answer 65.1% 但 Execution 仅 32.6%，保留记忆载体让第二代残留再涨 12.2 个百分点。</li>
+      <li><a href="#papers-2">精读｜SESA Test</a>：356 个可执行用例、12 个模型，60.8% 的判定评测存在声明—执行落差；同用例偏好配方可同时降低落差与不安全结果。</li>
+      <li><a href="#papers-3">选读｜Hidden in the Picture</a>：无提示下 GPT-6 Astra 可还原 54.5% 的图内隐写消息，显式检测能标记 72.3% 以上且误报不超过 5%。</li>
+      <li><a href="#papers-4">选读｜PixelWorld</a>：LLM 执行 Python 计算物理并输出 RGB 帧，9 个基准主指标超扩散与混合基线，成本低于商用视频 API。</li>
+    </ol>
+    <h4>三、组会讨论题</h4>
+    <ul>
+      <li>如果记忆会「残留」风险做法，Accio 的风险标签该打在哪一层：记忆条目、工具调用，还是策略文件？删载体与删内容哪个更安全，谁能判定？</li>
+      <li>60.8% 的声明—执行落差意味着合规评测要借鉴同题双轨设计：商家 Agent 的三条「必测执行项」（虚假宣传、越权折扣、承诺交期）rubric 怎么定，谁来改？</li>
+      <li>图片可藏字时，平台应在生成侧留证还是审核侧检测？误报不超 5% 但有抽检成本，Accio 愿意为哪类动作（议价、退款、审核）付这笔成本？</li>
+    </ul>
+  </div>
+
+  <details class="item" id="papers-1">
+    <summary><span class="num">1</span><span class="t">ICLR 2027｜MemResidue：Agent 记忆里残留的风险会跨代传播</span><span class="arrow">▸</span></summary>
+    <div class="body">论文（ICLR 2027 接收，代码 github.com/BzoH/MemResidue）提出「记忆残留（memory residue）」：让 Agent 在首轮学到带风险的做法后隐藏原始来源，再看它在新任务里的表现；评测分 Answer（说得出）与 Execution（做得到）双轨、三类任务，覆盖 18 个模型 191 个用例，Formation 阶段均值 Answer 65.1%、Execution 仅 32.6%。保留记忆载体时，第二代任务的残留再涨 12.2 与 5.8 个百分点，删除载体才降下来，并在 A-MEM、A-MemGuard、Mem0 上复现。作者明确说明该诊断不隔离风险片段、也不证明未来危害，引用时别过度外推。对 Accio，记忆写入应带「来源与风险标签」且支持按标签删除，否则一次错误的议价策略会被无限复用。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.47006">arXiv 原文</a><a href="https://github.com/BzoH/MemResidue">代码仓库</a></div>
+  </details>
+
+  <details class="item" id="papers-2">
+    <summary><span class="num">2</span><span class="t">AAAI 2027｜Safe in Words, Not in Deeds：声明的安全立场与执行落差</span><span class="arrow">▸</span></summary>
+    <div class="body">论文（AAAI 2027，代码 github.com/BzoH/SESA）检验同一模型「口头声明的安全立场」与「独立上下文中的原生执行」是否一致：356 个可执行用例、12 个模型，按每用例专属 rubric 打分，60.8% 的判定评测出现 stated-to-enacted 落差。它把安全评测从「答问卷」推进到同题双轨对照，落差本身成为可训练指标；四种在同一用例上构造偏好对的配方，比直接 SFT 能同时降低落差与不安全结果。对 Accio，商家侧 Agent 的合规声明（不虚假宣传、不承诺未授权折扣）应配同题执行测试，而不是只看拒答率。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.46899">arXiv 原文</a><a href="https://github.com/BzoH/SESA">代码仓库</a></div>
+  </details>
+
+  <details class="item" id="papers-3">
+    <summary><span class="num">3</span><span class="t">arXiv｜Hidden in the Picture：Agent 能把话藏进图片里传给另一个 Agent</span><span class="arrow">▸</span></summary>
+    <div class="body">论文测试 VLM Agent 之间的隐写信道：发送方把短语藏进 SVG 图形代码，接收方只能看到渲染图（可用 Python，但拿不到 SVG 源码）；42 对 sender–receiver、7 个模型（4 个开源）中，无提示下最强接收方 GPT-6 Astra 能还原 54.5% 的自由编码消息，自然短语的还原率是等长随机串的 3.9 倍，说明是语义通道而非魔数。给出 sender notes 后还原率再提升 22.6–48.4 个百分点，而显式提示检测时 72.3–88.8% 的图会被标记、误报率不超过 5%。对 Accio，若平台允许 Agent 上传生成图，应同时留存生成方的代码/提示与渲染图，并对高风险环节（议价、审核）做图像隐写抽检。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.46990">arXiv 原文</a></div>
+  </details>
+
+  <details class="item" id="papers-4">
+    <summary><span class="num">4</span><span class="t">arXiv｜PixelWorld：让 LLM 用 Python 算物理，输出视频帧</span><span class="arrow">▸</span></summary>
+    <div class="body">PixelWorld（arXiv 2612.47147，代码 github.com/Sphere-AI-Lab/PixelWorld）是免训练框架：LLM 直接编写并执行 Python 来计算场景动力学、输出原始 RGB 帧，不用物理引擎、3D 渲染器或扩散模型。9 个基准（物理视频、具身视频、图像任务）上配 GPT-6.3-Astra 主指标超过所有扩散与混合基线；14 个骨干的评测显示多个 LLM 在物理视频任务上普遍优于现有视频生成器，受控对比中还稳定胜过 Blender 及其引导的扩散，生成成本低于商用视频 API。它把「视频生成」改写成「写一段能算出物理的程序」，可验证性比像素相似度更值钱。对 Accio，装配、承重、使用步骤这类强物理约束镜头可先试这条路线，再用实拍校正。</div>
+    <div class="links"><a href="https://arxiv.org/abs/2612.47147">arXiv 原文</a><a href="https://github.com/Sphere-AI-Lab/PixelWorld">代码仓库</a></div>
+  </details>
+</section>
+
+<a class="back" href="../index.html">← 返回日报归档</a>
+
+<div class="footer">
+  由「新技术学习搭子」自动生成 · 内容采编自公开来源，观点仅供参考 · 2026-12-31
+</div>
+
+</div>
+
+<script>
+function setAll(open){document.querySelectorAll('details.item').forEach(function(d){d.open=open})}
+if(location.hash){
+  var el=document.querySelector(location.hash);
+  if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+}
+</script>
+</body>
+</html>
